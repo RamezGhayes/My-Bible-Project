@@ -39,7 +39,7 @@ for (const b of books) {
         if (!M) bad(`${id}: ${v.k} source ${v.ser} not in commentary.json`);
         else if ((M.book !== b.name && M.book !== (EN[b.id] || b.id)) || M.ch !== n || sp[0] < M.v[0] || sp[sp.length - 1] > M.v[1]) bad(`${id}: outside ${v.k} ${v.ser} (${M.book} ${M.ch}:${M.v.join('-')})`);
         if (!fs.existsSync(path.join(ROOT, 'data/sources', v.k, `${b.slug}-${n}.md`))) bad(`${id}: no ${v.k} reading notes`);
-      } else if (v.k !== 'calvin' && v.k !== 'mhc') bad(`${id}: unknown voice`);
+      } else if (!['calvin', 'mhc', 'gill', 'kd', 'spurgeon'].includes(v.k)) bad(`${id}: unknown voice`);
       if ((v.k === 'guzik' || SERK.includes(v.k)) && v.basis) bad(`${id}: no basis for paraphrased voices`);
       if (/—/.test(v.p || '')) bad(`${id}: em dash`);
       for (const m of String(v.p || '').matchAll(/«([^»]+)»/g)) if (!chText.includes(nz(m[1]))) bad(`${id}: «${m[1]}» not Van Dyck text of this chapter`);

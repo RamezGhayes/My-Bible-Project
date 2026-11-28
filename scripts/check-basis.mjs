@@ -7,7 +7,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.mjs') && (!only |
   const ch = f.replace('.mjs', ''); const list = (await import(path.join(dir, f))).default;
   for (const v of list) {
     let src = null;
-    if (v.k === 'mhc') src = fs.readFileSync(path.join(ROOT, 'data/sources/mhc', `${slug}-${ch}.md`), 'utf8').replace(/[*_]/g, '').replace(/\\/g, '');
+    if (['mhc', 'gill', 'kd', 'spurgeon'].includes(v.k)) src = fs.readFileSync(path.join(ROOT, 'data/sources', v.k, `${slug}-${ch}.md`), 'utf8').replace(/[*_]/g, '').replace(/\\/g, '');
     else if (v.k === 'calvin') { const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sources/calvin', `${slug}-${ch}.json`), 'utf8')); src = v.at ? J[v.at] : Object.values(J).join('\n'); if (!src) { console.log(`${slug} ${ch} ${v.r}: no calvin key ${v.at}`); bad++; continue; } }
     if (src == null) continue; const S = flat(src);
     for (const x of v.basis || []) { n++; if (!S.includes(flat(x))) { bad++; console.log(`${slug} ${ch} ${v.r} ${v.k}: NOT FOUND: ${x}`); } if (x.split(/\s+/).length > 40) { bad++; console.log('too long', x); } }

@@ -483,7 +483,7 @@ const modeSwitch = (b, n, on) => `<nav class="dmode" aria-label="طريقة ال
 const wl = (t) => (/[֐-׿]/.test(t) ? 'lang="he" dir="rtl"' : 'lang="el" dir="ltr"');
 const gmd = (s) => md(s).replace(/<b>([Ͱ-Ͽἀ-῿֐-׿\s’'·,.]+)<\/b>/g, (m, g) => (/[֐-׿]/.test(g) ? `<span class="gk" lang="he" dir="rtl">${g}</span>` : `<span class="gk" lang="el" dir="ltr">${g}</span>`));
 // Reformed voices get a visible tag. A name counts when it contains one of these.
-const RF_NAMES = ['كالفن', 'ماثيو هنري', 'سبرجن', 'سبرول', 'بايبر', 'كيلر', 'إدواردز', 'هودج', 'وارفيلد', 'بافينك', 'كايبر', 'لويد جونز', 'فوس', 'ريدربوس', 'جون موراي', 'أوين', 'باكستر', 'روثرفورد', 'فيرغسون', 'بيركوف', 'فان تيل', 'هندريكسن', 'بيزا', 'تورتين', 'بونيان', 'وستمنستر', 'بوسطن', 'كلوني', 'كارسون', 'هورتون', 'روبرتسون', 'كلاين', 'فالتكه', 'والتكه', 'غودفري', 'جودفري', 'بوايس', 'بويس'];
+const RF_NAMES = ['كالفن', 'ماثيو هنري', 'جون جيل', 'سبرجن', 'سبرول', 'بايبر', 'كيلر', 'إدواردز', 'هودج', 'وارفيلد', 'بافينك', 'كايبر', 'لويد جونز', 'فوس', 'ريدربوس', 'جون موراي', 'أوين', 'باكستر', 'روثرفورد', 'فيرغسون', 'بيركوف', 'فان تيل', 'هندريكسن', 'بيزا', 'تورتين', 'بونيان', 'وستمنستر', 'بوسطن', 'كلوني', 'كارسون', 'هورتون', 'روبرتسون', 'كلاين', 'فالتكه', 'والتكه', 'غودفري', 'جودفري', 'بوايس', 'بويس'];
 const RTAG = '<span class="rtag" title="رأي من الإيمان المُصلَح">مُصلَح</span>';
 const isRf = (name) => RF_NAMES.some((k) => String(name || '').includes(k));
 const rfView = (t) => /المُصلَح|المصلح|كالفن|وستمنستر|لاهوت العهد/.test(String(t || ''));
@@ -492,6 +492,8 @@ const vspan = (r) => String(r).split(/[;,]/).flatMap((p) => { const [a, z] = p.t
 const VOX = {};
 const CMT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sources/commentary.json'), 'utf8'));
 // Paraphrased voices registered per source item (sermon, chapter section, article) in commentary.json: CMT[k].items (MacArthur: CMT.mac.sermons).
+// Public-domain commentators quoted word for word from a plain-text chapter file in data/sources/<k>/<slug>-<n>.md (like mhc).
+const PDK = ['gill', 'kd', 'spurgeon'];
 const SERK = ['mac', 'ryle', 'hodge', 'owen', 'piper', 'sproul'];
 const SREG = (k) => (k === 'mac' ? CMT.mac.sermons : (CMT[k] && CMT[k].items) || {});
 const SLAB = { mac: 'عظة', ryle: 'تأملات تفسيرية على الأناجيل، القسم', hodge: 'تفسير، القسم', owen: 'شرح الرسالة إلى العبرانيين، القسم', piper: 'عظة', sproul: '' };
@@ -507,7 +509,7 @@ const bookEn = (b) => ({ Matt: 'Matthew', Mark: 'Mark', Luke: 'Luke', John: 'Joh
       for (const v of list) {
         let src;
         if (v.k === 'calvin') { const J = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sources/calvin', `${b.slug}-${n}.json`), 'utf8')); src = v.at ? J[v.at] : Object.values(J).join('\n'); if (!src) throw new Error(`Voices ${b.slug} ${n}: no Calvin entry at ${v.at}`); }
-        else if (v.k === 'mhc') src = fs.readFileSync(path.join(ROOT, 'data/sources/mhc', `${b.slug}-${n}.md`), 'utf8').replace(/[*_]/g, '').replace(/\\/g, '');
+        else if (v.k === 'mhc' || PDK.includes(v.k)) src = fs.readFileSync(path.join(ROOT, 'data/sources', v.k, `${b.slug}-${n}.md`), 'utf8').replace(/[*_]/g, '').replace(/\\/g, '');
         else if (v.k === 'guzik') { const C = CMT.guzik.chapters[`${b.slug}-${n}`]; if (!C || !C.secs[v.sec]) throw new Error(`Voices ${b.slug} ${n} (${v.r}): Guzik section "${v.sec}" is not in data/sources/commentary.json`); if (!fs.existsSync(path.join(ROOT, 'data/sources/guzik', `${b.slug}-${n}.md`))) throw new Error(`Voices ${b.slug} ${n}: no Guzik reading notes`); }
         else if (SERK.includes(v.k)) { const M = SREG(v.k)[v.ser]; if (!M) throw new Error(`Voices ${b.slug} ${n} (${v.r}): ${v.k} source ${v.ser} is not in data/sources/commentary.json`); const sp = vspan(v.r); if (M.book !== b.name && M.book !== bookEn(b) || M.ch !== n || sp[0] < M.v[0] || sp[sp.length - 1] > M.v[1]) throw new Error(`Voices ${b.slug} ${n} (${v.r}): outside ${v.k} ${v.ser} (${M.book} ${M.ch}:${M.v.join('-')})`); if (!fs.existsSync(path.join(ROOT, 'data/sources', v.k, `${b.slug}-${n}.md`))) throw new Error(`Voices ${b.slug} ${n}: no ${v.k} reading notes`); }
         else throw new Error(`Voices ${b.slug} ${n}: unknown voice ${v.k}`);
@@ -527,6 +529,9 @@ const bookEn = (b) => ({ Matt: 'Matthew', Mark: 'Mark', Luke: 'Luke', John: 'Joh
 const VWHO = {
   calvin: { n: 'جون كالفن', d: 'مُصلِح جنيف (1509–1564)', rf: 1 },
   mhc: { n: 'ماثيو هنري', d: 'خادم مشيخي إنجليزي (1662–1714)', rf: 1 },
+  gill: { n: 'جون جيل', d: 'لاهوتي معمداني إنجليزي كالفيني (1697–1771)', rf: 1 },
+  spurgeon: { n: 'تشارلز سبرجن', d: 'واعظ معمداني إنجليزي كالفيني (1834–1892)', rf: 1 },
+  kd: { n: 'كايل وديليتش', d: 'لاهوتيان لوثريان ألمانيان محافظان، عالمان في العبرية (كارل فريدريش كايل 1807–1888، وفرانتس ديليتش 1813–1890)' },
   mac: { n: 'جون ماك آرثر', d: 'راعي كنيسة جريس في كاليفورنيا (1939–2025)، كالفيني في عقيدة الخلاص' },
   guzik: { n: 'ديفيد جوزيك', d: 'راعٍ ومعلّم كتابي أمريكي، من كنائس كالفاري تشابل' },
   ryle: { n: 'ج. ك. رايل', d: 'أول أسقف لليفربول، إنجيلي مُصلَح (1816–1900)', rf: 1 },
@@ -535,8 +540,8 @@ const VWHO = {
   sproul: { n: 'ر. س. سبرول', d: 'لاهوتي مشيخي أمريكي، مؤسس خدمات ليجونير (1939–2017)', rf: 1 },
   piper: { n: 'جون بايبر', d: 'راعٍ ولاهوتي معمداني إصلاحي أمريكي، مؤسس Desiring God (وُلد 1946)' }
 };
-const VORDER = ['calvin', 'ryle', 'hodge', 'owen', 'mhc', 'sproul', 'piper', 'mac', 'guzik'];
-const VWORK = (k, b) => (k === 'calvin' ? (b.group === 'gospels' && b.id !== 'John' ? 'تفسير توافق الأناجيل (1555)' : 'تفسير') : 'تفسير الكتاب المقدس كله (1706–1714)');
+const VORDER = ['calvin', 'ryle', 'hodge', 'owen', 'mhc', 'spurgeon', 'gill', 'kd', 'sproul', 'piper', 'mac', 'guzik'];
+const VWORK = (k, b) => (k === 'calvin' ? (b.group === 'gospels' && b.id !== 'John' ? 'تفسير توافق الأناجيل (1555)' : b.group === 'minor' ? 'محاضرات على الأنبياء الصغار (1559)' : 'تفسير') : k === 'gill' ? 'شرح الكتاب المقدس كله (1746–1763)' : k === 'kd' ? 'التفسير الكتابي للعهد القديم (بالألمانية من 1861)' : k === 'spurgeon' ? 'كنز داود (1869–1885)' : 'تفسير الكتاب المقدس كله (1706–1714)');
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const arDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${ar(dd)} ${MONTHS[m - 1]} ${ar(y)}`; };
 const vsrc = (v, b, n) => {
