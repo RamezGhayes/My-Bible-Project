@@ -1,0 +1,6 @@
+export default [
+  { r: '2', k: 'kd', p: 'يشرح كايل وديليتش أن النبي يضيف إلى طلب تقصير مدة الألم طلباً آخر: أن يذكر الله الرحمة في الغضب. ويرون أن الرحمة قد تظهر بأن يخفف الله قسوة الكلدانيين.', basis: ['To the prayer for the shortening of the period of suffering there is appended, without the copula Vav, the further prayer, in wrath to remember mercy.'] },
+  { r: '2', k: 'mhc', p: 'يرى هنري أن الذين يقعون تحت علامات غضب الله لا يجب أن ييأسوا من رحمته. والشعب يتوسل إلى الله بأنه إله رحيم وأنهم آنية رحمته.', basis: ["Note, Even those that are under the tokens of God's wrath must not despair of his mercy;"] },
+  { r: '2', k: 'gill', p: 'يقرأ جل الصلاة في ضوء ملكوت المسيح: النبي رأى في الرؤيا مجيء المسيح والأعداء الذين يقاومون ملكوته، وهنا يصلي أن تُزال هذه العوائق ويأتي ملكوت المسيح بكامل مجده.', basis: ['He before had a vision of the coming of Christ, and of what enemies would rise up, and obstruct his kingdom and interest in the world;'] },
+  { r: '17-18', k: 'calvin', at: '17', p: 'يرى كالفن أن الفرح بالرب حين تحيط أسباب الحزن بالإنسان من كل جهة فضيلة نادرة. ويعلّم أن المؤمنين، حتى لو هددتهم المجاعة، يستطيعون دائماً أن يفرحوا بإله خلاصهم.', basis: ['But it was an instance of rare virtue, to be able to rejoice in the Lord, when occasions of sorrow met him on every side.'] }
+];
