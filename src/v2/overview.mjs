@@ -68,9 +68,9 @@ const epsHas = (e, n) => String(e).split(/[،,]/).some((part) => { const ns = (p
 }
 const PAGES = ORDER.filter(([id]) => BUILTIN[id] || GEN[id]).map(([id, part]) => [id, ...(BUILTIN[id] || [GEN[id].t, GEN[id].sub]), part]);
 
-export async function buildOverview({ write, page }) {
+export async function buildOverview({ write, page, people = [], mapPlate = null }) {
   const S = O.source;
-  const credit = (eps) => `<p class="ov-src">مبني على سلسلة «${esc(S.series)}» (${ar(S.count)} حلقة) لـ${esc(S.who)}، ${esc(S.role)}${eps ? `، الحلقات ${eps}` : ''}. <a href="${S.url}" rel="noopener" target="_blank">قائمة الحلقات على يوتيوب</a>. كل شاهد هنا مُراجَع على نص فاندايك، وما خالف فيه المحاضرُ النصَّ أو التأريخَ الشائع مكتوب تحت «تصحيح».</p>`;
+  const credit = (eps) => `<p class="ov-src">مبني على سلسلة «${esc(S.series)}» (${ar(S.count)} محاضرة) لـ${esc(S.who)}، ${esc(S.role)}${eps ? `، المحاضرات ${eps}` : ''}. <a href="${S.url}" rel="noopener" target="_blank">قائمة الحلقات على يوتيوب</a>. كل شاهد هنا مُراجَع على نص فاندايك، وما خالف فيه المحاضرُ النصَّ أو التأريخَ الشائع مكتوب تحت «تصحيح».</p>`;
   const fix = (t, ref) => (t ? `<div class="ov-fix"><b>تصحيح</b><p>${esc(t)}${ref ? ` (${a(ref, 1)})` : ''}</p></div>` : '');
   const shell = (i, inner) => {
     const [id, t, sub] = PAGES[i];
@@ -96,18 +96,18 @@ export async function buildOverview({ write, page }) {
   const OVJ = { steps: STEPS.map(([id, t, sub, part]) => ({ id, t, sub, part: PARTS.find((x) => x[0] === part)[1] })) };
   // v7: the hub is the series itself: 74 episodes, each a page, grouped in parts. The picture pages stay as extras.
   const relFor = (n) => STEPS.filter(([id]) => { const G = GEN[id]; const e = G ? G.eps : (O[{ why: 'why', story: 'story', split: 'split', prophets: 'prophets', between: 'between', christ: 'christ', acts: 'acts', key: 'keyChapters' }[id]] || {}).eps; return e && epsHas(e, n); }).map(([id, t]) => [id, t]);
-  buildEpisodes({ write, page, related: relFor });
+  buildEpisodes({ write, page, related: relFor, people, mapPlate });
   const epCard = (E) => `<a class="ovx-ep" href="overview/ep-${E.n}.html" data-ep="${E.n}"><em>${ar(E.n)}</em><span><b>${esc(E.title)}</b><small>${ar(E.secs.length)} أجزاء · ${ar(E.mins)} د</small></span><span class="ok" aria-hidden="true">${IC.check}</span></a>`;
   write('overview.html', page({ title: 'نظرة عامة على الكتاب المقدس', depth: 0, nav: 'overview', cls: 'v3 v5hub ovx', head: '<link rel="stylesheet" href="assets/episodes.css">', body: `<section class="ovx-hero"><div class="in"><a class="back5 lt" href="bible.html"><span aria-hidden="true">→</span> الكتاب المقدس</a>
-<span class="ey">سلسلة دراسية · ${ar(TOTAL)} حلقة</span>
-<h1>نظرة عامة على الكتاب المقدس</h1><p>الكتاب كله في ${ar(TOTAL)} حلقة متتابعة، كل حلقة تسلّم للتي بعدها: من معنى النظرة العامة، إلى العصور والشخصيات والخرائط والأنبياء، ثم حياة المسيح والكنيسة الأولى.</p>
-<div class="ovx-go"><a class="ovx-cta" href="overview/ep-1.html" data-ep-next><span data-ep-next-l>ابدأ من الحلقة الأولى</span>${IC.chev}</a><span class="ovx-prog" hidden><i><i></i></i><small data-ep-prog></small></span></div>
+<span class="ey">سلسلة دراسية · ${ar(TOTAL)} درساً</span>
+<h1>نظرة عامة على الكتاب المقدس</h1><p>الكتاب كله في ${ar(TOTAL)} درساً متتابعة، كل درس يسلّم للذي بعده: من معنى النظرة العامة، إلى العصور والشخصيات والخرائط والأنبياء، ثم حياة المسيح والكنيسة الأولى.</p>
+<div class="ovx-go"><a class="ovx-cta" href="overview/ep-1.html" data-ep-next><span data-ep-next-l>ابدأ من الدرس الأول</span>${IC.chev}</a><span class="ovx-prog" hidden><i><i></i></i><small data-ep-prog></small></span></div>
 ${seriesStrip(0, 0)}
 <div class="ovx-leg">${EP_PARTS.map((P) => `<a href="#part-${P[0]}"><i style="background:${P[4]}"></i>${esc(P[2])}</a>`).join('')}</div>
 </div></section>
 <div class="ovx-w">
-${EP_PARTS.map((P, k) => `<section class="ovx-part" id="part-${P[0]}" style="--c:${P[4]}"><header><span class="no">${ar(k + 1)}</span><div><h2>${esc(P[2])}</h2><p>${esc(P[3])} · الحلقات ${ar(P[0])}${P[1] > P[0] ? ' – ' + ar(P[1]) : ''}</p></div></header>
-<div class="ovx-list">${Array.from({ length: P[1] - P[0] + 1 }, (_, i) => P[0] + i).map((n) => { const E = EPISODES.find((e) => e.n === n); return E ? epCard(E) : `<a class="ovx-ep off" href="overview/ep-${n}.html"><em>${ar(n)}</em><span><b>حلقة غير متاحة</b><small>النص غير متوفر بعد</small></span></a>`; }).join('')}</div></section>`).join('\n')}
+${EP_PARTS.map((P, k) => `<section class="ovx-part" id="part-${P[0]}" style="--c:${P[4]}"><header>${(() => { const im = ['person-moses', 'person-noah', 'person-aaron', 'person-pd599of', 'person-abraham', 'person-p1jxvx0j', 'person-p13x78wo', 'place-jerusalem', 'place-jerusalem', 'person-paul', 'person-peter'][k]; return fs.existsSync(path.join(ROOT, 'src/v2/assets', im + '.webp')) ? `<img class="pim" src="assets/${im}.webp" alt="" loading="lazy">` : ''; })()}<span class="no">${ar(k + 1)}</span><div><h2>${esc(P[2])}</h2><p>${esc(P[3])} · الدروس ${ar(P[0])}${P[1] > P[0] ? ' – ' + ar(P[1]) : ''}</p></div></header>
+<div class="ovx-list">${Array.from({ length: P[1] - P[0] + 1 }, (_, i) => P[0] + i).map((n) => { const E = EPISODES.find((e) => e.n === n); return E ? epCard(E) : `<a class="ovx-ep off" href="overview/ep-${n}.html"><em>${ar(n)}</em><span><b>درس غير متاح</b><small>النص غير متوفر بعد</small></span></a>`; }).join('')}</div></section>`).join('\n')}
 <section class="ovx-extra"><h2>صفحات مصوّرة مختصرة</h2><p>ملخصات بالرسوم والجداول لنفس الموضوعات، لمن يريد نظرة أسرع.</p>
 <div class="ovx-chips"><a href="overview/books.html">تصفّح الأسفار الستة والستين</a>${STEPS.map(([id, t]) => `<a href="overview/${id}.html">${t}</a>`).join('')}</div></section>
 ${credit('')}</div>

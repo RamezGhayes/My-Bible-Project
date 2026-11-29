@@ -15,7 +15,7 @@
   var box = document.querySelector('[data-ep-done]');
   if (box) {
     var n = +box.getAttribute('data-ep-done'), btn = box.querySelector('button'), lab = btn.querySelector('span');
-    var set = function () { var on = done.indexOf(n) >= 0; btn.classList.toggle('on', on); lab.textContent = on ? 'أنهيت هذه الحلقة ✓' : 'أنهيت هذه الحلقة'; };
+    var set = function () { var on = done.indexOf(n) >= 0; btn.classList.toggle('on', on); lab.textContent = on ? 'أنهيت هذا الدرس ✓' : 'أنهيت هذا الدرس'; };
     btn.addEventListener('click', function () {
       var i = done.indexOf(n);
       if (i >= 0) done.splice(i, 1); else done.push(n);
@@ -32,9 +32,9 @@
     var next = 0;
     for (var k = 1; k <= TOTAL; k++) if (done.indexOf(k) < 0) { next = k; break; }
     cta.setAttribute('href', 'overview/ep-' + (next || 1) + '.html');
-    cta.querySelector('[data-ep-next-l]').textContent = next ? 'تابع من الحلقة ' + AR(next) : 'أنهيت السلسلة. ابدأ من جديد';
+    cta.querySelector('[data-ep-next-l]').textContent = next ? 'تابع من الدرس ' + AR(next) : 'أنهيت السلسلة. ابدأ من جديد';
     var pr = document.querySelector('.ovx-prog');
-    if (pr) { pr.hidden = false; pr.querySelector('[data-ep-prog]').textContent = AR(done.length) + ' من ' + AR(TOTAL) + ' حلقة'; pr.querySelector('i > i').style.width = Math.round(done.length / TOTAL * 100) + '%'; }
+    if (pr) { pr.hidden = false; pr.querySelector('[data-ep-prog]').textContent = AR(done.length) + ' من ' + AR(TOTAL) + ' درساً'; pr.querySelector('i > i').style.width = Math.round(done.length / TOTAL * 100) + '%'; }
   }
   paint();
 })();

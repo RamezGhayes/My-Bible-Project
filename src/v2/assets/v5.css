@@ -605,3 +605,15 @@ html[data-mode=qt] .dso{display:none}
 .vx5p .vx5w{margin-bottom:2px}
 .vx5s{margin:6px 0 0;font-family:var(--ui);font-size:12.5px;line-height:1.7;color:var(--soft)}
 .vx5s b{font-weight:600;color:#4a463f}.vx5s a{color:var(--accent)}
+
+/* v9: chapter hub in three numbered groups; in-view quick index */
+.c5grp{margin:0 0 20px}
+.c5gh{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.c5gh>span{flex:none;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;font-family:var(--ui);font-weight:600;display:grid;place-items:center}
+.c5gh b{display:block;font-family:var(--ui);font-weight:600;font-size:17px;color:var(--ink)}
+.c5gh small{display:block;font-size:13px;color:var(--soft)}
+html[data-mode=qt] .c5grp .c5gh>span{background:var(--gold)}
+.c5toc{position:sticky;top:60px;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:rgba(250,248,244,.96);backdrop-filter:blur(8px);padding:8px 0 10px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+.c5toc::-webkit-scrollbar{display:none}
+.c5toc a{flex:none;font-family:var(--ui);font-size:13px;color:var(--ink);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.c5toc a:hover,.c5toc a.on{border-color:var(--gold);color:var(--accent)}

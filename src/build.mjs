@@ -461,7 +461,13 @@ ${S.questions?.length ? `<h2>أسئلة للمناقشة</h2><ol class="hq">${S.
 <div class="ch3h c5h"><div class="hd"><span class="big">${ar(n)}</span><div><small>${esc(b.name)} · ${md(S.section)}</small><h1 id="c5t">${md(S.title)}</h1><p>${esc(b.name)} · الأصحاح ${ar(n)} من ${ar(b.chapters)}</p></div></div></div>
 <div class="c5hw">
 <a class="c5read" href="#x-read"><span class="e">${IC.read}</span><span><b>اقرأ نص الأصحاح كاملاً (${readSub})</b><small>${vWord(vs.length)} · نحو ${ar(mins)} دقائق · ${esc(config.bibleVersion.split('،')[0])}</small></span>${ARW}</a>
-<div class="c5grid">${V.map((x) => `<a class="c5c" href="#x-${x.id}" data-modes="${x.modes}"><span class="e">${x.e}</span><b>${x.t}</b><small>${esc(plain(x.sub))}</small></a>`).join('')}</div>
+${(() => { // v9: the sections in three clear groups, numbered, so a study is easy to find
+  const card = (x, k) => `<a class="c5c" href="#x-${x.id}" data-modes="${x.modes}"><span class="e">${x.e}</span><b>${x.t}</b><small>${esc(plain(x.sub))}</small></a>`;
+  const G = [['١', 'افهم النص', 'الفكرة، والآية المفتاحية، والشرح آية بآية', ['idea', 'key', 'comm']], ['٢', 'تعمّق', 'المسيح في النص، والخلفية، والعقيدة، وآراء المفسرين', ['christ', 'bg', 'theo', 'voices', 'hard']], ['٣', 'طبّق وصلِّ', 'أسئلة للتأمل، وصلاة، ومراجع للتوسع', ['reflect', 'pray', 'more']]];
+  const used = new Set(G.flatMap((g) => g[3]));
+  const rest = V.filter((x) => !used.has(x.id));
+  return G.map(([no, t, d, ids], gi) => { const xs = ids.map((id) => V.find((x) => x.id === id)).filter(Boolean).concat(gi === 2 ? rest : []); if (!xs.length) return ''; const modes = xs.some((x) => x.modes.includes('qt')) ? 'qt ds' : 'ds'; return `<div class="c5grp" data-modes="${modes}"><div class="c5gh"><span>${no}</span><div><b>${t}</b><small>${d}</small></div></div><div class="c5grid">${xs.map(card).join('')}</div></div>`; }).join('');
+})()}
 <p class="c5mode qt">أنت في <b>وضع الخلوة اليومية</b>. للتفسير والخلفية والمسيح في النص اختر «الدراسة المعمّقة» من الأعلى.</p>
 <div class="c5tools"><button type="button" data-print>${IC.print}اطبع ورقة الدراسة</button></div>
 <nav class="c5ch" aria-label="أصحاحات أخرى">${prev ? `<a href="${chapterHref(prev.b, prev.n, depth)}"><small>→ السابق</small><b>${chTitle(prev.b, prev.n)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="${chapterHref(next.b, next.n, depth)}"><small>التالي ←</small><b>${chTitle(next.b, next.n)}</b></a>` : '<span></span>'}</nav>
@@ -473,7 +479,7 @@ ${S.questions?.length ? `<h2>أسئلة للمناقشة</h2><ol class="hq">${S.
   const bar = `<div class="c5bar"><div class="c5bw"><a class="back5" data-c5back href="../${b.slug}.html" data-book="${esc(b.name)}" data-here="${esc(chTitle(b, n))}">${BACK} <span>العودة إلى ${esc(b.name)}</span></a>
 <div class="pill5" role="radiogroup" aria-label="وضع القراءة"><button type="button" role="radio" data-mode-pick="qt" aria-checked="true"><span class="lf">وضع </span>الخلوة<span class="lf"> اليومية</span></button><button type="button" role="radio" data-mode-pick="ds" aria-checked="false"><span class="lf">وضع </span>الدراسة المعمّقة</button></div></div></div>`;
   const body = `<div class="c5" data-c5 data-chapter="${b.id}:${n}">${bar}${hub}${views}</div>${handout}`;
-  write(`book/${b.slug}/${n}.html`, page({ title: `${chTitle(b, n)}: ${plain(S.title)}`, depth, nav: b.testament, body, cls: 'chapter v3 v5ch', after: viewerHtml }));
+  write(`book/${b.slug}/${n}.html`, page({ title: `${chTitle(b, n)}: ${plain(S.title)}`, depth, nav: b.testament, body, cls: 'chapter v3 v5ch', after: viewerHtml + '<script src="../../assets/c5toc.js" defer></script>' }));
 }
 
 // ---------- deep study (دراسة متعمقة) ----------
@@ -827,7 +833,7 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   const body = `<section class="hm-hero"><div class="bg" style="background-image:url(assets/place-jerusalem.webp)"></div><div class="in">
 <span class="hm-ey" data-hi>نعمة وسلام</span>
 <h1>ادرس الكتاب المقدس<br>بوضوح وبساطة</h1>
-<p class="hm-sub">النص كاملاً، مع دراسة لكل أصحاح، وخلوة يومية، وسلسلة من ${ar(EPT)} حلقة تعطيك القصة كلها، بحسب التعليم الكتابي المصلح.</p>
+<p class="hm-sub">النص كاملاً، مع دراسة لكل أصحاح، وخلوة يومية، وسلسلة من ${ar(EPT)} درساً تعطيك القصة كلها، بحسب التعليم الكتابي المصلح.</p>
 <div class="hm-go"><a class="hm-b pri" href="bible.html">${IC.read}<span>اقرأ الكتاب المقدس</span></a><a class="hm-b sec" href="overview.html">${TI.road}<span>ابدأ النظرة العامة</span></a></div>
 <button type="button" class="hm-search" data-search>${IC.search}<span>ابحث عن سفر، أو شاهد مثل يو ٣: ١٦، أو شخصية</span></button>
 </div></section>
@@ -843,13 +849,13 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
 <div class="hm-ways">
 ${way('bible.html', TI.book, 'الكتاب المقدس', 'اقرأ وادرس', 'اختر سفراً ثم أصحاحاً: النص، ثم شرح مبسّط، وأسئلة للتأمل.', 'افتح الكتاب')}
 ${way('plans.html', TI.sun, 'كل يوم', 'خلوة اليوم', 'أصحاح كل يوم في نحو ٢٠ دقيقة: تقرأ، وتفهم، وتصلي.', 'اختر خطة')}
-${way('overview.html', TI.road, 'سلسلة دراسية', 'النظرة العامة', `القصة كلها في ${ar(EPT)} حلقة متتابعة، من الخلق إلى الكنيسة الأولى.`, 'ابدأ الحلقة الأولى')}
+${way('overview.html', TI.road, 'سلسلة دراسية', 'النظرة العامة', `القصة كلها في ${ar(EPT)} درساً متتابعة، من الخلق إلى الكنيسة الأولى.`, 'ابدأ الدرس الأول')}
 </div></div></section>
 
 <section class="hm-series"><div class="hm-w">
 <div class="tx"><small>سلسلة «نظرة عامة على الكتاب المقدس»</small><h2>افهم القصة كلها قبل التفاصيل</h2>
-<p>${ar(EPT)} حلقة، كل حلقة صفحة مرتّبة بعناوين ونقاط وخريطة صغيرة لأجزائها، وكل واحدة تسلّمك للتي بعدها.</p>
-<a class="hm-b pri" href="overview.html" data-ep-next><span data-ep-next-l>ابدأ من الحلقة الأولى</span>${IC.chev}</a></div>
+<p>${ar(EPT)} درساً، كل درس صفحة مرتّبة بعناوين ونقاط وخريطة صغيرة لأجزائها، وكل درس يسلّمك للذي بعده.</p>
+<a class="hm-b pri" href="overview.html" data-ep-next><span data-ep-next-l>ابدأ من الدرس الأول</span>${IC.chev}</a></div>
 <div class="gr">${SS(0, 0)}<ol class="hm-parts">${EPP.map((P) => `<li style="--c:${P[4]}"><a href="overview.html#part-${P[0]}"><i></i><b>${esc(P[2])}</b><small>${ar(P[0])}${P[1] > P[0] ? '–' + ar(P[1]) : ''}</small></a></li>`).join('')}</ol></div>
 </div></section>
 
@@ -875,7 +881,9 @@ ${tool('library.html', TI.lib, 'المكتبة', 'شروحات وكتب مختا
 
 await home6();
 hubs();
-await buildOverview({ write, page });
+await buildOverview({ write, page,
+  people: PEOPLE.list.filter((p) => hasPage(p) && /\.webp$/.test(PIMG.get(p.id) || '') && (p.prof || p.chapters >= 8)).map((p) => ({ ...p, nm: String(p.prof ? p.prof.n : p.label).trim() })).filter((p) => p.nm.length > 2 && !/\s|عالي/.test(p.nm)).map((p) => ({ n: p.nm, href: `people/${p.id}.html`, img: `assets/${PIMG.get(p.id)}` })),
+  mapPlate: (id, j) => { const m = MAPS.find((x) => x.id === id); if (!m || !m.journeys[j]) return ''; return `<a class="ep-mapa" href="${mapHref(m, 1)}">${thumb({ m, j, idx: [] })}<span>${esc(m.journeys[j].t || m.t || '')} · افتح الخريطة</span></a>`; } });
 // ---------- sign in (works once site.config.json auth keys are set; see docs/login-setup.md) ----------
 write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'login', cls: 'v3 loginpage', body: `<section class="lg" data-login>
 <div class="lgart" aria-hidden="true"><img src="assets/person-p129y7pi.webp" alt=""><div><p>«${esc(quoteText('Ps.119.105'))}»</p><small>${refLabel('Ps.119.105')}</small></div></div>

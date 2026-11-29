@@ -3,7 +3,8 @@
 // Source: data/sources/overview-episodes.txt (the episode transcripts). Parsed at build time.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, ar, esc } from '../lib.mjs';
+import { ROOT, ar, esc, books, chapterHref } from '../lib.mjs';
+import { GROUP_COLOR } from './booksatlas.mjs';
 import { IC } from './ui.mjs';
 const SECT = (await import(path.join(ROOT, 'content/episode-sections.mjs'))).default;
 
@@ -27,8 +28,34 @@ export const EP_PARTS = [
 ];
 export const partOf = (n) => EP_PARTS.find((p) => n >= p[0] && n <= p[1]);
 
+// ---------- Bible references said in the text («تكوين ١٢»، «أعمال ١٣: ٤»، «صموئيل التاني ٦») ----------
+const ORDN = { 'الأول': ['الأول', 'الاول'], 'الثاني': ['الثاني', 'التاني'], 'الأولى': ['الأولى', 'الاولى'], 'الثانية': ['الثانية', 'التانية'], 'الثالثة': ['الثالثة', 'التالتة'] };
+const ALIAS = [];
+for (const b of books) {
+  let base = b.name.replace(/^إنجيل /, '').replace(/ الرسل$/, '');
+  const w = base.split(' ');
+  const firsts = [...new Set([w[0], w[0].replace(/^ال/, '')])];
+  const tails = w.length > 1 ? (ORDN[w[w.length - 1]] ? ORDN[w[w.length - 1]].map((o) => [...w.slice(1, -1), o].join(' ')) : [w.slice(1).join(' ')]) : [''];
+  for (const f of firsts) for (const t of tails) ALIAS.push([(f + ' ' + t).trim(), b]);
+}
+// «العدد ١٥» usually means verse 15, so the book of Numbers is matched only as «سفر العدد».
+const AL = ALIAS.filter(([a]) => a !== 'العدد' && a !== 'عدد').concat([['سفر العدد', books.find((b) => b.id === 'Num')]]).sort((x, y) => y[0].length - x[0].length);
+const D = '[0-9٠-٩]';
+const REF_RE = new RegExp(`(^|[\\s«"(\\[،؛:/])(${AL.map(([a]) => a.replace(/ /g, '\\s+')).join('|')})\\s+(${D}{1,3})(?:\\s*:\\s*(${D}{1,3}))?(?![0-9٠-٩])`, 'g');
+const bookOf = (a) => (AL.find(([x]) => x === a.replace(/\s+/g, ' ')) || [])[1];
+function refsIn(t) {
+  const out = []; let m; REF_RE.lastIndex = 0;
+  while ((m = REF_RE.exec(t))) { const b = bookOf(m[2]), ch = num(m[3]); if (b && ch >= 1 && ch <= b.chapters) out.push({ b, ch }); }
+  return out;
+}
+const linkRefs = (h, d) => h.replace(REF_RE, (all, pre, a, c, v) => { const b = bookOf(a), ch = num(c); if (!b || ch < 1 || ch > b.chapters) return all; return `${pre}<a class="ep-ref" href="${chapterHref(b, ch, d)}${v ? '#v' + num(v) : ''}">${a} ${c}${v ? ': ' + v : ''}</a>`; });
+let PPL = [];
+const YEAR = /([0-9٠-٩]{2,4})\s*(ق\.?\s?م|قبل الميلاد|ميلادية|م)(?=$|[\s.،؛:)])/;
+
 // ---------- parsing ----------
-const clean = (s) => s
+const SPOKEN = [[/^(أعزائي المشاهدين،?\s*)?أهلاً ومرحباً بكم في [^.؟!]*[.؟!]\s*/, ''], [/أعزائي المشاهدين،?\s*/g, ''], [/الحلقة (اللي فاتت|الماضية)/g, 'الدرس $1'], [/الدرس اللي فاتت/g, 'الدرس اللي فات'], [/الدرس الماضية/g, 'الدرس الماضي'], [/الحلقة (الجاية|القادمة)/g, (m, x) => (x === 'الجاية' ? 'الدرس الجاي' : 'الدرس القادم')], [/الحلقة دي/g, 'الدرس ده'], [/حلقة جديدة/g, 'درس جديد'], [/ختام الحلقة/g, 'الخلاصة'], [/مقدمة الحلقة/g, 'المقدمة'], [/الحلقات/g, 'الدروس'], [/حلقات/g, 'دروس'], [/الحلقة/g, 'الدرس'], [/حلقة/g, 'درس']];
+const written = (t) => SPOKEN.reduce((x, [a, b]) => x.replace(a, b), t);
+const clean = (s) => written(s)
   .replace(/\s*\[\d+\.\d+\.\d+(?:\s*[-–]\s*\d+\.\d+\.\d+)?\]/g, '')
   .replace(/\s*\(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[-–،,]\s*\d{1,2}:\d{2}(?::\d{2})?)*\)/g, '')
   .replace(/\[([^\]]+)\]/g, '$1')
@@ -91,7 +118,7 @@ function structure(E) {
     cut.forEach(([from, h], i) => secs.push({ h, blocks: flat.slice(from, cut[i + 1] ? cut[i + 1][0] : flat.length) }));
   }
   // a first section without a heading is the introduction
-  if (secs[0] && !secs[0].h) secs[0].h = 'مقدمة الحلقة';
+  if (secs[0] && !secs[0].h) secs[0].h = 'المقدمة';
   // fold heading-only sections into the next one as a small title
   const out = [];
   for (let i = 0; i < secs.length; i++) {
@@ -120,10 +147,19 @@ const rich = (s) => {
   h = h.replace(/^([^:،.«»]{2,42}):\s/, '<b>$1:</b> ');
   // quotes from Scripture in «» or "" get a soft highlight
   h = h.replace(/«([^»]{3,})»/g, '<q>$1</q>').replace(/&quot;([^&]{3,}?)&quot;/g, '<q>$1</q>');
-  return h;
+  return linkRefs(h, 1);
 };
 const listHtml = (nodes, depth = 0) => {
   const ordered = nodes.every((x) => x.ordered);
+  // items with years become a drawn timeline
+  if (depth === 0 && nodes.length >= 3 && nodes.filter((x) => YEAR.test(x.t)).length >= Math.ceil(nodes.length * 0.6)) {
+    return `<ol class="ep-tl">${nodes.map((x) => { const y = x.t.match(YEAR); return `<li><span class="y">${y ? esc(y[1] + ' ' + (/ق|قبل/.test(y[2]) ? 'ق.م' : 'م')) : ''}</span><div>${rich(x.t)}${x.kids.length ? listHtml(x.kids, depth + 1) : ''}</div></li>`; }).join('')}</ol>`;
+  }
+  // «label: text» items become cards
+  const lab = (t) => t.match(/^([^:،.«»"]{2,34}):\s+(.+)$/);
+  if (depth === 0 && nodes.length >= 2 && nodes.length <= 9 && nodes.every((x) => lab(x.t))) {
+    return `<div class="ep-cards">${nodes.map((x, i) => { const m = lab(x.t); return `<div><em>${ar(i + 1)}</em><b>${esc(m[1])}</b><p>${rich(m[2])}</p>${x.kids.length ? listHtml(x.kids, depth + 1) : ''}</div>`; }).join('')}</div>`;
+  }
   // a short ordered top-level list becomes a numbered flow (a drawn sequence of steps)
   if (depth === 0 && ordered && nodes.length >= 3 && nodes.length <= 10 && nodes.every((x) => x.t.length <= 140)) {
     return `<ol class="ep-flow">${nodes.map((x, i) => `<li><em>${ar(i + 1)}</em><div>${rich(x.t)}${x.kids.length ? listHtml(x.kids, depth + 1) : ''}</div></li>`).join('')}</ol>`;
@@ -142,7 +178,7 @@ const pieces = (t) => {
 const blockHtml = (B) => (B.list ? listHtml(tree(B.list)) : B.lead ? `<p class="ep-lead">${rich(B.p)}</p>` : pieces(B.p).map((x) => `<p class="ep-p">${rich(x)}</p>`).join(''));
 
 // The whole series as one strip of 74 segments, coloured by part; the current episode is marked.
-export const seriesStrip = (cur, d, read = true) => `<div class="ep-strip" role="img" aria-label="الحلقة ${ar(cur || 0)} من ${ar(TOTAL)}">${Array.from({ length: TOTAL }, (_, i) => {
+export const seriesStrip = (cur, d, read = true) => `<div class="ep-strip" role="img" aria-label="الدرس ${ar(cur || 0)} من ${ar(TOTAL)}">${Array.from({ length: TOTAL }, (_, i) => {
   const n = i + 1, P = partOf(n);
   return `<a href="${d ? '' : 'overview/'}ep-${n}.html" style="--c:${P[4]}"${n === cur ? ' class="on" aria-current="page"' : ''} data-ep="${n}" title="${ar(n)}"></a>`;
 }).join('')}</div>`;
@@ -150,34 +186,69 @@ export const seriesStrip = (cur, d, read = true) => `<div class="ep-strip" role=
 export const EPISODES = parse();
 export const epTitle = (n) => (EPISODES.find((e) => e.n === n) || {}).title;
 
-export function buildEpisodes({ write, page, related = () => [] }) {
+// a section: its visuals always shown; after about 900 letters of plain text the rest folds under «اقرأ باقي الشرح»
+function secHtml(s, i) {
+  let len = 0, open = [], more = [];
+  for (const B of s.blocks) {
+    const h = blockHtml(B);
+    if (B.list || len < 900) open.push(h); else more.push(h);
+    if (!B.list) len += B.p.length;
+  }
+  const refs = [...new Map(s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p])).flatMap(refsIn).map((r) => [r.b.id + r.ch, r])).values()].slice(0, 10);
+  return `<section class="ep-s" id="s${i + 1}"><header><em>${ar(i + 1)}</em><div>${s.kicker ? `<small>${esc(s.kicker)}</small>` : ''}<h2>${esc(s.h)}</h2></div></header>
+<div class="ep-sb">${open.join('\n')}${more.length ? `<details class="ep-more"><summary>اقرأ باقي الشرح <small>(${ar(more.length)} فقرات)</small></summary>${more.join('\n')}</details>` : ''}</div>
+${refs.length ? `<div class="ep-sr"><small>افتح في الكتاب</small>${refs.map((r) => `<a href="${chapterHref(r.b, r.ch, 1)}">${esc(r.b.name.replace(/^إنجيل /, ''))} ${ar(r.ch)}</a>`).join('')}</div>` : ''}</section>`;
+}
+// infographics at the top of a lesson: where we read (books), who is in it (faces), and the map
+const MAPS_FOR = { 4: ['beginnings', 0], 13: ['exodus', 1], 14: ['exodus', 1], 27: ['abraham', 0], 28: ['abraham', 0], 30: ['jacob', 0], 31: ['joseph', 0], 33: ['exodus', 0], 34: ['exodus', 1], 35: ['exodus', 1], 23: ['paul', 0], 69: ['paul', 1], 70: ['paul', 2], 24: ['paul', 3], 25: ['paul', 3], 26: ['paul', 3] };
+function infographics(E, mapPlate) {
+  const all = E.secs.flatMap((s) => s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p])));
+  const text = all.join(' ');
+  const byBook = new Map();
+  for (const r of all.flatMap(refsIn)) byBook.set(r.b, (byBook.get(r.b) || 0) + 1);
+  const top = [...byBook.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const mx = top.length ? top[0][1] : 1;
+  const bars = top.length >= 2 ? `<div class="ep-ig"><h3>أين نقرأ هذا الدرس؟</h3><div class="ep-bars">${top.map(([b, c]) => `<a href="../book/${b.slug}.html"><span class="t">${esc(b.name.replace(/^إنجيل /, ''))}</span><span class="b"><i style="width:${Math.max(8, (c / mx) * 100).toFixed(0)}%;background:${GROUP_COLOR[b.group] || 'var(--gold)'}"></i></span><em>${ar(c)}</em></a>`).join('')}</div><small>عدد المرات التي يُذكر فيها كل سفر في الدرس</small></div>` : '';
+  const ppl = PPL.filter((p) => new RegExp(`(^|[\\s«"(،.؛:])${p.n}(?=$|[\\s»")،.؛:؟!])`).test(text)).map((p) => [p, (text.match(new RegExp(p.n, 'g')) || []).length]).sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => x[0]);
+  const faces = ppl.length ? `<div class="ep-ig"><h3>شخصيات في هذا الدرس</h3><div class="ep-faces">${ppl.map((p) => `<a href="../${p.href}"><img src="../${p.img}" alt="" loading="lazy"><span>${esc(p.n)}</span></a>`).join('')}</div></div>` : '';
+  const M = MAPS_FOR[E.n] && mapPlate ? mapPlate(...MAPS_FOR[E.n]) : '';
+  const map = M ? `<div class="ep-ig ep-mapig"><h3>على الخريطة</h3>${M}</div>` : '';
+  return { html: bars || faces || map ? `<div class="ep-igs">${map}${faces}${bars}</div>` : '', hero: ppl[0] && new RegExp(ppl[0].n).test(E.title) ? ppl[0] : null };
+}
+
+export function buildEpisodes({ write, page, related = () => [], people = [], mapPlate = null }) {
+  PPL = people;
   const have = new Set(EPISODES.map((e) => e.n));
   const BACK = '<span class="arw" aria-hidden="true">→</span>', FWD = '<span class="arw" aria-hidden="true">←</span>';
   for (let n = 1; n <= TOTAL; n++) {
     const E = EPISODES.find((e) => e.n === n);
     const P = partOf(n);
     const prev = n > 1 ? n - 1 : 0, next = n < TOTAL ? n + 1 : 0;
-    const navA = (k, cls, lab) => (k ? `<a class="${cls}" href="ep-${k}.html"><small>${lab}</small><b>${ar(k)}. ${esc(epTitle(k) || 'حلقة غير متاحة')}</b></a>` : '<span></span>');
-    const map = E ? `<nav class="ep-map" aria-label="خريطة الحلقة"><h2>${IC.time} خريطة الحلقة <small>${ar(E.secs.length)} أجزاء · نحو ${ar(E.mins)} دقيقة قراءة</small></h2><ol>${E.secs.map((s, i) => `<li><a href="#s${i + 1}"><em>${ar(i + 1)}</em><span>${esc(s.h)}</span></a></li>`).join('')}</ol></nav>` : '';
+    const navA = (k, cls, lab) => (k ? `<a class="${cls}" href="ep-${k}.html"><small>${lab}</small><b>${ar(k)}. ${esc(epTitle(k) || 'درس غير متاح')}</b></a>` : '<span></span>');
+    const map = E ? `<nav class="ep-map" aria-label="خريطة الدرس"><h2>${IC.time} خريطة الدرس</h2><ol>${E.secs.map((s, i) => `<li><a href="#s${i + 1}"><em>${ar(i + 1)}</em><span>${esc(s.h)}</span></a></li>`).join('')}</ol></nav>` : '';
     const body = E
-      ? E.secs.map((s, i) => `<section class="ep-s" id="s${i + 1}"><header><em>${ar(i + 1)}</em><div>${s.kicker ? `<small>${esc(s.kicker)}</small>` : ''}<h2>${esc(s.h)}</h2></div></header>${s.blocks.map(blockHtml).join('\n')}</section>`).join('\n')
-      : `<section class="ep-s"><p class="ep-p">نص هذه الحلقة غير متوفر بعد. تابع إلى الحلقة التالية.</p></section>`;
+      ? E.secs.map((s, i) => secHtml(s, i)).join('\n')
+      : `<section class="ep-s"><p class="ep-p">نص هذا الدرس غير متوفر بعد. تابع إلى الدرس التالي.</p></section>`;
     const rel = related(n);
     const relHtml = rel.length ? `<aside class="ep-rel"><h2>صفحات مصوّرة لنفس الموضوع</h2><div>${rel.map(([id, t]) => `<a href="${id}.html">${esc(t)} ${IC.chev}</a>`).join('')}</div></aside>` : '';
-    const html = `<section class="ep-hero" style="--c:${P[4]}"><div class="in">
-<a class="back5 lt" href="../overview.html">${BACK} العودة إلى كل الحلقات</a>
-<span class="ey">${esc(P[2])} · الحلقة ${ar(n)} من ${ar(TOTAL)}</span>
-<h1>${esc(E ? E.title : 'حلقة غير متاحة')}</h1>
+    const IG = E ? infographics(E, mapPlate) : { html: '', hero: null };
+    const nRefs = E ? new Set(E.secs.flatMap((s) => s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p]))).flatMap(refsIn).map((r) => r.b.id + r.ch)).size : 0;
+    const html = `<section class="ep-hero${IG.hero ? ' pic' : ''}" style="--c:${P[4]}">${IG.hero ? `<img class="ph" src="../${IG.hero.img}" alt="">` : ''}<div class="in">
+<a class="back5 lt" href="../overview.html">${BACK} العودة إلى كل الدروس</a>
+<span class="ey">${esc(P[2])} · الدرس ${ar(n)} من ${ar(TOTAL)}</span>
+<h1>${esc(E ? E.title : 'درس غير متاح')}</h1>
+${E ? `<div class="ep-facts"><span><b>${ar(E.secs.length)}</b>أجزاء</span><span><b>${ar(E.mins)}</b>دقيقة قراءة</span><span><b>${ar(nRefs)}</b>أصحاحاً مذكوراً</span></div>` : ''}
 ${seriesStrip(n, 1)}
 </div></section>
 <div class="ep-w">
 ${map}
+${IG.html}
 <div class="ep-body">${body}</div>
 ${relHtml}
-<div class="ep-done" data-ep-done="${n}"><button type="button" class="ep-mark">${IC.check}<span>أنهيت هذه الحلقة</span></button></div>
-<nav class="ep-nav">${navA(prev, 'pv', BACK + ' السابقة')}${navA(next, 'nx', 'التالية ' + FWD)}</nav>
+<div class="ep-done" data-ep-done="${n}"><button type="button" class="ep-mark">${IC.check}<span>أنهيت هذا الدرس</span></button></div>
+<nav class="ep-nav">${navA(prev, 'pv', BACK + ' السابق')}${navA(next, 'nx', 'التالي ' + FWD)}</nav>
 </div>`;
-    write(`overview/ep-${n}.html`, page({ title: `${E ? E.title : 'الحلقة ' + n} · الحلقة ${ar(n)}`, depth: 1, nav: 'overview', body: html, cls: 'v3 v5hub eph', head: '<link rel="stylesheet" href="../assets/episodes.css">', after: '<script src="../assets/episodes.js" defer></script>' }));
+    write(`overview/ep-${n}.html`, page({ title: `${E ? E.title : 'الدرس ' + n} · الدرس ${ar(n)}`, depth: 1, nav: 'overview', body: html, cls: 'v3 v5hub eph', head: '<link rel="stylesheet" href="../assets/episodes.css">', after: '<script src="../assets/episodes.js" defer></script>' }));
   }
   return { have };
 }
