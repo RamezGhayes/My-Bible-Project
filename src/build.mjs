@@ -762,7 +762,7 @@ function searchIndex() {
 const PLANS_UI = buildPlans({ content, write, page, people: PEOPLE, personHref, pimg: (id, d) => (PIMG.has(id) ? `${'../'.repeat(d)}assets/${PIMG.get(id)}` : ''), topicLinks, explainersFor, explainHref, mapForChapter });
 // The home page (index.html): the story as one gold line, your place, three doors, the 66 books as a shelf,
 // faces from the Bible, places. Every block says what it is and where a click goes. Styles assets/home6.css, script assets/home6.js.
-function home6() {
+async function home6() {
   const ps = mainVerse();
   const words = ps.split(/\s+/);
   const GC = { torah: '#8C2F1E', history: '#9A5A24', poetry: '#B39459', major: '#4E5D32', minor: '#6B7A4A', gospels: '#1F2A44', acts: '#34496B', paul: '#4B3D63', general: '#5A6B8C', prophecy: '#7A6232' };
@@ -807,37 +807,73 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   const start = PLANS_UI.PLANS.find((P) => P.id === 'start');
   const STEPS0 = 'why';
   const door = (href, img, k, t, d, go) => `<a class="h6-door" href="${href}"><img src="assets/${img}.webp" alt="" loading="lazy"><span class="tx"><small>${k}</small><b>${t}</b><span>${d}</span><em>${go} ${IC.chev}</em></span></a>`;
-  // v7: a calm home. One verse, two clear ways in, your place (only if you have one), three doors, a few tools.
-  const body = `<section class="h6-hero h7-hero"><div class="in">
-<p class="h6-hi" data-hi>نعمة وسلام</p>
-<p class="h6-v" lang="ar">${words.map((w, i) => `<span style="--d:${(0.2 + i * 0.07).toFixed(2)}s">${esc(w)} </span>`).join('')}</p>
-<small class="h6-rf">${refLabel(config.verseRef)}</small>
-<div class="h7-go"><a class="h7-b pri" href="bible.html">${IC.read}<span>اقرأ الكتاب المقدس</span></a><a class="h7-b sec" href="plans.html">${IC.check}<span>خلوة اليوم</span></a></div>
-<button type="button" class="h6-search" data-search>${IC.search}<span>ابحث عن سفر، أو شاهد مثل يو ٣: ١٦، أو شخصية</span></button>
+  // v7.1: a clear, professional home in the manner of a Bible-study site: one hero with a photo and two ways in,
+  // your place, three ways to study, the 74-episode series, the study tools, and a verse.
+  const svg = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const TI = {
+    book: svg('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H19v15H5.5A1.5 1.5 0 0 0 4 20.5zM4 20.5V5.5"/><path d="M9 8h6"/>'),
+    sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    road: svg('<path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/>'),
+    ppl: svg('<circle cx="9" cy="8" r="3"/><path d="M3 20c.8-3.4 3.2-5 6-5s5.2 1.6 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 15c2.4 0 4.2 1.4 5 4"/>'),
+    map: svg('<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>'),
+    tag: svg('<path d="M4 4h7l9 9-7 7-9-9z"/><circle cx="8.5" cy="8.5" r="1.5"/>'),
+    abc: svg('<path d="M4 19V8a4 4 0 0 1 8 0v11M4 13h8"/><path d="M15 19V5h3a3 3 0 0 1 0 6h-3h3.5a4 4 0 0 1 0 8z"/>'),
+    lib: svg('<path d="M5 4v16M9 4v16M13.5 5l4 15M3 20h18"/>'),
+    tree: svg('<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v5M12 12H6v5M12 12h6v5"/>')
+  };
+  const way = (href, ic, k, t, d, go) => `<a class="hm-way" href="${href}"><span class="ico">${ic}</span><small>${k}</small><b>${t}</b><p>${d}</p><em>${go} ${IC.chev}</em></a>`;
+  const tool = (href, ic, t, d) => `<a class="hm-tool" href="${href}"><span class="ico">${ic}</span><span><b>${t}</b><small>${d}</small></span></a>`;
+  const { EP_PARTS: EPP, seriesStrip: SS, TOTAL: EPT } = await import('./v2/episodes.mjs');
+  const body = `<section class="hm-hero"><div class="bg" style="background-image:url(assets/place-jerusalem.webp)"></div><div class="in">
+<span class="hm-ey" data-hi>نعمة وسلام</span>
+<h1>ادرس الكتاب المقدس<br>بوضوح وبساطة</h1>
+<p class="hm-sub">النص كاملاً، مع دراسة لكل أصحاح، وخلوة يومية، وسلسلة من ${ar(EPT)} حلقة تعطيك القصة كلها، بحسب التعليم الكتابي المصلح.</p>
+<div class="hm-go"><a class="hm-b pri" href="bible.html">${IC.read}<span>اقرأ الكتاب المقدس</span></a><a class="hm-b sec" href="overview.html">${TI.road}<span>ابدأ النظرة العامة</span></a></div>
+<button type="button" class="hm-search" data-search>${IC.search}<span>ابحث عن سفر، أو شاهد مثل يو ٣: ١٦، أو شخصية</span></button>
 </div></section>
 
-<section class="h6-sec h6-place h7-place" data-place hidden><div class="w"><header class="h6-h sm"><h2>كمّل من حيث توقفت</h2></header><div class="h6-mines">
+<section class="h6-sec h6-place h7-place hm-place" data-place hidden><div class="w"><header class="h6-h sm"><h2>كمّل من حيث توقفت</h2></header><div class="h6-mines">
 <a class="h6-mine" data-today-card hidden href="plans.html"><small>خلوة اليوم</small><b data-today-name></b><span data-today-day></span></a>
 <a class="h6-mine" data-last hidden href="#"><small>آخر أصحاح قرأته</small><b data-last-t></b><span>كمّل القراءة</span></a>
 </div><div hidden>${PLANS_UI.PLANS.map((P) => PLANS_UI.card(P, 0)).join('')}</div>
 </div></section>
 
-<section class="h6-sec"><div class="w">
-<header class="h6-h"><h2>من أين تبدأ؟</h2><p>اختر باباً واحداً.</p></header>
-<div class="h6-doors">
-${door('plans.html', 'person-pbyh5cb', 'خلوة اليوم', 'اقرأ', 'أصحاح كل يوم في نحو ٢٠ دقيقة: تقرأ، وتفهم، وتصلي.', 'اختر خطة')}
-${door('bible.html', 'person-moses', 'الكتاب المقدس', 'ادرس', 'اختر سفراً، ثم أصحاحاً، واقرأ النص ودراسته.', 'افتح الكتاب')}
-${door('overview.html', 'person-abraham', 'النظرة العامة', 'افهم', 'القصة كلها في محطات قصيرة، من الخلق إلى الكنيسة الأولى.', 'ابدأ')}
-</div>
-<p class="h6-tk">أدوات أخرى</p><div class="h6-tools">${[['people.html', 'الشخصيات'], ['maps.html', 'الخرائط'], ['topics.html', 'الموضوعات'], ['glossary.html', 'القاموس']].map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="explore.html">الكل ${IC.chev}</a></div>
+<section class="hm-sec"><div class="hm-w">
+<header class="hm-h"><small>من أين تبدأ؟</small><h2>ثلاث طرق للدراسة</h2><p>اختر الطريق الذي يناسبك اليوم. كل طريق يأخذك خطوة بخطوة.</p></header>
+<div class="hm-ways">
+${way('bible.html', TI.book, 'الكتاب المقدس', 'اقرأ وادرس', 'اختر سفراً ثم أصحاحاً: النص، ثم شرح مبسّط، وأسئلة للتأمل.', 'افتح الكتاب')}
+${way('plans.html', TI.sun, 'كل يوم', 'خلوة اليوم', 'أصحاح كل يوم في نحو ٢٠ دقيقة: تقرأ، وتفهم، وتصلي.', 'اختر خطة')}
+${way('overview.html', TI.road, 'سلسلة دراسية', 'النظرة العامة', `القصة كلها في ${ar(EPT)} حلقة متتابعة، من الخلق إلى الكنيسة الأولى.`, 'ابدأ الحلقة الأولى')}
+</div></div></section>
+
+<section class="hm-series"><div class="hm-w">
+<div class="tx"><small>سلسلة «نظرة عامة على الكتاب المقدس»</small><h2>افهم القصة كلها قبل التفاصيل</h2>
+<p>${ar(EPT)} حلقة، كل حلقة صفحة مرتّبة بعناوين ونقاط وخريطة صغيرة لأجزائها، وكل واحدة تسلّمك للتي بعدها.</p>
+<a class="hm-b pri" href="overview.html" data-ep-next><span data-ep-next-l>ابدأ من الحلقة الأولى</span>${IC.chev}</a></div>
+<div class="gr">${SS(0, 0)}<ol class="hm-parts">${EPP.map((P) => `<li style="--c:${P[4]}"><a href="overview.html#part-${P[0]}"><i></i><b>${esc(P[2])}</b><small>${ar(P[0])}${P[1] > P[0] ? '–' + ar(P[1]) : ''}</small></a></li>`).join('')}</ol></div>
 </div></section>
+
+<section class="hm-sec"><div class="hm-w">
+<header class="hm-h"><small>أدوات الدراسة</small><h2>كل ما تحتاجه بجانب النص</h2></header>
+<div class="hm-tools">
+${tool('people.html', TI.ppl, 'الشخصيات', 'من هو، وأين ذُكر، وماذا نتعلم منه')}
+${tool('maps.html', TI.map, 'الخرائط', 'أين جرت الأحداث')}
+${tool('topics.html', TI.tag, 'الموضوعات والعقيدة', 'التعليم الكتابي مرتباً، مع إقرار وستمنستر')}
+${tool('glossary.html', TI.abc, 'القاموس', 'معاني الكلمات الصعبة')}
+${tool('tree.html', TI.tree, 'شجرة العائلة', 'من آدم إلى المسيح')}
+${tool('library.html', TI.lib, 'المكتبة', 'شروحات وكتب مختارة')}
+</div>
+<p class="hm-all"><a href="explore.html">كل الأدوات ${IC.chev}</a></p>
+</div></section>
+
+<section class="hm-verse"><div class="hm-w"><p lang="ar">${esc(ps)}</p><small>${refLabel(config.verseRef)}</small></div></section>
 
 <footer class="h3f full"><div><p class="s">${esc(quoteText('2Tim.3.16'))}</p><small>${refLabel('2Tim.3.16')}</small><span>${esc(config.description)} · النص: ${esc(config.bibleVersion)}</span></div></footer>
 <script>window.H6=${JSON.stringify({ st: [], bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
-  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 h6', head: '<link rel="stylesheet" href="assets/home6.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script>' }));
+  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 h6 hm', head: '<link rel="stylesheet" href="assets/home6.css"><link rel="stylesheet" href="assets/home7.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
 }
 
-home6();
+await home6();
 hubs();
 await buildOverview({ write, page });
 // ---------- sign in (works once site.config.json auth keys are set; see docs/login-setup.md) ----------

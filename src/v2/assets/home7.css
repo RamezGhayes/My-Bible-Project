@@ -1,0 +1,75 @@
+/* Home v7.1: a clear Bible-study home. Hero with photo, three ways, the series, the tools, a verse. */
+.hm .main{padding-top:0}
+.hm-w{max-width:1120px;margin:0 auto;padding:0 22px}
+.hm-hero{position:relative;overflow:hidden;color:#fff;min-height:min(78vh,640px);display:flex;align-items:center;background:#151a28}
+.hm-hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);filter:saturate(.85)}
+.hm-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(15,19,30,.92) 0%,rgba(15,19,30,.78) 45%,rgba(15,19,30,.45) 100%),linear-gradient(0deg,rgba(15,19,30,.55),transparent 40%)}
+.hm-hero .in{position:relative;z-index:1;max-width:1120px;width:100%;margin:0 auto;padding:70px 22px}
+.hm-ey{display:inline-block;font-family:var(--ui);font-size:14px;color:var(--gold2);border:1px solid rgba(215,196,154,.45);border-radius:999px;padding:5px 14px;margin-bottom:20px}
+.hm-hero h1{font-family:var(--ui);font-weight:600;font-size:clamp(34px,6vw,60px);line-height:1.2;margin:0 0 18px;letter-spacing:-.01em}
+.hm-sub{font-size:clamp(16px,2vw,19px);line-height:1.9;color:#DDD6C8;max-width:600px;margin:0 0 28px}
+.hm-go{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.hm-b{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:12px;font-family:var(--ui);font-weight:600;font-size:16px;text-decoration:none;transition:background .15s,border-color .15s,transform .15s}
+.hm-b:hover{transform:translateY(-1px)}
+.hm-b .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.hm-b.pri{background:var(--gold);color:#17191E}
+.hm-b.pri:hover{background:var(--gold2)}
+.hm-b.sec{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.hm-b.sec:hover{border-color:#fff;background:rgba(255,255,255,.14)}
+.hm-search{display:flex;align-items:center;gap:10px;width:100%;max-width:520px;height:52px;padding:0 18px;border-radius:12px;border:0;background:rgba(255,255,255,.96);color:var(--soft);font-family:var(--ui);font-size:15px;cursor:pointer;text-align:start}
+.hm-search .ic{width:20px;height:20px;stroke:var(--soft);fill:none;stroke-width:2;flex:none}
+.hm-place{padding-top:28px}
+
+.hm-sec{padding:64px 0}
+.hm-h{text-align:center;max-width:640px;margin:0 auto 34px}
+.hm-h small,.hm-series .tx small{display:block;font-family:var(--ui);font-size:13.5px;font-weight:500;color:var(--gold);letter-spacing:.03em;margin-bottom:8px}
+.hm-h h2,.hm-series h2{font-family:var(--ui);font-weight:600;font-size:clamp(26px,3.6vw,36px);line-height:1.35;margin:0 0 10px;color:var(--ink)}
+.hm-h p{margin:0;color:var(--soft);font-size:16.5px;line-height:1.8}
+
+.hm-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hm-way{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px;text-decoration:none;color:var(--ink);transition:box-shadow .2s,transform .2s,border-color .2s}
+.hm-way:hover{box-shadow:0 14px 40px rgba(23,25,30,.09);transform:translateY(-3px);border-color:var(--gold2)}
+.hm-way .ico,.hm-tool .ico{width:54px;height:54px;border-radius:16px;background:var(--qt-bg,#F4EDDD);display:grid;place-items:center;margin-bottom:18px}
+.hm-way .ico .ic,.hm-tool .ico .ic{width:26px;height:26px;stroke:var(--qt-ink,#7A6232);fill:none;stroke-width:1.8}
+.hm-way small{font-family:var(--ui);font-size:13px;color:var(--faint)}
+.hm-way b{font-family:var(--ui);font-weight:600;font-size:22px;margin:2px 0 8px}
+.hm-way p{margin:0 0 20px;color:var(--soft);font-size:15.5px;line-height:1.85;flex:1}
+.hm-way em{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-weight:500;font-size:15px;color:var(--accent)}
+.hm-way em .ic,.hm-all .ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+.hm-series{background:linear-gradient(160deg,#151a28,#1F2A44);color:#F3EEE4;padding:64px 0}
+.hm-series .hm-w{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.hm-series h2{color:#fff}
+.hm-series .tx p{color:#CFC8BA;font-size:16.5px;line-height:1.9;margin:0 0 24px}
+.hm-series .gr{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px}
+.hm-series .ep-strip{display:flex;gap:3px;margin:0 0 18px}
+.hm-series .ep-strip a{flex:1;height:30px;border-radius:4px;background:var(--c);opacity:.75}
+.hm-series .ep-strip a:hover,.hm-series .ep-strip a.rd{opacity:1}
+.hm-parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.hm-parts a{display:flex;align-items:center;gap:8px;padding:6px 0;text-decoration:none;color:#E6E0D4;font-family:var(--ui);font-size:14px}
+.hm-parts a:hover b{color:#fff}
+.hm-parts i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--c);filter:brightness(1.35)}
+.hm-parts b{font-weight:500;flex:1}
+.hm-parts small{color:#9C968A;font-size:12.5px}
+
+.hm-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hm-tool{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.hm-tool:hover{border-color:var(--gold2);box-shadow:0 8px 24px rgba(23,25,30,.06)}
+.hm-tool .ico{margin:0;flex:none;width:48px;height:48px;border-radius:14px}
+.hm-tool b{display:block;font-family:var(--ui);font-weight:600;font-size:16.5px}
+.hm-tool small{display:block;color:var(--soft);font-size:13.5px;line-height:1.6;margin-top:2px}
+.hm-all{text-align:center;margin:24px 0 0}
+.hm-all a{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-weight:500;color:var(--accent);text-decoration:none}
+
+.hm-verse{background:var(--cream);padding:60px 0;text-align:center}
+.hm-verse p{font-family:var(--nas);font-size:clamp(22px,3vw,30px);line-height:1.9;color:var(--ink);max-width:780px;margin:0 auto 10px}
+.hm-verse small{font-family:var(--ui);color:var(--gold);font-size:15px}
+
+@media (max-width:900px){
+  .hm-ways,.hm-tools{grid-template-columns:1fr}
+  .hm-series .hm-w{grid-template-columns:1fr;gap:28px}
+  .hm-hero{min-height:0}
+  .hm-hero .in{padding:54px 20px}
+  .hm-sec{padding:48px 0}
+  .hm-b{flex:1;justify-content:center}
+}

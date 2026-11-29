@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { ROOT, books, bookById, bible, ar, esc, parseRef, refLabel, refHref, verseText, normalize, shortName, chapterHref } from '../lib.mjs';
 import { IC } from './ui.mjs';
+import { buildEpisodes, EPISODES, EP_PARTS, TOTAL, seriesStrip } from './episodes.mjs';
 import { buildBooksAtlas, GROUP_COLOR, prophetsChart, roadMap } from './booksatlas.mjs';
 
 const O = (await import(path.join(ROOT, 'content/overview.mjs'))).default;
@@ -58,6 +59,9 @@ const ORDER = [
   ['key', 'end']
 ];
 const GEN = {};
+// does an «eps» note such as '٢٣ إلى ٢٦، ٦٩ و٧٠' cover episode n?
+const dg = (x) => +String(x).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const epsHas = (e, n) => String(e).split(/[،,]/).some((part) => { const ns = (part.match(/[٠-٩0-9]+/g) || []).map(dg); if (/إلى|–|-/.test(part) && ns.length === 2) return n >= ns[0] && n <= ns[1]; return ns.includes(n); });
 {
   const dir = path.join(ROOT, 'content/overview');
   if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.mjs'))) { const m = (await import(path.join(dir, f))).default; GEN[m.id] = m; }
@@ -90,15 +94,24 @@ export async function buildOverview({ write, page }) {
   const strip = `<div class="ob-strip sm" aria-hidden="true">${books.map((b, i) => `<span style="flex:${b.chapters};--c:${GROUP_COLOR[b.group]};--i:${i}"></span>`).join('')}</div>`;
   const parts = PARTS.filter(([k]) => STEPS.some((p) => p[3] === k));
   const OVJ = { steps: STEPS.map(([id, t, sub, part]) => ({ id, t, sub, part: PARTS.find((x) => x[0] === part)[1] })) };
-  write('overview.html', page({ title: 'نظرة عامة على الكتاب المقدس', depth: 0, nav: 'overview', cls: 'v3 v5hub ovp ovh', head: '<link rel="stylesheet" href="assets/ovbooks.css">', body: `<section class="ovh-hero"><div class="in"><a class="ob-back" href="bible.html"><span aria-hidden="true">→</span> الكتاب المقدس</a>
-<h1>نظرة عامة على الكتاب المقدس</h1><p>القصة كلها في ${ar(STEPS.length)} محطة قصيرة، من الخلق إلى الكنيسة الأولى. كل محطة صفحة واحدة تقرأها، وفي آخرها زرار «التالي».</p>
-<div class="ovh-go"><a class="ovh-cta" href="overview/${STEPS[0][0]}.html" data-start><span data-start-l>ابدأ الرحلة</span>${IC.chev}</a><span class="ovh-prog" hidden><i><i></i></i><small data-prog></small></span></div></div></section>
-<div class="ovh-w">
-<ol class="ovh-path">${parts.map(([k, t, d], n) => `<li class="ovh-part" id="p-${k}"><i>${ar(n + 1)}</i><h2>${t}</h2><p>${d}</p><div class="ovh-list">${STEPS.filter((p) => p[3] === k).map(row).join('')}</div></li>`).join('')}</ol>
-<a class="ovh-feat" href="overview/books.html"><span class="tp"><span><small>أداة</small><b>تصفّح الأسفار الستة والستين</b></span><span class="go2">${IC.chev}</span></span>${strip}</a>
+  // v7: the hub is the series itself: 74 episodes, each a page, grouped in parts. The picture pages stay as extras.
+  const relFor = (n) => STEPS.filter(([id]) => { const G = GEN[id]; const e = G ? G.eps : (O[{ why: 'why', story: 'story', split: 'split', prophets: 'prophets', between: 'between', christ: 'christ', acts: 'acts', key: 'keyChapters' }[id]] || {}).eps; return e && epsHas(e, n); }).map(([id, t]) => [id, t]);
+  buildEpisodes({ write, page, related: relFor });
+  const epCard = (E) => `<a class="ovx-ep" href="overview/ep-${E.n}.html" data-ep="${E.n}"><em>${ar(E.n)}</em><span><b>${esc(E.title)}</b><small>${ar(E.secs.length)} أجزاء · ${ar(E.mins)} د</small></span><span class="ok" aria-hidden="true">${IC.check}</span></a>`;
+  write('overview.html', page({ title: 'نظرة عامة على الكتاب المقدس', depth: 0, nav: 'overview', cls: 'v3 v5hub ovx', head: '<link rel="stylesheet" href="assets/episodes.css">', body: `<section class="ovx-hero"><div class="in"><a class="back5 lt" href="bible.html"><span aria-hidden="true">→</span> الكتاب المقدس</a>
+<span class="ey">سلسلة دراسية · ${ar(TOTAL)} حلقة</span>
+<h1>نظرة عامة على الكتاب المقدس</h1><p>الكتاب كله في ${ar(TOTAL)} حلقة متتابعة، كل حلقة تسلّم للتي بعدها: من معنى النظرة العامة، إلى العصور والشخصيات والخرائط والأنبياء، ثم حياة المسيح والكنيسة الأولى.</p>
+<div class="ovx-go"><a class="ovx-cta" href="overview/ep-1.html" data-ep-next><span data-ep-next-l>ابدأ من الحلقة الأولى</span>${IC.chev}</a><span class="ovx-prog" hidden><i><i></i></i><small data-ep-prog></small></span></div>
+${seriesStrip(0, 0)}
+<div class="ovx-leg">${EP_PARTS.map((P) => `<a href="#part-${P[0]}"><i style="background:${P[4]}"></i>${esc(P[2])}</a>`).join('')}</div>
+</div></section>
+<div class="ovx-w">
+${EP_PARTS.map((P, k) => `<section class="ovx-part" id="part-${P[0]}" style="--c:${P[4]}"><header><span class="no">${ar(k + 1)}</span><div><h2>${esc(P[2])}</h2><p>${esc(P[3])} · الحلقات ${ar(P[0])}${P[1] > P[0] ? ' – ' + ar(P[1]) : ''}</p></div></header>
+<div class="ovx-list">${Array.from({ length: P[1] - P[0] + 1 }, (_, i) => P[0] + i).map((n) => { const E = EPISODES.find((e) => e.n === n); return E ? epCard(E) : `<a class="ovx-ep off" href="overview/ep-${n}.html"><em>${ar(n)}</em><span><b>حلقة غير متاحة</b><small>النص غير متوفر بعد</small></span></a>`; }).join('')}</div></section>`).join('\n')}
+<section class="ovx-extra"><h2>صفحات مصوّرة مختصرة</h2><p>ملخصات بالرسوم والجداول لنفس الموضوعات، لمن يريد نظرة أسرع.</p>
+<div class="ovx-chips"><a href="overview/books.html">تصفّح الأسفار الستة والستين</a>${STEPS.map(([id, t]) => `<a href="overview/${id}.html">${t}</a>`).join('')}</div></section>
 ${credit('')}</div>
-<script>window.OVJ=${JSON.stringify(OVJ).replace(/</g, '\\u003c')};</script>
-<script src="assets/ovhub.js" defer></script>` }));
+<script src="assets/episodes.js" defer></script>` }));
 
   // ---- 1. why ----
   out('why', shell(idx('why'), `<p class="ov-lead">${esc(W.lead)}</p>
