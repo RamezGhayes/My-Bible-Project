@@ -5,10 +5,10 @@ import { esc, ar, refLabel, refHref, verseText, chapterHref, bookById } from '..
 import { header } from './ui.mjs';
 
 const G = [
-  { id: 'Matt', n: 'متى', range: 'Matt.14.13-21', c: '#8C2F1E' },
-  { id: 'Mark', n: 'مرقس', range: 'Mark.6.30-44', c: '#1F2A44' },
-  { id: 'Luke', n: 'لوقا', range: 'Luke.9.10-17', c: '#3E7A5A' },
-  { id: 'John', n: 'يوحنا', range: 'John.6.1-15', c: '#7A6232' }
+  { id: 'Matt', n: 'متى', range: 'Matt.14.13-21', c: '#193C2C' },
+  { id: 'Mark', n: 'مرقس', range: 'Mark.6.30-44', c: '#193C2C' },
+  { id: 'Luke', n: 'لوقا', range: 'Luke.9.10-17', c: '#48765B' },
+  { id: 'John', n: 'يوحنا', range: 'John.6.1-15', c: '#7D6430' }
 ];
 const ROWS = [
   { t: 'ماذا كان عندهم؟', refs: ['Matt.14.17', 'Mark.6.38', 'Luke.9.13', 'John.6.9'] },

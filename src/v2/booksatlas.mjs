@@ -10,7 +10,7 @@ import { IC, firstSentences, plain } from './ui.mjs';
 
 const D = (await import(path.join(ROOT, 'content/overview-books.mjs'))).default;
 
-export const GROUP_COLOR = { torah: '#8C2F1E', history: '#9A5A24', poetry: '#B39459', major: '#4E5D32', minor: '#6B7A4A', gospels: '#1F2A44', acts: '#34496B', paul: '#4B3D63', general: '#5A6B8C', prophecy: '#7A6232' };
+export const GROUP_COLOR = { torah: '#193C2C', history: '#9A5A24', poetry: '#C9A45C', major: '#4E5D32', minor: '#6B7A4A', gospels: '#193C2C', acts: '#34496B', paul: '#4B3D63', general: '#5A6B8C', prophecy: '#7D6430' };
 const TAGS = { agreed: 'متفق عليه', likely: 'راجح', debated: 'مختلف عليه' };
 const tag = (t) => (t && TAGS[t] ? `<span class="dtag ${t}">${TAGS[t]}</span>` : '');
 
@@ -149,7 +149,7 @@ export function prophetsChart(depth = 1) {
   const PRO = D.prophets.map((p) => ({ ...p, bk: bookById[p.b], n: shortName(bookById[p.b]) }));
   const X0 = 800, X1 = 400, W = 920, H = 30 * PRO.length + 64, P = 24;
   const xr = (y) => W - (P + ((X0 - y) / (X0 - X1)) * (W - 2 * P));
-  const AUD = { n: ['#34496B', 'إلى الشمال'], s: ['#8C2F1E', 'إلى الجنوب'], x: ['#7A6232', 'إلى أمة أخرى'], e: ['#4B3D63', 'في السبي'], r: ['#4E5D32', 'بعد العودة'] };
+  const AUD = { n: ['#34496B', 'إلى الشمال'], s: ['#193C2C', 'إلى الجنوب'], x: ['#7D6430', 'إلى أمة أخرى'], e: ['#4B3D63', 'في السبي'], r: ['#4E5D32', 'بعد العودة'] };
   const marks = [[722, 'سقوط السامرة'], [586, 'سقوط أورشليم'], [538, 'كورش']];
   return `<figure class="ob-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="الأنبياء الكتّاب على خط الزمن من ٨٠٠ إلى ٤٠٠ ق.م">
 ${[800, 700, 600, 500, 400].map((y) => `<g class="obx-ax"><line x1="${xr(y)}" x2="${xr(y)}" y1="26" y2="${H - 24}"/><text x="${xr(y)}" y="${H - 6}">${ar(y)} ق.م</text></g>`).join('')}

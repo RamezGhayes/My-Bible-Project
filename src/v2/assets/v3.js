@@ -251,7 +251,7 @@
   $$('[data-share]').forEach(function (box) {
     var parts = box.getAttribute('data-share').split('|'), book = parts[0], ch = +parts[1];
     var bar = document.createElement('div'); bar.className = 'shr3'; bar.hidden = true;
-    bar.innerHTML = '<span data-sl></span><button type="button" data-xr hidden>شواهد مرتبطة</button><button type="button" data-copy>نسخ</button><button type="button" data-img>صورة للمشاركة</button><button type="button" data-clear aria-label="إلغاء التحديد">×</button>';
+    bar.innerHTML = '<span data-sl></span><button type="button" data-xr hidden>شواهد مرتبطة</button><button type="button" data-copy>نسخ</button><button type="button" data-img>صورة للمشاركة</button><button type="button" data-bm aria-pressed="false">علامة</button><button type="button" data-fav aria-pressed="false">مفضلة</button><button type="button" data-lnk>مشاركة</button><button type="button" data-clear aria-label="إلغاء التحديد">×</button>';
     document.body.appendChild(bar);
     var sel = [];
     var picked = function () { return sel.slice().sort(function (a, b) { return a - b; }); };
@@ -271,6 +271,33 @@
       paint();
     });
     $('[data-clear]', bar).addEventListener('click', function () { sel = []; paint(); });
+    // bookmarks and favourites (editorial redesign): kept in this browser, listed on account.html
+    var ref0 = (box.getAttribute('data-xref') || '').replace(/^(\w+)\.(\d+)$/, '$1.$2');
+    var lget = function (k) { try { return JSON.parse(localStorage.getItem('bs:' + k)) || []; } catch (e) { return []; } };
+    var lset = function (k, v) { try { localStorage.setItem('bs:' + k, JSON.stringify(v)); } catch (e) {} };
+    var marked = function (k, n) { return lget(k).some(function (x) { return x.c === ref0 && x.v.indexOf(n) >= 0; }); };
+    var marks = function () {
+      $$('.v', box).forEach(function (v) { var n = +v.id.slice(1); v.classList.toggle('is-bm', marked('bm', n)); v.classList.toggle('is-fav', marked('fav', n)); });
+      ['bm', 'fav'].forEach(function (k) { var b = $('[data-' + k + ']', bar); if (b) b.setAttribute('aria-pressed', sel.length && sel.every(function (n) { return marked(k, n); }) ? 'true' : 'false'); });
+    };
+    var toggleMark = function (k, word) {
+      var p = picked(); if (!p.length || !ref0) return;
+      var list = lget(k), all = p.every(function (n) { return marked(k, n); });
+      if (all) list = list.map(function (x) { if (x.c === ref0) x.v = x.v.filter(function (n) { return p.indexOf(n) < 0; }); return x; }).filter(function (x) { return x.v.length; });
+      else list.unshift({ c: ref0, v: p, label: refOf(), text: textOf().slice(0, 400), href: location.pathname.replace(/^.*\/book\//, 'book/') + '#v' + p[0], at: Date.now() });
+      lset(k, list.slice(0, 300)); marks();
+      var t = document.getElementById('toast'); if (t) { t.textContent = all ? 'أُزيلت من ' + word : 'أُضيفت إلى ' + word; t.classList.add('on'); setTimeout(function () { t.classList.remove('on'); }, 1800); }
+    };
+    $('[data-bm]', bar).addEventListener('click', function () { toggleMark('bm', 'العلامات'); });
+    $('[data-fav]', bar).addEventListener('click', function () { toggleMark('fav', 'المفضلة'); });
+    $('[data-lnk]', bar).addEventListener('click', function () {
+      var p = picked(); if (!p.length) return;
+      var url = location.origin + location.pathname + '#v' + p[0], t = '«' + textOf() + '» (' + refOf() + ')';
+      if (navigator.share) navigator.share({ title: refOf(), text: t, url: url }).catch(function () {});
+      else if (navigator.clipboard) navigator.clipboard.writeText(t + '\n' + url).then(function () { var b = $('[data-lnk]', bar); b.textContent = 'نُسخ الرابط'; setTimeout(function () { b.textContent = 'مشاركة'; }, 1400); });
+    });
+    var paint0 = paint; paint = function () { paint0(); marks(); };
+    marks();
     $('[data-copy]', bar).addEventListener('click', function () {
       var t = textOf() + '\n(' + refOf() + ')';
       var ok = function () { var b = $('[data-copy]', bar); b.textContent = 'نُسخ'; setTimeout(function () { b.textContent = 'نسخ'; }, 1400); };
@@ -280,20 +307,20 @@
       var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
       var x = c.getContext('2d');
       var draw = function () {
-        x.fillStyle = '#17191E'; x.fillRect(0, 0, W, H);
+        x.fillStyle = '#142F23'; x.fillRect(0, 0, W, H);
         x.strokeStyle = 'rgba(179,148,89,.35)'; x.lineWidth = 2; x.beginPath(); x.arc(W / 2, -120, 620, 0, Math.PI * 2); x.stroke();
-        x.fillStyle = '#B39459'; x.fillRect(W / 2 - 40, 220, 80, 4);
-        x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#FAF8F4';
+        x.fillStyle = '#C9A45C'; x.fillRect(W / 2 - 40, 220, 80, 4);
+        x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#FFFCF6';
         var text = textOf(), size = text.length > 420 ? 40 : text.length > 240 ? 48 : 58, lh = size * 1.85;
-        x.font = size + 'px "Noto Naskh Arabic", serif';
+        x.font = size + 'px "Amiri", "Noto Naskh Arabic", serif';
         var words = text.split(/\s+/), lines = [], ln = '';
         words.forEach(function (w) { var t = ln ? ln + ' ' + w : w; if (x.measureText(t).width > W - 200 && ln) { lines.push(ln); ln = w; } else ln = t; });
         if (ln) lines.push(ln);
         var y0 = Math.max(300, (H - lines.length * lh) / 2);
         lines.forEach(function (l, i) { x.fillText(l, W / 2, y0 + i * lh); });
-        x.font = '600 34px "IBM Plex Sans Arabic", sans-serif'; x.fillStyle = '#D7C49A';
+        x.font = '600 34px "IBM Plex Sans Arabic", sans-serif'; x.fillStyle = '#E1CB99';
         x.fillText(refOf(), W / 2, y0 + lines.length * lh + 50);
-        x.font = '500 30px "Readex Pro", sans-serif'; x.fillStyle = '#A8A296'; x.fillText('لمجد الله', W / 2, H - 90);
+        x.font = '500 30px "Readex Pro", sans-serif'; x.fillStyle = '#87917A'; x.fillText('لمجد الله', W / 2, H - 90);
         c.toBlob(function (blob) {
           var name = 'آية-' + refOf().replace(/[\s:–]+/g, '-') + '.png';
           var file = window.File ? new File([blob], name, { type: 'image/png' }) : null;
@@ -433,19 +460,19 @@
       var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
       var wrap = function (t, max) { var w = t.split(/\s+/), L = [], ln = ''; w.forEach(function (p) { var tt = ln ? ln + ' ' + p : p; if (x.measureText(tt).width > max && ln) { L.push(ln); ln = p; } else ln = tt; }); if (ln) L.push(ln); return L; };
       var draw = function () {
-        x.fillStyle = '#FAF8F4'; x.fillRect(0, 0, W, H);
-        x.strokeStyle = '#B39459'; x.setLineDash([14, 10]); x.lineWidth = 4; x.strokeRect(60, 60, W - 120, H - 120); x.setLineDash([]);
+        x.fillStyle = '#FFFCF6'; x.fillRect(0, 0, W, H);
+        x.strokeStyle = '#C9A45C'; x.setLineDash([14, 10]); x.lineWidth = 4; x.strokeRect(60, 60, W - 120, H - 120); x.setLineDash([]);
         x.direction = 'rtl'; x.textAlign = 'right'; var R = W - 120;
-        x.fillStyle = '#7A6232'; x.font = '600 34px "IBM Plex Sans Arabic", sans-serif'; x.fillText('التزامي هذا الأسبوع', R, 170);
-        x.fillStyle = '#17191E'; x.font = '700 64px "Readex Pro", sans-serif'; x.fillText(title, R, 250);
+        x.fillStyle = '#7D6430'; x.font = '600 34px "IBM Plex Sans Arabic", sans-serif'; x.fillText('التزامي هذا الأسبوع', R, 170);
+        x.fillStyle = '#142F23'; x.font = '700 64px "Readex Pro", sans-serif'; x.fillText(title, R, 250);
         var y = 340;
         chosen.forEach(function (id, n) {
           var i = steps.querySelector('[data-id="' + id + '"]');
-          x.fillStyle = '#8C2F1E'; x.font = '600 36px "IBM Plex Sans Arabic", sans-serif'; x.fillText((n + 1) + '. ' + i.getAttribute('data-t'), R, y); y += 58;
-          x.fillStyle = '#3B3833'; x.font = '36px "IBM Plex Sans Arabic", sans-serif';
+          x.fillStyle = '#193C2C'; x.font = '600 36px "IBM Plex Sans Arabic", sans-serif'; x.fillText((n + 1) + '. ' + i.getAttribute('data-t'), R, y); y += 58;
+          x.fillStyle = '#343832'; x.font = '36px "IBM Plex Sans Arabic", sans-serif';
           wrap(i.getAttribute('data-s'), W - 260).forEach(function (l) { x.fillText(l, R, y); y += 56; }); y += 30;
         });
-        x.textAlign = 'center'; x.fillStyle = '#A8A296'; x.font = '500 30px "Readex Pro", sans-serif'; x.fillText('لمجد الله', W / 2, H - 100);
+        x.textAlign = 'center'; x.fillStyle = '#87917A'; x.font = '500 30px "Readex Pro", sans-serif'; x.fillText('لمجد الله', W / 2, H - 100);
         c.toBlob(function (blob) {
           var name = 'التزامي-' + title.replace(/\s+/g, '-') + '.png', file = window.File ? new File([blob], name, { type: 'image/png' }) : null;
           if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'التزامي هذا الأسبوع' }).catch(function () {}); return; }

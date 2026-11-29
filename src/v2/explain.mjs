@@ -69,7 +69,7 @@ export const explainersFor = (b, n) => EXPLAINERS.filter((x) => x.book === b.id 
 // Small colourful card for the chapter story.
 export function storyCard(x, b, n, depth) {
   const C = chips(x), here = hereOf(x, n);
-  return `<div class="lab" style="color:#D7C49A">شرح مصوّر</div><h2 style="margin-bottom:6px">${esc(x.title)}</h2>
+  return `<div class="lab" style="color:#E1CB99">شرح مصوّر</div><h2 style="margin-bottom:6px">${esc(x.title)}</h2>
 <p style="opacity:.75;font-size:15px;margin-bottom:14px">${here.length && here.length < C.length ? `في هذا الأصحاح: ${here.map((c) => esc(c.label)).join('، ')}` : esc(x.sub)}</p>
 <div class="xstrip${here.length && here.length < C.length ? ' part' : ''}">${C.map((c) => `<span class="${!here.length || here.includes(c) ? 'on' : ''}" style="--c:${c.color};--k:${c.ink}">${glyph(c.icon, 26)}</span>`).join('')}</div>
 <a class="btn l" style="margin-top:16px" href="${explainHref(x, depth, here[0] ? '#' + here[0].id : '')}">افتح الشرح المصوّر</a>`;
@@ -246,9 +246,9 @@ function tabernaclePage(x, depth) {
 <defs><pattern id="sand" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".25" fill="#D9CDB5"/></pattern></defs>
 <rect x="0" y="0" width="50" height="100" fill="#F6F1E6"/><rect x="0" y="0" width="50" height="100" fill="url(#sand)"/>
 <rect x="0" y="0" width="50" height="100" fill="none" stroke="#C9BFAE" stroke-width=".7" stroke-dasharray="1.6 .8"/>
-<path d="M25 96 V44" stroke="#B39459" stroke-width=".55" stroke-dasharray="1.2 1" fill="none"/><path d="M25 40 V22" stroke="#B39459" stroke-width=".55" stroke-dasharray="1.2 1" fill="none" opacity=".6"/>
-<rect x="20" y="10" width="10" height="30" fill="#EADFC6" stroke="#B39459" stroke-width=".4"/>
-<rect x="20" y="10" width="10" height="10" fill="#D9C79A"/>
+<path d="M25 96 V44" stroke="#C9A45C" stroke-width=".55" stroke-dasharray="1.2 1" fill="none"/><path d="M25 40 V22" stroke="#C9A45C" stroke-width=".55" stroke-dasharray="1.2 1" fill="none" opacity=".6"/>
+<rect x="20" y="10" width="10" height="30" fill="#EADFC6" stroke="#C9A45C" stroke-width=".4"/>
+<rect x="20" y="10" width="10" height="10" fill="#E1CB99"/>
 <text class="zl" x="25" y="8.4">قدس الأقداس</text><text class="zl" x="25" y="38.3">القدس</text><text class="zl" x="9" y="86">الدار</text>
 <text class="dir" x="25" y="-3.5">الغرب</text><text class="dir" x="25" y="106">الشرق</text>
 ${S.map((s, i) => `<g class="it" data-it="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">${shape(s, i)}<rect x="${(s.round ? s.x - 4 : s.x - 2)}" y="${(s.round ? s.y - 4 : s.y - 2)}" width="${(s.round ? 8 : s.w + 4)}" height="${(s.round ? 8 : s.h + 4)}" fill="transparent"/>${num(s, i)}</g>`).join('')}
@@ -263,7 +263,7 @@ ${S.map((s, i) => `<g class="it" data-it="${s.id}" tabindex="0" role="button" ar
 </article>`;
   return `${header({ back: `${'../'.repeat(depth)}book/${b.slug}.html`, title: 'شرح مصوّر' })}
 <section class="xhero th">
-<span class="ey" style="color:#D7C49A">${esc(b.name)} ٢٥ – ٤٠ · شرح مصوّر</span>
+<span class="ey" style="color:#E1CB99">${esc(b.name)} ٢٥ – ٤٠ · شرح مصوّر</span>
 <h1>${esc(x.title)}</h1>
 <p class="sub">${esc(x.sub)}</p>
 <div class="xrain">${S.map((s) => `<i style="--c:${s.color}"></i>`).join('')}</div>
@@ -298,7 +298,7 @@ ${scene3d(depth, 'explore')}
 </div>
 <section class="xchrist">
 <div class="dd">${glyph('veil', 70)}</div>
-<span class="ey" style="color:#D7C49A">من القديم إلى الجديد</span>
+<span class="ey" style="color:#E1CB99">من القديم إلى الجديد</span>
 <h2>الحجاب انشق</h2>
 <blockquote>${vq(x.christ.ref)} ${vq(x.christ.ref2)}<small>${refLabel('Heb.10.19-20')}</small></blockquote>
 ${x.christ.p.map((p) => `<p>${md(p)}</p>`).join('')}
@@ -335,7 +335,7 @@ ${row('للفقير بديل', (i) => dot(/^نعم/.test(i.poor), i.color))}
 </article>`;
   return `${header({ back: `${'../'.repeat(depth)}book/${b.slug}.html`, title: 'شرح مصوّر' })}
 <section class="xhero of">
-<span class="ey" style="color:#D7C49A">${esc(b.name)} ${x.range} · شرح مصوّر</span>
+<span class="ey" style="color:#E1CB99">${esc(b.name)} ${x.range} · شرح مصوّر</span>
 <h1>${esc(x.title)}</h1>
 <p class="sub">${esc(x.sub)}</p>
 <div class="ofan">${I.map((i) => `<span style="--c:${i.color};--k:${i.ink}">${glyph(i.icon, 30)}<small>${esc(i.name)}</small></span>`).join('')}</div>
@@ -360,7 +360,7 @@ ${matrix}
 </div>
 <section class="xchrist">
 <div class="oconv">${I.map((i) => `<i style="--c:${i.color}"></i>`).join('')}<span>${glyph('burnt', 40)}</span></div>
-<span class="ey" style="color:#D7C49A">من القديم إلى الجديد</span>
+<span class="ey" style="color:#E1CB99">من القديم إلى الجديد</span>
 <h2>ذبيحة واحدة</h2>
 <blockquote>${vq(x.christ.ref)} ${vq(x.christ.ref2)}<small>${refLabel('Heb.10.12-14')}</small></blockquote>
 ${x.christ.p.map((p) => `<p>${md(p)}</p>`).join('')}
@@ -375,21 +375,21 @@ function atonementPage(x, depth) {
   const r = (ref) => `<a class="r" href="${refHref(ref, depth)}">${refLabel(ref)}</a>`;
   const plan = `<svg class="aplan" viewBox="-14 -8 78 146" role="img" aria-label="مخطط المسكن وما حوله">
 <rect x="-14" y="104" width="78" height="34" fill="#EFE3C8"/>
-<path d="M-14 118c10-4 18 4 28 0s18-4 28 0 18 4 36 0" stroke="#D9C79A" stroke-width=".6" fill="none"/><path d="M-14 128c10-4 18 4 28 0s18-4 28 0 18 4 36 0" stroke="#D9C79A" stroke-width=".6" fill="none"/>
+<path d="M-14 118c10-4 18 4 28 0s18-4 28 0 18 4 36 0" stroke="#E1CB99" stroke-width=".6" fill="none"/><path d="M-14 128c10-4 18 4 28 0s18-4 28 0 18 4 36 0" stroke="#E1CB99" stroke-width=".6" fill="none"/>
 <text class="zl" x="44" y="134">البرية</text><text class="zl" x="0" y="112">خارج المحلة</text>
 <rect x="0" y="0" width="50" height="100" fill="#F6F1E6" stroke="#C9BFAE" stroke-width=".7" stroke-dasharray="1.6 .8" data-z="court"/>
-<rect x="20" y="20" width="10" height="20" fill="#EADFC6" stroke="#B39459" stroke-width=".4" data-z="holy"/>
-<rect x="20" y="10" width="10" height="10" fill="#D9C79A" stroke="#B39459" stroke-width=".4" data-z="most"/>
+<rect x="20" y="20" width="10" height="20" fill="#EADFC6" stroke="#C9A45C" stroke-width=".4" data-z="holy"/>
+<rect x="20" y="10" width="10" height="10" fill="#E1CB99" stroke="#C9A45C" stroke-width=".4" data-z="most"/>
 <path d="M20 20h10" stroke="#2C3E7A" stroke-width="1"/>
 <rect x="22.5" y="67.5" width="5" height="5" fill="#9A4E21"/><circle cx="25" cy="52" r="1.8" fill="#2E7D86"/><rect x="23.75" y="14.25" width="2.5" height="1.5" fill="#7A5A12"/>
 <rect x="15" y="98.5" width="20" height="3" fill="#5B3F8C"/>
 <text class="zl" x="25" y="8.4">قدس الأقداس</text><text class="zl" x="25" y="38.3">القدس</text><text class="zl" x="9" y="86">الدار</text>
-<path id="apath" d="" fill="none" stroke="#B39459" stroke-width=".7" stroke-dasharray="1.4 1"/>
-<g id="ahp"><circle r="3.4" fill="#D7C49A" opacity=".35"><animate attributeName="r" values="2.6;4.4;2.6" dur="2s" repeatCount="indefinite"/></circle><circle r="1.9" fill="#B39459" stroke="#17191E" stroke-width=".4"/></g>
+<path id="apath" d="" fill="none" stroke="#C9A45C" stroke-width=".7" stroke-dasharray="1.4 1"/>
+<g id="ahp"><circle r="3.4" fill="#E1CB99" opacity=".35"><animate attributeName="r" values="2.6;4.4;2.6" dur="2s" repeatCount="indefinite"/></circle><circle r="1.9" fill="#C9A45C" stroke="#142F23" stroke-width=".4"/></g>
 </svg>`;
   return `${header({ back: `${'../'.repeat(depth)}book/${b.slug}.html`, title: 'شرح مصوّر' })}
 <section class="xhero at">
-<span class="ey" style="color:#D7C49A">${esc(b.name)} ${x.range} · شرح مصوّر</span>
+<span class="ey" style="color:#E1CB99">${esc(b.name)} ${x.range} · شرح مصوّر</span>
 <h1>${esc(x.title)}</h1>
 <p class="sub">${esc(x.sub)}</p>
 <div class="xrain">${S.map((s) => `<i style="--c:${s.color}"></i>`).join('')}</div>
@@ -409,7 +409,7 @@ ${scene3d(depth, 'atone')}
 </div>
 <section class="xchrist">
 <div class="dd">${glyph('veil', 70)}</div>
-<span class="ey" style="color:#D7C49A">من القديم إلى الجديد</span>
+<span class="ey" style="color:#E1CB99">من القديم إلى الجديد</span>
 <h2>مرة واحدة</h2>
 <blockquote>${vq(x.christ.ref)}<small>${refLabel(x.christ.ref)}</small></blockquote>
 ${x.christ.p.map((p) => `<p>${md(p)}</p>`).join('')}
@@ -463,7 +463,7 @@ function feastsPage(x, depth) {
   const table = `<div class="ftbl">${I.map((i) => `<a href="#of-${i.id}" data-of-go="${i.id}" style="--c:${i.color};--k:${i.ink}"><span class="fi">${glyph(i.icon, 26)}</span><b>${esc(i.name)}</b><span class="fs">${esc(i.need)}</span><span class="fx">${esc(i.nt)}</span><span class="ftag ${i.christ.tag}">${FTAG[i.christ.tag]}</span></a>`).join('')}</div>`;
   return `${header({ back: `${'../'.repeat(depth)}book/${b.slug}.html`, title: 'شرح مصوّر' })}
 <section class="xhero of fe">
-<span class="ey" style="color:#D7C49A">${esc(b.name)} ${x.range} · شرح مصوّر</span>
+<span class="ey" style="color:#E1CB99">${esc(b.name)} ${x.range} · شرح مصوّر</span>
 <h1>${esc(x.title)}</h1>
 <p class="sub">${esc(x.sub)}</p>
 <div class="ofan">${I.map((i) => `<span style="--c:${i.color};--k:${i.ink}">${glyph(i.icon, 28)}<small>${esc(i.short)}</small></span>`).join('')}</div>
@@ -488,7 +488,7 @@ ${table}
 <div class="blk xhard"><h3>${md(x.hard.q)}</h3><p>${md(x.hard.a)}</p></div>
 </div>
 <section class="xchrist">
-<span class="ey" style="color:#D7C49A">من القديم إلى الجديد</span>
+<span class="ey" style="color:#E1CB99">من القديم إلى الجديد</span>
 <h2>الظل والجسد</h2>
 <blockquote>${vq(x.christ.ref)}<small>${refLabel(x.christ.ref)}</small></blockquote>
 ${x.christ.p.map((p) => `<p>${md(p)}</p>`).join('')}
@@ -539,7 +539,7 @@ ${block(by.E, 70, 300, 220, 62, false)}
 </article>`;
   return `${header({ back: `${'../'.repeat(depth)}book/${b.slug}.html`, title: 'شرح مصوّر' })}
 <section class="xhero of cp">
-<span class="ey" style="color:#D7C49A">${esc(b.name)} ${x.range} · شرح مصوّر</span>
+<span class="ey" style="color:#E1CB99">${esc(b.name)} ${x.range} · شرح مصوّر</span>
 <h1>${esc(x.title)}</h1>
 <p class="sub">${esc(x.sub)}</p>
 <div class="ofan">${I.map((i) => `<span style="--c:${i.color};--k:${i.ink}">${glyph(i.icon, 28)}<small>${esc(i.short)}</small></span>`).join('')}</div>
@@ -560,7 +560,7 @@ ${plan}
 <p class="note">${r('Num.10.14-28')}</p>
 </div>
 <section class="xchrist">
-<span class="ey" style="color:#D7C49A">من القديم إلى الجديد</span>
+<span class="ey" style="color:#E1CB99">من القديم إلى الجديد</span>
 <h2>الله في الوسط</h2>
 <blockquote>${vq(x.christ.ref)}<small>${refLabel(x.christ.ref)}</small></blockquote>
 ${x.christ.p.map((p) => `<p>${md(p)}</p>`).join('')}
@@ -607,7 +607,7 @@ document.getElementById('spreset').addEventListener('click',function(){P.forEach
 </article>`;
   return `${header({ back: `${'../'.repeat(depth)}book/${b.slug}.html`, title: 'شرح مصوّر' })}
 <section class="xhero of sp-h">
-<span class="ey" style="color:#D7C49A">${esc(b.name)} ${x.range} · شرح مصوّر</span>
+<span class="ey" style="color:#E1CB99">${esc(b.name)} ${x.range} · شرح مصوّر</span>
 <h1>${esc(x.title)}</h1>
 <p class="sub">${esc(x.sub)}</p>
 <div class="ofan">${I.map((i) => `<span style="--c:${i.color};--k:${i.ink}">${glyph(i.icon, 28)}<small>${esc(i.short)}</small></span>`).join('')}</div>
@@ -631,7 +631,7 @@ ${scene}
 </div>
 <section class="xchrist">
 <div class="dd">${glyph('serpent', 70)}</div>
-<span class="ey" style="color:#D7C49A">من القديم إلى الجديد</span>
+<span class="ey" style="color:#E1CB99">من القديم إلى الجديد</span>
 <h2>هكذا ينبغي أن يُرفع ابن الإنسان</h2>
 <blockquote>${vq(x.christ.ref)}<small>${refLabel(x.christ.ref)}</small></blockquote>
 ${x.christ.p.map((p) => `<p>${md(p)}</p>`).join('')}
@@ -649,14 +649,14 @@ export function plaguesPresent(x, depth) {
     throw new Error(`Present: fragment not in ${ref}: ${t}`);
   };
   const slides = [];
-  slides.push({ bg: '#17191E', fg: '#FAF8F4', title: x.title, note: 'ابدأ بسؤال: ماذا تعرف عن الضربات العشر؟ ثم اقرأ الخروج ٥: ٢ بصوت عالٍ. سؤال فرعون هو مفتاح القصة: الضربات جواب الله عليه.',
+  slides.push({ bg: '#142F23', fg: '#FFFCF6', title: x.title, note: 'ابدأ بسؤال: ماذا تعرف عن الضربات العشر؟ ثم اقرأ الخروج ٥: ٢ بصوت عالٍ. سؤال فرعون هو مفتاح القصة: الضربات جواب الله عليه.',
     h: `<div class="ps-title"><small>${esc(bookById[x.book].name)} ${ar(x.chapters[0])}–${ar(x.chapters[x.chapters.length - 1])}</small><h1>${esc(x.title)}</h1><p class="v">${esc(piece('Exod.5.2', 'من هو الرب حتى اسمع لقوله'))}…</p><span class="rf">${refLabel('Exod.5.2')} · فرعون لموسى وهارون</span><div class="mo">${P.map((p) => `<i style="--c:${p.color};--k:${p.ink}">${glyph(p.icon, 40)}</i>`).join('')}</div></div>` });
-  slides.push({ bg: '#17191E', fg: '#FAF8F4', title: 'ثلاث جولات وضربة أخيرة', note: 'اطلب من المجموعة أن تكتشف النمط قبل أن تشرحه: ماذا يتكرر في كل جولة من الجولات الثلاث؟',
+  slides.push({ bg: '#142F23', fg: '#FFFCF6', title: 'ثلاث جولات وضربة أخيرة', note: 'اطلب من المجموعة أن تكتشف النمط قبل أن تشرحه: ماذا يتكرر في كل جولة من الجولات الثلاث؟',
     h: `<div class="ps-grid"><h2>ثلاث جولات وضربة أخيرة</h2><div class="g">${x.cycles.map((c) => `<span class="ch">${esc(c.t)}</span>`).join('')}${[0, 1, 2].map((r) => [0, 1, 2].map((c) => P[r * 3 + c])).flat().map((p) => `<span class="t" style="--c:${p.color};--k:${p.ink}">${glyph(p.icon, 34)}${ar(p.n)} · ${esc(p.name)}</span>`).join('')}<span class="t last" style="--c:${P[9].color};--k:${P[9].ink}">${glyph(P[9].icon, 34)}${ar(10)} · ${esc(P[9].name)}</span></div></div>` });
   for (const p of P) slides.push({ bg: p.color, fg: p.ink, title: `${ar(p.n)} · ${p.name}`,
     note: `اقرأ ${refLabel(p.ref)} معاً. سؤال للنقاش: ماذا تعلن هذه الضربة عن الرب؟${p.god.tag === 'explicit' ? '' : ` تنبيه: الربط بـ${p.god.n} ${TAGS[p.god.tag]}، فقدّمه كذلك لا كحقيقة مؤكدة.`}`,
     h: `<div class="ps-pl"><span class="ic">${glyph(p.icon, 170)}</span><div><small>الضربة ${ORD[p.n]} · ${refLabel(p.ref)}</small><h2>${esc(p.name)}</h2><p class="v">${vq(p.key)}</p><span class="rf">${refLabel(p.key)}</span><span class="god">ضد من؟ ${esc(p.god.n)} <em>${TAGS[p.god.tag]}</em></span></div></div>` });
-  slides.push({ bg: '#101216', fg: '#FAF8F4', title: 'الفصح', note: 'اختم بالخروج ١٢: ١٣ ثم ١ كورنثوس ٥: ٧. اسأل: لماذا كان الدم هو الفرق الوحيد؟ وماذا يعني أن المسيح فصحنا؟',
+  slides.push({ bg: '#101216', fg: '#FFFCF6', title: 'الفصح', note: 'اختم بالخروج ١٢: ١٣ ثم ١ كورنثوس ٥: ٧. اسأل: لماذا كان الدم هو الفرق الوحيد؟ وماذا يعني أن المسيح فصحنا؟',
     h: `<div class="ps-end"><span class="ic">${glyph('door', 90)}</span><p class="v">${esc(piece('Exod.12.13', 'فارى الدم واعبر عنكم'))}</p><span class="rf">${refLabel('Exod.12.13')}</span><p class="v s">${vq('1Cor.5.7')}</p><span class="rf">${refLabel('1Cor.5.7')}</span></div>` });
   return presentShell(x, slides);
 }
@@ -687,12 +687,12 @@ export function explainPresent(x, depth) {
   const list = x.id === 'atonement' ? x.steps.map((s) => ({ name: s.t, ref: s.ref, icon: s.icon, color: s.color, ink: '#FFFFFF', what: s.d, label: `الخطوة ${ar(s.n)}` }))
     : (x.items || x.steps).map((it, i) => ({ name: it.name, ref: it.ref, key: it.key, icon: it.icon, color: it.color, ink: it.ink, what: it.what || it.note || it.meaning, label: x.id === 'offerings' ? `ذبيحة ${ar(i + 1)} من ${ar(x.items.length)}` : x.id === 'camp' ? 'جهة من المحلة' : `${ar(i + 1)} من ${ar((x.items || x.steps).length)}` }));
   const slides = [];
-  slides.push({ bg: '#17191E', fg: '#FAF8F4', title: x.title, note: `ابدأ بقراءة ${refLabel(x.heroRef)} بصوت عالٍ، ثم اسأل: ماذا تعرف عن ${x.title}؟`,
+  slides.push({ bg: '#142F23', fg: '#FFFCF6', title: x.title, note: `ابدأ بقراءة ${refLabel(x.heroRef)} بصوت عالٍ، ثم اسأل: ماذا تعرف عن ${x.title}؟`,
     h: `<div class="ps-title"><small>شرح مصوّر · ${esc(bookById[x.book].name)}</small><h1>${esc(x.title)}</h1><p class="v">${vq(x.heroRef)}</p><span class="rf">${refLabel(x.heroRef)}</span><div class="mo">${C.slice(0, 10).map((c) => `<i style="--c:${c.color};--k:${c.ink}">${glyph(c.icon, 40)}</i>`).join('')}</div></div>` });
   for (const it of list) slides.push({ bg: it.color, fg: it.ink || '#FFFFFF', title: it.name,
     note: `${it.ref ? `اقرأ ${refLabel(it.ref)} معاً. ` : ''}سؤال للنقاش: ${ASK[x.id] || 'ماذا يعلّمنا هذا عن الله؟'}`,
     h: `<div class="ps-pl"><span class="ic">${glyph(it.icon, 170)}</span><div><small>${esc(it.label)}${it.ref ? ` · ${refLabel(it.ref)}` : ''}</small><h2>${esc(it.name)}</h2>${it.key ? `<p class="v">${vq(it.key)}</p><span class="rf">${refLabel(it.key)}</span>` : it.what ? `<p class="d">${esc(lead(it.what))}</p>` : ''}</div></div>` });
-  slides.push({ bg: '#101216', fg: '#FAF8F4', title: 'في المسيح', note: `اختم بقراءة ${refLabel(x.christ.ref)}. اسأل: كيف تمّ هذا في المسيح؟`,
+  slides.push({ bg: '#101216', fg: '#FFFCF6', title: 'في المسيح', note: `اختم بقراءة ${refLabel(x.christ.ref)}. اسأل: كيف تمّ هذا في المسيح؟`,
     h: `<div class="ps-end"><span class="ic">${glyph(C[C.length - 1].icon, 90)}</span><p class="v">${vq(x.christ.ref)}</p><span class="rf">${refLabel(x.christ.ref)}</span><p class="v s">${esc(lead(x.christ.p[0], 220))}</p></div>` });
   return presentShell(x, slides);
 }

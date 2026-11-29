@@ -145,7 +145,7 @@
     var seg = $('.ob-seg'), note = $('.ob-ordnote'); seg.hidden = false;
     var tiles = {}; $$('.ob-tile', ord).forEach(function (t) { tiles[t.getAttribute('data-book')] = t; });
     var oursRows = $$('.ob-grp', ord).map(function (g) { return { label: $('.gl', g).outerHTML, ids: $$('.ob-tile', g).map(function (t) { return [t.getAttribute('data-book')]; }) }; });
-    var HEBC = ['#8C2F1E', '#4E5D32', '#B39459'];
+    var HEBC = ['#193C2C', '#4E5D32', '#C9A45C'];
     var hebRows = D.heb.map(function (c, i) { return { label: '<div class="gl"><i style="background:' + HEBC[i] + '"></i><b>' + c[0] + '</b><small>' + AR(c[1].length) + '</small></div>', ids: c[1] }; });
     var build = function (rows) {
       Object.keys(tiles).forEach(function (k) { if (tiles[k].parentNode) tiles[k].parentNode.removeChild(tiles[k]); });

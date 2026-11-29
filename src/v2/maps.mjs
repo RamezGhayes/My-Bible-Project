@@ -106,8 +106,8 @@ const OT_MAPS = [
 ];
 
 const THEMES = {
-  sand: { land: '#EFE6D3', sea: '#B9CFCB', river: '#8DB1B1', ink: '#3b352c', route: '#8C2F1E', faint: '#8d7f68' },
-  navy: { land: '#2D3B5E', sea: '#18223A', river: '#55688F', ink: '#F6EFE3', route: '#D7C49A', faint: '#9AA6C2' }
+  sand: { land: '#EFE6D3', sea: '#B9CFCB', river: '#8DB1B1', ink: '#3b352c', route: '#193C2C', faint: '#8d7f68' },
+  navy: { land: '#2D3B5E', sea: '#18223A', river: '#55688F', ink: '#F6EFE3', route: '#E1CB99', faint: '#9AA6C2' }
 };
 
 function fitVB(pts, minW, aspect) {
@@ -134,7 +134,7 @@ function nePlate(m, theme, { route = true, pins = null, active = [], vb = null, 
       const [px, py] = pts[i];
       const on = active.includes(i);
       if (!on && pins === 'active') return `<circle cx="${px}" cy="${py}" r="${(r * 0.35).toFixed(1)}" fill="${T.route}" opacity=".6"/>`;
-      return `<g><circle cx="${px}" cy="${py}" r="${r.toFixed(1)}" fill="${T.route}" stroke="${T.land}" stroke-width="${(1.5 * k + .5).toFixed(1)}"/><text x="${px}" y="${(py + r * 0.38).toFixed(1)}" font-size="${(r * 1.05).toFixed(1)}" font-family="Readex Pro" font-weight="600" text-anchor="middle" fill="${theme === 'navy' ? '#17191E' : '#fff'}">${ar(i + 1)}</text></g>`;
+      return `<g><circle cx="${px}" cy="${py}" r="${r.toFixed(1)}" fill="${T.route}" stroke="${T.land}" stroke-width="${(1.5 * k + .5).toFixed(1)}"/><text x="${px}" y="${(py + r * 0.38).toFixed(1)}" font-size="${(r * 1.05).toFixed(1)}" font-family="Readex Pro" font-weight="600" text-anchor="middle" fill="${theme === 'navy' ? '#142F23' : '#fff'}">${ar(i + 1)}</text></g>`;
     }).join('');
   }
   return `<svg viewBox="${x} ${y} ${w} ${h}" preserveAspectRatio="xMidYMid ${vb ? 'meet' : 'slice'}" role="img" aria-label="${esc(m.title)}">
@@ -179,11 +179,11 @@ function paulPlate(m, j, { pins = null, active = [], theme = 'sand', vb = null }
   let svg = paulBase.replace('<svg width="100%" height="100%"', '<svg').replace(' style="position: absolute; inset: 0"', '').replace('preserveAspectRatio="xMidYMid meet"', 'preserveAspectRatio="xMidYMid slice"').replace('d="{{otherD}}"', 'd=""').replace('d="{{fullD}}"', 'd=""').replaceAll('d="{{doneD}}"', 'd=""');
   const pinSvg = pins ? pts.map(([px, py], i) => {
     const on = active.includes(i);
-    if (!on && pins === 'active') return `<circle cx="${px}" cy="${py}" r="4" fill="#8C2F1E" opacity=".55"/>`;
-    return `<g><circle cx="${px}" cy="${py}" r="11" fill="#8C2F1E" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py + 4.2}" font-size="11.5" font-family="Readex Pro" font-weight="600" text-anchor="middle" fill="#fff">${ar(i + 1)}</text></g>`;
+    if (!on && pins === 'active') return `<circle cx="${px}" cy="${py}" r="4" fill="#193C2C" opacity=".55"/>`;
+    return `<g><circle cx="${px}" cy="${py}" r="11" fill="#193C2C" stroke="#fff" stroke-width="2"/><text x="${px}" y="${py + 4.2}" font-size="11.5" font-family="Readex Pro" font-weight="600" text-anchor="middle" fill="#fff">${ar(i + 1)}</text></g>`;
   }).join('') : '';
   if (vb) svg = svg.replace('viewBox="0 0 1000 560"', `viewBox="${vb.join(' ')}"`).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"');
-  svg = svg.replace(/<\/svg>\s*$/, `<path d="${d}" fill="none" stroke="#8C2F1E" stroke-width="2.4" stroke-dasharray="8 5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>${pinSvg}</svg>`);
+  svg = svg.replace(/<\/svg>\s*$/, `<path d="${d}" fill="none" stroke="#193C2C" stroke-width="2.4" stroke-dasharray="8 5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>${pinSvg}</svg>`);
   return svg;
 }
 

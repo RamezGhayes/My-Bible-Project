@@ -141,7 +141,7 @@ ${credit('٤ – ٦، ٢٩ – ٤٢')}`));
   const lane = (K, c) => `<div class="ov-lane"><div class="lab"><b>${esc(K.t)}</b><small>العاصمة: ${esc(K.cap)} · ${esc(K.kings)}</small></div><div class="trk"><span style="right:0;width:${pos(K.to)}%;--c:${c}"><em>${ar(K.from)} – ${ar(K.to)} ق.م · نحو ${ar(K.from - K.to)} سنة</em></span></div><p>${esc(K.end.d)} <b>${esc(K.end.y)}</b> (${a(K.end.ref, 1)})</p></div>`;
   out('split', shell(idx('split'), `<div class="ov-note big"><b>${esc(P.division.y)}: انقسام المملكة</b><p>${esc(P.division.d)} (${a(P.division.ref, 1)})</p></div>
 <h2 class="ov-h2">مملكتان</h2>
-<div class="ov-lanes">${lane(P.north, '#34496B')}${lane(P.south, '#8C2F1E')}<div class="ov-axis"><span style="right:0">٩٣١</span><span style="right:${pos(722)}%">٧٢٢</span><span style="right:100%">٥٨٦ ق.م</span></div></div>
+<div class="ov-lanes">${lane(P.north, '#34496B')}${lane(P.south, '#193C2C')}<div class="ov-axis"><span style="right:0">٩٣١</span><span style="right:${pos(722)}%">٧٢٢</span><span style="right:100%">٥٨٦ ق.م</span></div></div>
 ${fix(P.fix, P.fixRef[0])}
 <h2 class="ov-h2">السبي البابلي في ثلاث مراحل</h2>
 <div class="ov-steps">${P.exile.map((x, i) => { chk(x.ref, x.has, 'split'); return `<div><em>${ar(i + 1)}</em><b>${esc(x.y)}</b><span>الملك: ${esc(x.king)}</span><span>${esc(x.prophet)}</span>${a(x.ref, 1)}</div>`; }).join('')}</div>

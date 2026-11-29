@@ -20,7 +20,7 @@ const actsRef = (s) => {
 // short map label for each place (the card title can be longer, like «الرجوع وتثبيت الكنائس»)
 const CITY = { antioch: 'أنطاكية', seleucia: 'سلوكية', salamis: 'سلاميس', paphos: 'بافوس', perga: 'برجة', attalia: 'أتالية', pantioch: 'أنطاكية بيسيدية', iconium: 'إيقونية', lystra: 'لسترة', derbe: 'دربة', galatia: 'غلاطية وفريجية', troas: 'ترواس', neapolis: 'نيابوليس', philippi: 'فيلبي', thessalonica: 'تسالونيكي', berea: 'بيرية', athens: 'أثينا', corinth: 'كورنثوس', cenchreae: 'كنخريا', ephesus: 'أفسس', caesarea: 'قيصرية', macedonia: 'مكدونية', assos: 'أسوس', miletus: 'ميليتس', rhodes: 'رودس', tyre: 'صور', ptolemais: 'بتولمايس', sidon: 'صيدا', myra: 'ميرا', fairhavens: 'المواني الحسنة', storm: 'العاصفة', malta: 'مالطة', syracuse: 'سراكوسا', rhegium: 'ريغيون', puteoli: 'بوطيولي', rome: 'روما', jerusalem: 'أورشليم' };
 const firstCh = (s) => +/أع\s*(\d+)/.exec(s)[1];
-const COLORS = ['#8C2F1E', '#2F5D8C', '#4E7A3A', '#7A4A8C'];
+const COLORS = ['#193C2C', '#2F5D8C', '#4E7A3A', '#7A4A8C'];
 
 export function paulMapPage({ depth, people, imgOf, personHref }) {
   const u = up(depth);

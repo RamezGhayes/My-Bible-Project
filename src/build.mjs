@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PREVIEW, previewSkip, ROOT, config, books, bookById, bookBySlug, bible, ar, esc, md, up, parseRef, refLabel, refHref, bookHref, chapterHref, shortName, verseText, verses } from './lib.mjs';
 import { blocks } from './render.mjs';
-import { page, header, IC, plain, clip, firstSentences, chWord, bkWord, vWord, secWord, countWord, BRAND } from './v2/ui.mjs';
+import { page, header, IC, LI, plain, clip, firstSentences, chWord, bkWord, vWord, secWord, countWord, BRAND, pageHeader, button, sectionHead, featureCard, emptyState } from './v2/ui.mjs';
 import { buildPeople, cardTemplate, cleanName } from './v2/people.mjs';
 import { paulMapPage } from './v2/paulmap.mjs';
 import { studyRefs } from './v2/studyrefs.mjs';
@@ -76,7 +76,7 @@ const cardWithImg = (p, depth) => {
   delete p.img; delete p.imgCredit;
   return html;
 };
-for (const f of fs.readdirSync(path.join(ROOT, 'src/v2/assets'))) fs.copyFileSync(path.join(ROOT, 'src/v2/assets', f), path.join(DIST, 'assets', f));
+fs.cpSync(path.join(ROOT, 'src/v2/assets'), path.join(DIST, 'assets'), { recursive: true });
 
 const PEOPLE = buildPeople(books, content);
 // The preview artifact holds at most 512 files, so it keeps full pages only for curated people.
@@ -103,36 +103,82 @@ function introOverlay(ps) {
 }
 // The old home() was replaced by home6() (Nov 2026); see PROJECT-LOG section 28.
 // ---------- hubs: «الكتاب المقدس» and «استكشف» ----------
+// ---------- Bible library (bible.html; ot.html / nt.html open it pre-filtered) ----------
+const fullBooks = () => books.filter(isFull).length;
+const statusOf = (b) => (isFull(b) ? ['b-full', 'دراسة كاملة'] : studiedCount(b) ? ['b-part', 'دراسة جارية'] : ['b-text', 'النص متاح']);
+function bookCard(b) {
+  const [k, l] = statusOf(b);
+  const c = content[b.id];
+  const sum = c?.intro ? clip(c.intro.summary, 120) : '';
+  const done = studiedCount(b);
+  return `<a class="bcard" id="b-${b.slug}" href="book/${b.slug}.html" data-t="${b.testament}" data-book="${b.id}" data-total="${b.chapters}" data-q="${esc(b.name + ' ' + b.abbr + ' ' + b.groupName)}">
+<span class="bcard-top"><span class="bcard-ord">${ar(b.order)}</span><span class="badge ${k}">${l}</span></span>
+<b class="bcard-name">${esc(b.name)}</b>
+${sum ? `<span class="bcard-sum">${esc(sum)}</span>` : ''}
+<span class="bcard-meta"><span>${chWord(b.chapters)}</span>${done && done < b.chapters ? `<span>${ar(done)} مدروساً</span>` : ''}</span>
+<span class="pbar" aria-hidden="true"><i data-prog style="width:0"></i></span>
+<small class="bcard-read" data-progt></small></a>`;
+}
+function bibleLibrary(file, preset) {
+  const groupsOf = (t) => [...new Set(books.filter((b) => b.testament === t).map((b) => b.groupName))];
+  const testamentBlock = (t) => `<section class="tblock" data-tb="${t}" aria-labelledby="tb-${t}"><header class="tblock-h"><h2 id="tb-${t}">${T_NAME[t]}</h2><p>${t === 'ot' ? 'من الخلق إلى الأنبياء: الوعد والانتظار.' : 'المسيح، والكنيسة، والرجاء الأخير.'} ${bkWord(books.filter((b) => b.testament === t).length)} · ${chWord(books.filter((b) => b.testament === t).reduce((n, b) => n + b.chapters, 0))}</p></header>
+${groupsOf(t).map((g) => `<div class="bgroup" data-group><h3 class="bgroup-h">${esc(g)}</h3><div class="bgrid">${books.filter((b) => b.testament === t && b.groupName === g).map(bookCard).join('')}</div></div>`).join('')}</section>`;
+  const tab = (v, l) => `<button type="button" role="tab" data-tf="${v}" aria-selected="${(preset || 'all') === v}">${l}</button>`;
+  const body = `${pageHeader({ eyebrow: 'الكتاب المقدس', title: preset ? T_NAME[preset] : 'مكتبة الأسفار', lead: `الأسفار الستة والستون بنص ${esc(config.bibleVersion.split('،')[0])} الكامل. ${ar(fullBooks())} سفراً عليها دراسة كاملة حتى الآن، وكل الأسفار متاحة للقراءة.` })}
+<a class="ovband" href="overview.html"><span class="ovband-ic">${LI('explore')}</span><span><small>ابدأ من هنا إن كنت جديداً</small><b>نظرة عامة على الكتاب المقدس</b><span>الأسفار الستة والستون في صفحة تفاعلية، ثم القصة كلها في محطات قصيرة مصوّرة.</span></span>${LI('chevL')}</a>
+<div class="libtools">
+  <label class="field-search">${LI('search')}<input type="search" id="bq" placeholder="ابحث عن سفر بالاسم أو الاختصار" aria-label="ابحث عن سفر"></label>
+  <div class="seg" role="tablist" aria-label="العهد">${tab('all', 'الكل')}${tab('ot', 'العهد القديم')}${tab('nt', 'العهد الجديد')}</div>
+  <div class="seg" role="group" aria-label="الحالة"><button type="button" data-sf="all" aria-pressed="true">كل الأسفار</button><button type="button" data-sf="study" aria-pressed="false">المدروسة فقط</button></div>
+</div>
+<section class="recent" id="recent" hidden aria-labelledby="rc-t"><h2 id="rc-t" class="mini-h">${LI('history')}فتحتها مؤخراً</h2><div class="recent-row" id="recent-row"></div></section>
+<div id="blib" data-preset="${preset || 'all'}">${testamentBlock('ot')}${testamentBlock('nt')}</div>
+<div id="bnone" hidden>${emptyState({ icon: 'search', title: 'لا يوجد سفر بهذا الاسم', text: 'جرّب كلمة أقصر، أو اسم السفر دون «سفر» أو «إنجيل».' })}</div>
+<script>window.BOOKS=${JSON.stringify(books.map((b) => [b.id, b.name, b.slug, b.chapters, b.testament]))};</script>`;
+  const trail = [['الرئيسية', 'index.html'], ['الكتاب المقدس', 'bible.html'], ...(preset ? [[T_NAME[preset]]] : [])];
+  write(file, page({ title: preset ? T_NAME[preset] : 'الكتاب المقدس', depth: 0, nav: 'bible', body, cls: 'biblelib', trail }));
+}
 function hubs() {
-  const tcard = (t, d) => { const list = books.filter((b) => b.testament === t); const ch = list.reduce((n, b) => n + b.chapters, 0); return `<a class="h3t" href="${t}.html"><b>${T_NAME[t]}</b><span class="d">${d}</span><span class="mt"><span>${bkWord(list.length)} · ${chWord(ch)}</span><span class="go">افتح ${IC.chev}</span></span></a>`; };
-  write('bible.html', page({ title: 'الكتاب المقدس', depth: 0, nav: 'bible', cls: 'v3 v5hub', body: `<section class="hub5h"><a class="back5" href="index.html">${BACK} العودة إلى الرئيسية</a><h1>الكتاب المقدس</h1><p>اختر العهد، ثم السفر، ثم الأصحاح.</p>
-<div class="h3tg bib5">${tcard('ot', 'من الخلق إلى الأنبياء: الوعد والانتظار.')}${tcard('nt', 'المسيح، والكنيسة، والرجاء الأخير.')}</div>
-<a class="ov-cta" href="overview.html"><span><small>ابدأ من هنا إن كنت جديداً</small><b>نظرة عامة على الكتاب المقدس</b><span>الأسفار الستة والستون في صفحة تفاعلية، ثم القصة كلها في صفحات قصيرة مصوّرة: العصور، والشخصيات، والأنبياء، وما بين العهدين، وحياة المسيح.</span></span>${IC.chev}</a></section>` }));
-  const items = [
-    ['overview.html', IC.time, 'نظرة عامة على الكتاب المقدس', 'الأسفار الستة والستون، والقصة كلها في صفحات مصوّرة.'],
-    ['people.html', IC.person, 'الشخصيات', 'بطاقة لكل شخص في الأصحاحات المدروسة.'],
-    ['maps.html', IC.map, 'الخرائط والشروح', 'المسكن، والضربات، ويوم الكفارة، والخروج.'],
-    ['maps/paul.html', IC.map, 'رحلات بولس', 'خريطة تفاعلية، محطة بعد محطة.'],
-    ['journey.html', IC.time, 'القصة في مراحل', 'تاريخ الفداء على خط واحد.'],
-    ['tree.html', IC.web, 'شجرة العائلة', 'نسب المسيح من آدم.'],
-    ['topics.html', IC.list, 'الموضوعات', 'العقائد الكتابية بترتيب وستمنستر.'],
-    ['glossary.html', IC.read, 'القاموس', 'كلمات فاندايك الصعبة، بمصدرها.'],
-    ['harmony.html', IC.shelf, 'الأناجيل جنباً إلى جنب', 'حدث واحد في الأناجيل الأربعة.'],
-    ['library.html', IC.col, 'المكتبة', 'كتب ومراجع مُصلَحة للتوسع.']
+  bibleLibrary('bible.html');
+  const card = ([h, i, t, d]) => featureCard({ href: h, icon: i, title: t, text: d });
+  const groups = [
+    ['القصة الكتابية', 'الكتاب المقدس قصة واحدة تتجه نحو المسيح.', [['overview.html', 'explore', 'نظرة عامة على الكتاب المقدس', 'الأسفار الستة والستون، والقصة كلها في محطات مصوّرة.'], ['journey.html', 'timeline', 'الخط الزمني: القصة في مراحل', 'تاريخ الفداء على خط واحد.'], ['tree.html', 'tree', 'شجرة العائلة', 'نسب المسيح من آدم.']]],
+    ['الناس والأماكن', 'من شارك في الأحداث، وأين جرت.', [['people.html', 'users', 'الشخصيات', 'بطاقة لكل شخص في الأصحاحات المدروسة.'], ['maps.html', 'map', 'الخرائط والشروح المصوّرة', 'المسكن، والضربات، ويوم الكفارة، والخروج.'], ['maps/paul.html', 'route', 'رحلات بولس', 'خريطة تفاعلية، محطة بعد محطة.']]],
+    ['أدوات الدراسة', 'للتعمق في كلمات النص وعقائده.', [['topics.html', 'studies', 'الموضوعات', 'العقائد الكتابية بترتيب وستمنستر.'], ['glossary.html', 'dict', 'القاموس', 'كلمات فاندايك الصعبة، بمصدرها.'], ['harmony.html', 'columns', 'الأناجيل جنباً إلى جنب', 'حدث واحد في الأناجيل الأربعة.'], ['library.html', 'library', 'المكتبة', 'كتب ومراجع مُصلَحة للتوسع.']]],
   ];
-  write('explore.html', page({ title: 'استكشف', depth: 0, nav: 'explore', cls: 'v3 v5hub', body: `<section class="hub5h"><a class="back5" href="index.html">${BACK} العودة إلى الرئيسية</a><h1>استكشف</h1><p>أدوات تساعدك على رؤية الكتاب كله: أشخاصه، وأماكنه، وعقائده.</p>
-<div class="ex5">${items.map(([h, e, b, d]) => `<a href="${h}"><span class="e">${e}</span><span><b>${b}</b><small>${d}</small></span><span class="g5">${IC.chev}</span></a>`).join('')}</div></section>` }));
+  write('explore.html', page({ title: 'استكشف', depth: 0, nav: 'explore', cls: 'explorepage', trail: [['الرئيسية', 'index.html'], ['استكشف']], body: `${pageHeader({ eyebrow: 'استكشف', title: 'القصة، والناس، والأماكن', lead: 'أدوات تساعدك على رؤية الكتاب كله: أشخاصه، وأماكنه، وعقائده.' })}
+${groups.map(([t, d, items], i) => `<section class="hsec2" aria-labelledby="eg${i}">${sectionHead(`<span id="eg${i}">${t}</span>`, { sub: d })}<div class="start3">${items.map(card).join('')}</div></section>`).join('')}` }));
 }
 
-// ---------- testaments: books carousel ----------
-function testament(t) {
-  const list = books.filter((b) => b.testament === t);
-  const groups = [...new Set(list.map((b) => b.groupName))];
-  const chs = list.reduce((a, b) => a + b.chapters, 0);
-  const card = (b) => { const st = isFull(b) ? '<i class="s5 f" title="دراسة كاملة"></i>' : studiedCount(b) ? '<i class="s5 p" title="دراسة جارية"></i>' : ''; return `<a class="bk5" href="book/${b.slug}.html" id="b-${b.slug}"><b>${esc(shortName(b))}</b><small>${chWord(b.chapters)}</small>${st}</a>`; };
-  const body = `<section class="bk3h hd5"><svg class="rings" viewBox="0 0 760 760" aria-hidden="true"><circle cx="380" cy="380" r="370"/><circle cx="380" cy="380" r="290" stroke-dasharray="2 10"/></svg><div class="in"><a class="back5 lt" href="bible.html">${BACK} العودة إلى الكتاب المقدس</a><span class="ey">${bkWord(list.length)} · ${chWord(chs)}</span><h1>${T_NAME[t]}</h1><p class="lg5"><span><i class="s5 f"></i>دراسة كاملة</span><span><i class="s5 p"></i>دراسة جارية</span><span><i class="s5"></i>النص متاح</span></p></div></section>
-<div class="z5 bkl5">${groups.map((g) => `<section class="grp5"><h2>${esc(g)}</h2><div class="bkg5">${list.filter((b) => b.groupName === g).map(card).join('')}</div></section>`).join('')}</div>`;
-  write(`${t}.html`, page({ title: T_NAME[t], depth: 0, nav: t, body, cls: 'v3 v5hub' }));
+// ---------- search page (same index as the search panel) ----------
+function searchPage() {
+  const cats = [['all', 'الكل'], ['sv', 'في نص الكتاب'], ['r', 'شواهد'], ['bic', 'أسفار وأصحاحات'], ['tg', 'موضوعات وقاموس'], ['p', 'شخصيات'], ['xm', 'شروح وخرائط'], ['l', 'المكتبة']];
+  const body = `${pageHeader({ eyebrow: 'البحث', title: 'ابحث في الكتاب والدراسات', lead: 'اكتب اسم سفر، أو شاهداً بأي صيغة مثل «يو ٣: ١٦»، أو اسم شخصية أو موضوع.' })}
+<div class="spage" id="spage"><div class="srch inline" id="srch" role="search"><div class="sbox"><div class="sin">${IC.search}<input type="search" id="sq" placeholder="مثال: رومية ٨، يوم الكفارة، إبراهيم، التبرير" autocomplete="off" enterkeyhint="search" aria-label="بحث" autofocus></div>
+<div class="seg scat" role="tablist" aria-label="نوع النتيجة">${cats.map(([k, l], i) => `<button type="button" role="tab" data-scat="${k}" aria-selected="${i === 0}">${l}</button>`).join('')}</div>
+<div class="sres" id="sres" aria-live="polite"></div></div></div></div>`;
+  write('search.html', page({ title: 'البحث', depth: 0, nav: 'search', body, cls: 'searchpage', noSearchOverlay: true, trail: [['الرئيسية', 'index.html'], ['البحث']] }));
+}
+
+// ---------- my account: progress kept in this browser (and synced by account.js once sign-in is configured) ----------
+function accountPage() {
+  const body = `${pageHeader({ eyebrow: 'حسابي', title: 'قراءتي ومحفوظاتي', lead: 'تقدّمك، وخطط الخلوة، والعلامات، والمفضلة. تُحفظ في هذا المتصفح، وتُزامَن خطط القراءة بين أجهزتك حين تسجّل الدخول.', actions: button('تسجيل الدخول', 'login.html', { kind: 'secondary', icon: 'login' }) })}
+<div class="dash" id="dash">
+<section class="dcard dcont" aria-labelledby="d1"><h2 id="d1" class="mini-h">${LI('bible')}تابع القراءة</h2><div data-dcont>${emptyState({ icon: 'bible', title: 'لم تبدأ القراءة بعد', text: 'افتح أي أصحاح، وسيظهر هنا لتعود إليه.', action: button('ابدأ من التكوين ١', 'book/genesis/1.html', { kind: 'primary' }) })}</div></section>
+<section class="dcard dstats" aria-labelledby="d2"><h2 id="d2" class="mini-h">${LI('checkCircle')}التقدّم</h2><div data-dstats></div></section>
+<section class="dcard" aria-labelledby="d7"><h2 id="d7" class="mini-h">${LI('sun')}خطط الخلوة</h2><div data-dplans data-empty="لم تبدأ خطة قراءة بعد."></div></section>
+<section class="dcard" aria-labelledby="d5"><h2 id="d5" class="mini-h">${LI('history')}سجل القراءة</h2><div data-dhist></div></section>
+<section class="dcard" aria-labelledby="d3"><h2 id="d3" class="mini-h">${LI('bookmark')}العلامات</h2><div data-dlist="bm" data-empty="لم تضع علامة على أي آية بعد. اضغط آية في القارئ ثم «علامة»."></div></section>
+<section class="dcard" aria-labelledby="d4"><h2 id="d4" class="mini-h">${LI('heart')}المفضلة</h2><div data-dlist="fav" data-empty="لا آيات مفضلة بعد. اضغط آية في القارئ ثم «مفضلة»."></div></section>
+<section class="dcard" aria-labelledby="d6"><h2 id="d6" class="mini-h">${LI('checkCircle')}التقدّم في الأسفار</h2><div data-dbooks></div></section>
+</div>
+<p class="muted dnote"><button type="button" class="btn-text" data-dclear>${LI('trash')}امسح بيانات هذا المتصفح</button></p>
+<script>window.BOOKS=${JSON.stringify(books.map((b) => [b.id, b.name, b.slug, b.chapters, b.testament]))};window.PLANS=${JSON.stringify(Object.fromEntries(PLANS_UI.PLANS.map((P) => [P.id, [P.t, P.days.length]])))};</script>`;
+  write('account.html', page({ title: 'حسابي', depth: 0, nav: 'account', body, cls: 'accountpage', trail: [['الرئيسية', 'index.html'], ['حسابي']] }));
+}
+function notFound() {
+  const body = `<div class="nf">${emptyState({ icon: 'alert', title: 'هذه الصفحة غير موجودة', text: 'ربما تغيّر الرابط أو كُتب خطأً. ابحث عمّا تريد، أو ارجع إلى الصفحة الرئيسية.', action: `<div class="phead-act">${button('الصفحة الرئيسية', '/index.html', { icon: 'home' })}${button('ابحث', '/search.html', { kind: 'secondary', icon: 'search' })}</div>` })}</div>`;
+  write('404.html', page({ title: 'الصفحة غير موجودة', depth: 0, body, cls: 'nfpage' }).replace(/(href|src)="assets\//g, '$1="/assets/').replace(/href="(index|bible|plans|explore|topics|library|search|account|manifest)\.(html|webmanifest)"/g, 'href="/$1.$2"').replace('data-root=""', 'data-root="/"'));
 }
 
 // ---------- book: chapters carousel ----------
@@ -146,7 +192,7 @@ function bookPage(b) {
   const skip = previewSkip(b);
   const I = c?.intro;
   const TG = { agreed: 'متفق عليه', likely: 'راجح', debated: 'مختلف عليه' };
-  const PC = ['#8C2F1E', '#A8584A', '#B39459', '#4E5D32', '#1F2A44', '#4B3D63', '#7A6232', '#34496B'];
+  const PC = ['#193C2C', '#A8584A', '#C9A45C', '#4E5D32', '#193C2C', '#4B3D63', '#7D6430', '#34496B'];
   const href = (n) => (skip ? '#' : `${b.slug}/${n}.html`);
   const vs = bible(b.id).chapters;
   const cards = vs.map((ch, i) => {
@@ -233,10 +279,10 @@ function aboutPage(b) {
   const hv = I.heroVerse ? `<div class="otnt" style="margin:18px 0 0"><div style="background:var(--cream)"><small>${refLabel(I.heroVerse)}</small><span class="s">${esc(quoteText(I.heroVerse))}</span></div></div>` : '';
   const idx = `<div class="pg idx" id="pg-idx">
 ${header({ back: `../${b.slug}.html`, title: 'عن السفر' })}
-<div class="dh" style="padding-top:18px"><span class="ey">${md(I.eyebrow || b.groupName)}</span><h1 style="font-size:34px">${esc(I.title || b.name)}</h1><p class="lead" style="color:#3b3934;font-family:var(--body);font-size:16px;margin-top:8px">${md(I.summary)}</p>${hv}
+<div class="dh" style="padding-top:18px"><span class="ey">${md(I.eyebrow || b.groupName)}</span><h1 style="font-size:34px">${esc(I.title || b.name)}</h1><p class="lead" style="color:#343832;font-family:var(--body);font-size:16px;margin-top:8px">${md(I.summary)}</p>${hv}
 <dl class="facts">${I.facts.map((f) => `<div><dt><span class="dot ${f.tag || 'agreed'}"></span>${md(f.k)}</dt><dd>${md(f.v)}</dd></div>`).join('')}</dl>${ctxNav}</div>
 <div class="sec-t" style="margin-inline:24px">المقدمة في ${secWord(S.length)}</div>
-<div class="bento" style="padding-top:4px">${tiles}<a class="tile w t-map" href="../${b.slug}.html" style="min-height:110px;background:var(--ink)"><span class="tl" style="position:static;color:var(--gold2)"><span>${chWord(b.chapters)}</span>${IC.chev}</span><span class="tt" style="color:#fff">ادرس الأصحاحات</span></a></div>
+<div class="bento" style="padding-top:4px">${tiles}<a class="tile w t-map" href="../${b.slug}.html" style="min-height:110px;background:var(--deep)"><span class="tl" style="position:static;color:var(--gold2)"><span>${chWord(b.chapters)}</span>${IC.chev}</span><span class="tt" style="color:#fff">ادرس الأصحاحات</span></a></div>
 </div>`;
   const dets = S.map((s, i) => `<div class="pg det" id="sec${i + 1}" data-det>
 <header class="sh"><a class="b" href="#">${IC.back}المقدمة</a><span class="t">${md(s.short || s.title)}</span><a class="b" href="../${b.slug}.html" aria-label="الأصحاحات">${IC.list}</a></header>
@@ -313,37 +359,37 @@ function chapterPage(b, n) {
   // --- story cards ---
   const card = (bg, fg, html, more) => ({ bg, fg, html, more });
   const cards = [];
-  cards.push(card('#17191E', '#FAF8F4', `<div class="lab">${chTitle(b, n)}</div><h1>${md(S.title)}</h1><p style="margin-top:14px;opacity:.75" class="clip">${esc(firstSentences(S.where, 80))}</p><p style="margin-top:26px;font-family:var(--ui);font-size:13px;opacity:.5">${vWord(vs.length)} · نحو ${ar(mins)} دقائق</p>`));
+  cards.push(card('#142F23', '#FFFCF6', `<div class="lab">${chTitle(b, n)}</div><h1>${md(S.title)}</h1><p style="margin-top:14px;opacity:.75" class="clip">${esc(firstSentences(S.where, 80))}</p><p style="margin-top:26px;font-family:var(--ui);font-size:13px;opacity:.5">${vWord(vs.length)} · نحو ${ar(mins)} دقائق</p>`));
   const steps = (S.pericopes?.length >= 2 ? S.pericopes.map((p) => [String(p.at), p.t]) : outline.map((o) => [String(o.r).split(/[-–]/)[0], o.t])).slice(0, 6);
-  cards.push(card('#FAF8F4', '#17191E', `<div class="lab">في دقيقة</div><h2>ماذا يحدث هنا؟</h2><ol>${steps.map(([at, t]) => `<li><small>${ar(at)}</small><span>${md(clip(t, 90))}</span></li>`).join('')}</ol>`, 'sum'));
+  cards.push(card('#FFFCF6', '#142F23', `<div class="lab">في دقيقة</div><h2>ماذا يحدث هنا؟</h2><ol>${steps.map(([at, t]) => `<li><small>${ar(at)}</small><span>${md(clip(t, 90))}</span></li>`).join('')}</ol>`, 'sum'));
   const opening = (() => { let s = ''; for (const v of vs) { if (s.length > 180) break; s += (s ? ' ' : '') + v.text; } return clip(s, 260); })();
-  cards.push(card('#F2EEE6', '#17191E', `<div class="lab">النص</div><p style="font-family:var(--nas);font-size:21px;line-height:2.05" class="clip">${esc(opening)}</p><a class="btn d" href="#read">${IC.read}اقرأ الأصحاح كاملاً</a>`));
+  cards.push(card('#EFE7D8', '#142F23', `<div class="lab">النص</div><p style="font-family:var(--nas);font-size:21px;line-height:2.05" class="clip">${esc(opening)}</p><a class="btn d" href="#read">${IC.read}اقرأ الأصحاح كاملاً</a>`));
   if (hit) {
     const J = hit.m.journeys[hit.j];
-    cards.push(card('#1F2A44', '#FAF8F4', `<div class="lab">الخريطة · ${esc(hit.m.title)}</div><h2 style="margin-bottom:12px">${esc(J.stops[hit.idx[0]].n)}${hit.idx.length > 1 ? ' إلى ' + esc(J.stops[hit.idx[hit.idx.length - 1]].n) : ''}</h2><div class="smap">${thumb(hit, 'navy', 'active')}</div><div class="legend">${hit.idx.slice(0, 6).map((i) => `<span><b>${ar(i + 1)}</b>${esc(J.stops[i].n)}</span>`).join('')}</div>`, 'map'));
+    cards.push(card('#193C2C', '#FFFCF6', `<div class="lab">الخريطة · ${esc(hit.m.title)}</div><h2 style="margin-bottom:12px">${esc(J.stops[hit.idx[0]].n)}${hit.idx.length > 1 ? ' إلى ' + esc(J.stops[hit.idx[hit.idx.length - 1]].n) : ''}</h2><div class="smap">${thumb(hit, 'navy', 'active')}</div><div class="legend">${hit.idx.slice(0, 6).map((i) => `<span><b>${ar(i + 1)}</b>${esc(J.stops[i].n)}</span>`).join('')}</div>`, 'map'));
   } else if (S.places?.length) {
-    cards.push(card('#F2EEE6', '#17191E', `<div class="lab">الأماكن</div><h2>أماكن في هذا الأصحاح</h2><ol>${S.places.slice(0, 4).map((p) => `<li><span><b style="font-family:var(--ui);font-weight:500">${md(p.n)}</b><br><span style="font-size:14.5px;opacity:.75">${md(clip(p.d, 90))}</span></span></li>`).join('')}</ol>`, 'map'));
+    cards.push(card('#EFE7D8', '#142F23', `<div class="lab">الأماكن</div><h2>أماكن في هذا الأصحاح</h2><ol>${S.places.slice(0, 4).map((p) => `<li><span><b style="font-family:var(--ui);font-weight:500">${md(p.n)}</b><br><span style="font-size:14.5px;opacity:.75">${md(clip(p.d, 90))}</span></span></li>`).join('')}</ol>`, 'map'));
   }
   const XS = explainersFor(b, n);
-  for (const x of XS) cards.push(card('#14161C', '#FAF8F4', xStory(x, b, n, depth)));
+  for (const x of XS) cards.push(card('#142F23', '#FFFCF6', xStory(x, b, n, depth)));
   if (people.length || groups.length) {
     const rows = [...people.slice(0, 5).map(({ p, d }) => `<a class="pr" href="#p-${p.id}"><span class="av${pimgSrc(p, depth) ? ' pic' : ''}">${pimgSrc(p, depth) ? `<img src="${pimgSrc(p, depth)}" alt="" loading="lazy">` : esc(p.mono)}</span><span><b>${esc(p.prof ? p.prof.full : p.label)}</b><small>${esc(p.prof ? p.prof.role : clip(d, 60))}</small></span>${IC.chev}</a>`), ...groups.slice(0, Math.max(0, 4 - people.length)).map((g) => `<div class="pr"><span class="av" style="font-size:16px;color:#888">·</span><span><b>${md(g.n)}</b><small>${esc(clip(g.d, 60))}</small></span></div>`)];
-    cards.push(card('#17191E', '#FAF8F4', `<div class="lab">الشخصيات</div><h2>من في القصة؟</h2><div>${rows.join('')}</div>`, people.length ? null : null));
+    cards.push(card('#142F23', '#FFFCF6', `<div class="lab">الشخصيات</div><h2>من في القصة؟</h2><div>${rows.join('')}</div>`, people.length ? null : null));
   }
-  if (kvRef) cards.push(card('#FAF8F4', '#17191E', `<div class="lab">الآية المفتاحية</div><q class="q">${esc(clip(quoteText(kvRef), 260))}</q><span class="ref">${refLabel(kvRef)}</span>`, 'refs'));
+  if (kvRef) cards.push(card('#FFFCF6', '#142F23', `<div class="lab">الآية المفتاحية</div><q class="q">${esc(clip(quoteText(kvRef), 260))}</q><span class="ref">${refLabel(kvRef)}</span>`, 'refs'));
   if (pair) {
-    cards.push(card('#17191E', '#FAF8F4', `<div class="lab" style="color:#D7C49A">من القديم إلى الجديد</div><h2>${b.testament === 'ot' ? 'الوعد يجد تحقيقه' : 'الجديد يتمم القديم'}</h2><div class="thread">
-<div class="bx" style="background:#23262D"><small>العهد القديم · ${refLabel(pair.ot)}</small><span class="s">${esc(clip(quoteText(pair.ot), 170))}</span></div>
+    cards.push(card('#142F23', '#FFFCF6', `<div class="lab" style="color:#E1CB99">من القديم إلى الجديد</div><h2>${b.testament === 'ot' ? 'الوعد يجد تحقيقه' : 'الجديد يتمم القديم'}</h2><div class="thread">
+<div class="bx" style="background:#254D3A"><small>العهد القديم · ${refLabel(pair.ot)}</small><span class="s">${esc(clip(quoteText(pair.ot), 170))}</span></div>
 <div class="ln">يتحقق في</div>
-<div class="bx" style="background:#FAF8F4;color:#17191E"><small>العهد الجديد · ${refLabel(pair.nt)}</small><span class="s">${esc(clip(quoteText(pair.nt), 170))}</span></div></div>
+<div class="bx" style="background:#FFFCF6;color:#142F23"><small>العهد الجديد · ${refLabel(pair.nt)}</small><span class="s">${esc(clip(quoteText(pair.nt), 170))}</span></div></div>
 ${christ[0] ? `<p style="font-size:15.5px;margin-top:16px;opacity:.75" class="clip">${esc(firstSentences(christ[0], 60))}</p>` : ''}`, 'christ'));
   } else if (christ[0]) {
-    cards.push(card('#17191E', '#FAF8F4', `<div class="lab" style="color:#D7C49A">المسيح في هذا الأصحاح</div><p style="font-family:var(--nas);font-size:21px;line-height:1.95" class="clip">${esc(firstSentences(christ[0], 160))}</p>`, 'christ'));
+    cards.push(card('#142F23', '#FFFCF6', `<div class="lab" style="color:#E1CB99">المسيح في هذا الأصحاح</div><p style="font-family:var(--nas);font-size:21px;line-height:1.95" class="clip">${esc(firstSentences(christ[0], 160))}</p>`, 'christ'));
   }
-  if (W) cards.push(card('#F2EEE6', '#17191E', `<div class="lab">كلمة من الأصل ${isHeb ? 'العبري' : 'اليوناني'}</div><div class="heb">${esc(String(W.orig || '').split(' (')[0])}</div><h2 style="margin:6px 0 10px">${md(W.w)}</h2><p class="clip" style="font-size:16.5px">${md(clip(W.d, 260))}</p>`, 'word'));
-  if (S.views) cards.push(card('#1F2A44', '#FAF8F4', `<div class="lab">${md(S.views.t || 'قراءتان للنص')}</div><h2 style="font-size:23px">كيف يقرأ المفسرون هذا النص؟</h2><div class="vw"><div><small>لاهوت العهد</small><p>${md(clip(S.views.covenant, 200))}</p></div><div><small>التدبيرية</small><p>${md(clip(S.views.dispensational, 200))}</p></div></div>`, 'views'));
-  if (S.questions?.length) cards.push(card('#FAF8F4', '#17191E', `<div class="lab">للتأمل</div><h2 style="font-size:23px">${md(S.questions[0])}</h2>${S.apply ? `<div style="border-top:1px solid #E4DED3;padding-top:14px;margin-top:4px"><div class="lab" style="margin-bottom:6px">خطوة للحياة</div><p style="font-size:16.5px" class="clip">${md(clip(arr(S.apply)[0], 300))}</p></div>` : ''}`, 'you'));
-  cards.push(card('#17191E', '#FAF8F4', `<div class="lab">نهاية الأصحاح</div><h2>تريد أن تتعمق؟</h2><p style="opacity:.75">الخلفيات، والكلمات، والأسئلة الصعبة، وما قاله معلمو الكنيسة.</p>
+  if (W) cards.push(card('#EFE7D8', '#142F23', `<div class="lab">كلمة من الأصل ${isHeb ? 'العبري' : 'اليوناني'}</div><div class="heb">${esc(String(W.orig || '').split(' (')[0])}</div><h2 style="margin:6px 0 10px">${md(W.w)}</h2><p class="clip" style="font-size:16.5px">${md(clip(W.d, 260))}</p>`, 'word'));
+  if (S.views) cards.push(card('#193C2C', '#FFFCF6', `<div class="lab">${md(S.views.t || 'قراءتان للنص')}</div><h2 style="font-size:23px">كيف يقرأ المفسرون هذا النص؟</h2><div class="vw"><div><small>لاهوت العهد</small><p>${md(clip(S.views.covenant, 200))}</p></div><div><small>التدبيرية</small><p>${md(clip(S.views.dispensational, 200))}</p></div></div>`, 'views'));
+  if (S.questions?.length) cards.push(card('#FFFCF6', '#142F23', `<div class="lab">للتأمل</div><h2 style="font-size:23px">${md(S.questions[0])}</h2>${S.apply ? `<div style="border-top:1px solid #E5DDCF;padding-top:14px;margin-top:4px"><div class="lab" style="margin-bottom:6px">خطوة للحياة</div><p style="font-size:16.5px" class="clip">${md(clip(arr(S.apply)[0], 300))}</p></div>` : ''}`, 'you'));
+  cards.push(card('#142F23', '#FFFCF6', `<div class="lab">نهاية الأصحاح</div><h2>تريد أن تتعمق؟</h2><p style="opacity:.75">الخلفيات، والكلمات، والأسئلة الصعبة، وما قاله معلمو الكنيسة.</p>
 <a class="btn l" href="#study">${IC.list}الدراسة الكاملة</a>
 ${next ? `<a class="btn o" style="margin-top:10px" href="${chapterHref(next.b, next.n, depth)}">${chTitle(next.b, next.n)}${study(next.b, next.n) ? ' · ' + md(study(next.b, next.n).title) : ''}</a>` : ''}`));
 
@@ -360,7 +406,7 @@ ${next ? `<a class="btn o" style="margin-top:10px" href="${chapterHref(next.b, n
   const tiles = [];
   // Christ (wide)
   tiles.push({ w: 1, h: `<a class="tile w t-christ" href="#s-christ"><span class="tl"><span>من القديم إلى الجديد</span>${IC.chev}</span>${pair ? `<span class="pair"><div><small>${refLabel(pair.ot)}</small>${esc(clip(quoteText(pair.ot), 110))}</div><div><small>${refLabel(pair.nt)}</small>${esc(clip(quoteText(pair.nt), 110))}</div></span>` : `<span class="tx">${esc(firstSentences(christ[0] || '', 80))}</span>`}<span class="tt">المسيح في هذا الأصحاح</span></a>` });
-  DET.christ = { t: 'المسيح في هذا الأصحاح', ey: 'من القديم إلى الجديد', h: `${christ[0] ? `<p class="lead">${md(christ[0])}</p>` : ''}${pair ? `<div class="otnt"><div style="background:var(--cream)"><small>العهد القديم · <a class="r" href="${refHref(pair.ot, depth)}">${refLabel(pair.ot)}</a></small><span class="s">${esc(quoteText(pair.ot))}</span></div><div style="background:var(--ink);color:#fff"><small style="color:var(--gold2)">العهد الجديد · <a href="${refHref(pair.nt, depth)}" style="color:inherit">${refLabel(pair.nt)}</a></small><span class="s">${esc(quoteText(pair.nt))}</span></div></div>` : ''}${christ.slice(1).map((p) => `<p>${md(p)}</p>`).join('')}` };
+  DET.christ = { t: 'المسيح في هذا الأصحاح', ey: 'من القديم إلى الجديد', h: `${christ[0] ? `<p class="lead">${md(christ[0])}</p>` : ''}${pair ? `<div class="otnt"><div style="background:var(--cream)"><small>العهد القديم · <a class="r" href="${refHref(pair.ot, depth)}">${refLabel(pair.ot)}</a></small><span class="s">${esc(quoteText(pair.ot))}</span></div><div style="background:var(--deep);color:#fff"><small style="color:var(--gold2)">العهد الجديد · <a href="${refHref(pair.nt, depth)}" style="color:inherit">${refLabel(pair.nt)}</a></small><span class="s">${esc(quoteText(pair.nt))}</span></div></div>` : ''}${christ.slice(1).map((p) => `<p>${md(p)}</p>`).join('')}` };
   const half = [];
   half.push(T('read', 't-text', vWord(vs.length), 'النص كاملاً', esc(vs[0].text)));
   if (people.length) half.push(T('people', '', countWord(people.length, 'شخصية واحدة', 'شخصيتان', 'شخصيات', 'شخصية'), 'الشخصيات', `<span class="avs">${people.slice(0, 4).map(({ p }) => `<span>${esc(p.mono)}</span>`).join('')}</span>`));
@@ -635,7 +681,7 @@ function peoplePages() {
   const eraOf = (p) => { const a = p.apps[0]; return p.testament === 'nt' ? 'العهد الجديد' : a.b.id === 'Gen' ? (a.n <= 11 ? 'البدايات' : 'الآباء') : 'الخروج والبرية'; };
   const curated = PEOPLE.list.filter((p) => p.prof && hasPage(p)).sort((a, b) => a.apps[0].b.order - b.apps[0].b.order || a.apps[0].n - b.apps[0].n);
   const eras = [...new Set(curated.map(eraOf))];
-  const PBG = ['#26231F', '#1F2A44', '#3A2A2E', '#2A3328', '#33281F', '#2B2F40'];
+  const PBG = ['#26231F', '#193C2C', '#3A2A2E', '#2A3328', '#33281F', '#2B2F40'];
   const flip = (p, i) => { const P = p.prof; return `<div class="fl3" data-era="${esc(eraOf(p))}" style="--d:${(i * 0.04).toFixed(2)}s"><button type="button" class="in" aria-pressed="false" aria-label="اقلب بطاقة ${esc(P.n)}">
 <span class="fc h3p"><span class="hd"><b>${esc(P.n)}</b>${P.he ? `<span lang="${p.testament === 'ot' ? 'he' : 'el'}">${esc(P.he)}</span>` : ''}</span><span class="im${PIMG.has(P.id) ? ' pic' : ''}" style="--bg:${PBG[i % 6]}">${PIMG.has(P.id) ? `<img src="assets/${PIMG.get(P.id)}" alt="" loading="lazy">` : `<span>${esc([...P.n][0])}</span>`}<em>${esc(P.era || '')}</em></span><span class="rl">${esc(P.role)}</span><span class="ln">${esc(P.line)}</span><span class="cl">${(P.cells || []).slice(0, 3).map(([k, v]) => `<span><small>${esc(k)}</small>${esc(v)}</span>`).join('')}</span><span class="tip">اضغط لتقلب البطاقة</span></span>
 <span class="bc"><b>${esc(P.full)}</b>${(P.facts || []).slice(0, 3).map(([k, v]) => `<span class="f"><small>${esc(k)}</small>${esc(v)}</span>`).join('')}${P.strong ? `<span class="f"><small>القوة</small>${esc(P.strong)}</span>` : ''}${P.weak ? `<span class="f"><small>الضعف</small>${esc(P.weak)}</span>` : ''}</span>
@@ -679,7 +725,7 @@ function mapsPages() {
   const body = `${header({ back: 'index.html', title: 'الخرائط والشروح' })}
 <div class="pad" style="padding-top:8px"><p class="lead" style="font-size:15.5px">خرائط تربط الأحداث بأماكنها. افتح خريطة، ثم تنقّل بين المحطات بالترتيب، وكل محطة تأخذك إلى الأصحاح الذي جرت فيه.</p></div>
 <div class="mcards">
-<a class="mcard" href="journey.html"><div class="mv" style="background:var(--ink);display:grid;place-items:center;color:var(--gold2);font-family:var(--nas);font-size:40px">١٤</div><div class="mt"><small>الكتاب كله</small><b>القصة في أربع عشرة مرحلة</b><span>من الخليقة إلى السماء الجديدة، بالترتيب التاريخي.</span></div></a>
+<a class="mcard" href="journey.html"><div class="mv" style="background:var(--deep);display:grid;place-items:center;color:var(--gold2);font-family:var(--nas);font-size:40px">١٤</div><div class="mt"><small>الكتاب كله</small><b>القصة في أربع عشرة مرحلة</b><span>من الخليقة إلى السماء الجديدة، بالترتيب التاريخي.</span></div></a>
 ${MAPS.map(card).join('')}
 ${soon('خدمة المسيح', 'الجليل واليهودية والسامرة وأورشليم.')}${soon('الممالك والإمبراطوريات', 'إسرائيل ويهوذا وأشور وبابل وفارس.')}
 </div>`;
@@ -765,7 +811,7 @@ const PLANS_UI = buildPlans({ content, write, page, people: PEOPLE, personHref, 
 function home6() {
   const ps = mainVerse();
   const words = ps.split(/\s+/);
-  const GC = { torah: '#8C2F1E', history: '#9A5A24', poetry: '#B39459', major: '#4E5D32', minor: '#6B7A4A', gospels: '#1F2A44', acts: '#34496B', paul: '#4B3D63', general: '#5A6B8C', prophecy: '#7A6232' };
+  const GC = { torah: '#193C2C', history: '#254D3A', poetry: '#C9A45C', major: '#48765B', minor: '#87917A', gospels: '#142F23', acts: '#55768C', paul: '#B58A45', general: '#77776C', prophecy: '#7D6430' };
   const ST = [
     ['الخلق', 'تكوين ١ – ٢', 'الله يخلق عالماً حسناً، والإنسان على صورته.', 'story'],
     ['الطوفان', 'تكوين ٦ – ٩', 'دينونة ونعمة، وعهد علامته القوس في السحاب.', 'story'],
@@ -811,6 +857,7 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
 <p class="h6-hi" data-hi>نعمة وسلام</p>
 <p class="h6-v" lang="ar">${words.map((w, i) => `<span style="--d:${(0.2 + i * 0.07).toFixed(2)}s">${esc(w)} </span>`).join('')}</p>
 <small class="h6-rf">${refLabel(config.verseRef)}</small>
+<div class="h6-cta">${button('اقرأ الكتاب المقدس', 'bible.html', { icon: 'bible' })}${button('ابدأ خلوة اليوم', 'plans.html', { kind: 'secondary', icon: 'sun', attrs: 'data-cont-plan' })}</div>
 <button type="button" class="h6-search" data-search>${IC.search}<span>ابحث عن سفر، أو شاهد مثل يو ٣: ١٦، أو شخصية</span></button>
 </div>
 <div class="h6-story"><p class="h6-k"><b>القصة كلها في خط واحد</b><span>تسع محطات من الخلق إلى كل شيء جديد. اضغط على أي محطة.</span></p><div class="h6-sc">${line}</div>
@@ -818,7 +865,15 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
 <div class="h6-go"><a class="pri" href="overview.html#s-${STEPS0}">ابدأ رحلة النظرة العامة من أولها ${IC.chev}</a><a class="sec" data-cap-a href="overview.html#s-${ST[0][3]}">اقرأ عن <span data-cap-t2>${ST[0][0]}</span> فقط</a></div></div>
 </section>
 
-<section class="h6-sec h6-place"><div class="w"><header class="h6-h sm"><h2>مكانك</h2><p>من حيث توقفت.</p></header><div class="h6-mines">
+<section class="h6-sec"><div class="w">
+<header class="h6-h"><h2>ابدأ من هنا</h2><p>ثلاثة مداخل، لكل مدخل هدف واحد.</p></header>
+<div class="h6-doors">
+${door('plans.html', 'person-pbyh5cb', 'خلوة اليوم', 'اقرأ', 'خطط قراءة يومية: تقرأ، وتفهم، وتصلي في نحو ٢٠ دقيقة.', 'اختر خطة')}
+${door('bible.html', 'person-moses', 'الكتاب المقدس', 'ادرس', 'سفراً بعد سفر: مقدمة لكل سفر، ودراسة لكل أصحاح.', 'افتح المكتبة')}
+${door('overview.html', 'person-abraham', 'النظرة العامة', 'افهم', 'رحلة من ٣٢ محطة قصيرة، من الخلق إلى الكنيسة الأولى.', 'ابدأ الرحلة')}
+</div></div></section>
+
+<section class="h6-sec h6-place"><div class="w"><header class="h6-h sm"><h2>تابع من حيث توقفت</h2><p>خلوة اليوم، وآخر أصحاح قرأته، ورحلة النظرة العامة.</p></header><div class="h6-mines">
 <a class="h6-mine" data-today-card hidden href="plans.html"><small>خلوة اليوم</small><b data-today-name></b><span data-today-day></span></a>
 <a class="h6-mine" data-today-start href="plans/start/1.html"><small>خلوة اليوم · ابدأ خطة من ${ar(start.days.length)} أيام</small><b>${esc(start.t)}</b><span>${esc(start.sub)}</span></a>
 <a class="h6-mine" data-last hidden href="#"><small>آخر أصحاح قرأته</small><b data-last-t></b><span>كمّل القراءة</span></a>
@@ -826,13 +881,7 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
 </div><div hidden>${PLANS_UI.PLANS.map((P) => PLANS_UI.card(P, 0)).join('')}</div>
 </div></section>
 
-<section class="h6-sec"><div class="w">
-<header class="h6-h"><h2>من أين تبدأ؟</h2><p>ثلاثة أقسام، لكل قسم هدف واحد.</p></header>
-<div class="h6-doors">
-${door('plans.html', 'person-pbyh5cb', 'خلوة اليوم', 'اقرأ', 'خطط قراءة يومية: تقرأ، وتفهم، وتصلي في نحو ٢٠ دقيقة.', 'اختر خطة')}
-${door('bible.html', 'person-moses', 'الكتاب المقدس', 'ادرس', 'سفراً بعد سفر: مقدمة لكل سفر، ودراسة لكل أصحاح.', 'افتح المكتبة')}
-${door('overview.html', 'person-abraham', 'النظرة العامة', 'افهم', 'رحلة من ٣٢ محطة قصيرة، من الخلق إلى الكنيسة الأولى.', 'ابدأ الرحلة')}
-</div></div></section>
+
 
 <section class="h6-sec h6-lib"><div class="w">
 <header class="h6-h"><h2>المكتبة</h2><p>الأسفار الستة والستون على رف واحد، وطول كل سفر بعدد أصحاحاته. اضغط على سفر لتفتح صفحته.</p></header>
@@ -850,6 +899,18 @@ ${shelf}
 <p class="h6-tk">أدوات أخرى</p><div class="h6-tools">${[['people.html', 'الشخصيات'], ['maps.html', 'الخرائط والشروح'], ['journey.html', 'الخط الزمني'], ['topics.html', 'الموضوعات'], ['glossary.html', 'القاموس'], ['harmony.html', 'الأناجيل جنباً إلى جنب']].map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
 </div></section>
 
+<section class="h6-sec"><div class="w">
+${sectionHead('دراسات مختارة', { sub: 'شروح مصوّرة لأحداث شرحها النص بالتفصيل، وموضوعات عقائدية على ترتيب إقرار وستمنستر.', more: 'كل الموضوعات', moreHref: 'topics.html' })}
+<div class="sgrid">${EXPLAINERS.slice(0, 4).map((x) => `<a class="scard" href="${explainHref(x, 0)}"><span class="scard-vis">${xChips(x).slice(0, 5).map((c) => `<i style="--c:${c.color};--k:${c.ink}">${glyph(c.icon, 18)}</i>`).join('')}</span><span class="scard-body"><small>${esc(shortName(bookById[x.book]))} · شرح مصوّر</small><b>${esc(x.title)}</b><span>${esc(x.sub)}</span></span></a>`).join('')}</div>
+<div class="tpgrid" style="margin-top:20px">${['scripture', 'god', 'christ-mediator', 'justification', 'covenant', 'judgment'].map((id) => TOPICS.find((t) => t.id === id)).filter(Boolean).map((t) => `<a class="tpcard" href="topics/${t.id}.html"><small>موضوع</small><b>${esc(t.ar)}</b><span>${esc(clip(t.short, 90))}</span></a>`).join('')}</div>
+</div></section>
+
+<section class="h6-sec"><div class="w">
+${sectionHead('المكتبة والمصادر')}
+<div class="libband"><div class="libband-tx"><h3>المكتبة اللاهوتية</h3><p>كل عمل ذُكر في الدراسات، مصنّفاً ومربوطاً بالأصحاحات التي استُشهد به فيها، مع الإقرارات الإيمانية، والقاموس، والأناجيل جنباً إلى جنب.</p><div class="phead-act" style="margin-top:0">${button('افتح المكتبة', 'library.html', { icon: 'library' })}${button('القاموس', 'glossary.html', { kind: 'secondary', icon: 'dict' })}</div></div>
+<blockquote class="libband-q"><span class="scripture">${esc(quoteText('Ps.119.105'))}</span><cite>${refLabel('Ps.119.105')}</cite></blockquote></div>
+</div></section>
+
 <footer class="h3f full"><div><p class="s">${esc(quoteText('2Tim.3.16'))}</p><small>${refLabel('2Tim.3.16')}</small><span>${esc(config.description)} · النص: ${esc(config.bibleVersion)}</span></div></footer>
 <script>window.H6=${JSON.stringify({ st: ST, bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
   write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 h6', head: '<link rel="stylesheet" href="assets/home6.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script>' }));
@@ -857,6 +918,9 @@ ${shelf}
 
 home6();
 hubs();
+searchPage();
+accountPage();
+notFound();
 await buildOverview({ write, page });
 // ---------- sign in (works once site.config.json auth keys are set; see docs/login-setup.md) ----------
 write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'login', cls: 'v3 loginpage', body: `<section class="lg" data-login>
@@ -875,8 +939,8 @@ write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'log
 </div>
 <div class="lgin"><span class="lgk">${BRAND}</span><h1>أنت مسجّل الدخول</h1><p class="lgs" data-who></p><p class="lgs">تقدّمك في خطط القراءة محفوظ ومتزامن على أجهزتك.</p><a class="lgbtn" href="plans.html">خطط القراءة ${IC.chev}</a><button type="button" class="lgsignout" data-signout>تسجيل الخروج</button></div>
 </div></section>` }));
-testament('ot');
-testament('nt');
+bibleLibrary('ot.html', 'ot');
+bibleLibrary('nt.html', 'nt');
 for (const b of books) {
   bookPage(b);
   if (content[b.id]?.intro) aboutPage(b);
@@ -894,22 +958,22 @@ searchIndex();
 // sitemap, robots, icon
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((r) => !r.startsWith('maps/')).map((r) => `<url><loc>${config.domain}/${r === 'index.html' ? '' : r}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.domain}/sitemap.xml\n`);
-fs.writeFileSync(path.join(DIST, 'assets/icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#17191E"/><g fill="none" stroke="#D7C49A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 19c-6-4-13-5-20-4v30c7-1 14 0 20 4 6-4 13-5 20-4V15c-7-1-14 0-20 4z"/><path d="M32 19v30"/></g></svg>');
+fs.writeFileSync(path.join(DIST, 'assets/icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#142F23"/><g fill="none" stroke="#E1CB99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 19c-6-4-13-5-20-4v30c7-1 14 0 20 4 6-4 13-5 20-4V15c-7-1-14 0-20 4z"/><path d="M32 19v30"/></g></svg>');
 // ---------- social image sources (only with OG=1; scripts/make-og.py turns them into PNGs) ----------
 if (process.env.OG) {
-  const card = (k, ey, title, sub, mo) => fs.writeFileSync(path.join(DIST, `og-src-${k}.html`), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="og-fonts.css"><style>html{overflow:hidden;width:1200px;height:630px}body{margin:0;width:1200px;height:630px;background:#17191E;color:#FAF8F4;font-family:'IBM Plex Sans Arabic',sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden;position:relative}.t{flex:1;min-width:0}small{color:#D7C49A;font-size:26px;font-weight:600}h1{font-family:'Readex Pro',sans-serif;font-size:${title.length > 14 ? 72 : 96}px;line-height:1.1;margin:12px 0 0}p{font-size:28px;color:#C9C3B8;margin:18px 0 0;line-height:1.6}.b{position:absolute;bottom:40px;right:72px;font-family:'Readex Pro';font-size:24px;color:#A8A296}.m{display:grid;grid-template-columns:repeat(${mo.length > 8 ? 4 : mo.length > 4 ? 3 : 2},96px)}.sp{display:flex;align-items:flex-end;gap:3px;height:300px;border-bottom:4px solid #B39459;width:420px}.sp i{flex:1;border-radius:2px 2px 0 0;opacity:.6}.sp i.on{opacity:1;box-shadow:0 0 0 2px #FAF8F4}.em{width:260px;height:260px;border-radius:56px;display:grid;place-items:center}.em svg{width:62%;height:62%}.x{display:none;gap:12px}.m i{width:96px;height:96px;border-radius:20px;display:grid;place-items:center}.m svg{width:60%;height:60%}circle.r{fill:none;stroke:#B39459;opacity:.18}</style></head><body><svg style="position:absolute;left:0;top:0" width="1200" height="630"><circle class="r" cx="180" cy="120" r="370"/></svg><div class="t"><small>${ey}</small><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${typeof mo === 'string' ? mo : mo.length ? `<div class="m">${mo.slice(0, 12).map((c) => `<i style="background:${c.color};color:${c.ink}">${glyph(c.icon, 40)}</i>`).join('')}</div>` : ''}<span class="b">لمجد الله · ${esc(config.domain.replace(/^https?:\/\//, ''))}</span></body></html>`);
+  const card = (k, ey, title, sub, mo) => fs.writeFileSync(path.join(DIST, `og-src-${k}.html`), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="og-fonts.css"><style>html{overflow:hidden;width:1200px;height:630px}body{margin:0;width:1200px;height:630px;background:#142F23;color:#FFFCF6;font-family:'IBM Plex Sans Arabic',sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden;position:relative}.t{flex:1;min-width:0}small{color:#E1CB99;font-size:26px;font-weight:600}h1{font-family:'Readex Pro',sans-serif;font-size:${title.length > 14 ? 72 : 96}px;line-height:1.1;margin:12px 0 0}p{font-size:28px;color:#E5DDCF;margin:18px 0 0;line-height:1.6}.b{position:absolute;bottom:40px;right:72px;font-family:'Readex Pro';font-size:24px;color:#87917A}.m{display:grid;grid-template-columns:repeat(${mo.length > 8 ? 4 : mo.length > 4 ? 3 : 2},96px)}.sp{display:flex;align-items:flex-end;gap:3px;height:300px;border-bottom:4px solid #C9A45C;width:420px}.sp i{flex:1;border-radius:2px 2px 0 0;opacity:.6}.sp i.on{opacity:1;box-shadow:0 0 0 2px #FFFCF6}.em{width:260px;height:260px;border-radius:56px;display:grid;place-items:center}.em svg{width:62%;height:62%}.x{display:none;gap:12px}.m i{width:96px;height:96px;border-radius:20px;display:grid;place-items:center}.m svg{width:60%;height:60%}circle.r{fill:none;stroke:#C9A45C;opacity:.18}</style></head><body><svg style="position:absolute;left:0;top:0" width="1200" height="630"><circle class="r" cx="180" cy="120" r="370"/></svg><div class="t"><small>${ey}</small><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${typeof mo === 'string' ? mo : mo.length ? `<div class="m">${mo.slice(0, 12).map((c) => `<i style="background:${c.color};color:${c.ink}">${glyph(c.icon, 40)}</i>`).join('')}</div>` : ''}<span class="b">لمجد الله · ${esc(config.domain.replace(/^https?:\/\//, ''))}</span></body></html>`);
   card('default', 'دراسة الكتاب المقدس من منظور مُصلَح', config.nameAr, 'سفراً سفراً، وأصحاحاً أصحاحاً: النص، والقصة، والدراسة، والشروح المصوّرة.', EXPLAINERS.flatMap((x) => xChips(x)).filter((c, i, a) => a.findIndex((d) => d.icon === c.icon) === i).filter((_, i) => i % 3 === 0).slice(0, 12));
   for (const x of EXPLAINERS) card(`explain-${x.id}`, `شرح مصوّر · ${bookById[x.book].name}`, x.title, x.sub, xChips(x));
   // one image per book (the testament's shelf with this book lit) and per topic (its emblem in the group colour)
-  const SPC = { torah: '#8C2F1E', history: '#9A5A24', poetry: '#B39459', major: '#4E5D32', minor: '#6B7A4A', gospels: '#1F2A44', acts: '#2E4A6B', paul: '#4B3D63', general: '#34496B', prophecy: '#5A3A22' };
+  const SPC = { torah: '#193C2C', history: '#9A5A24', poetry: '#C9A45C', major: '#4E5D32', minor: '#6B7A4A', gospels: '#193C2C', acts: '#2E4A6B', paul: '#4B3D63', general: '#34496B', prophecy: '#5A3A22' };
   for (const b of books) {
     const list = books.filter((o) => o.testament === b.testament);
-    const sp = `<div class="sp">${list.map((o) => `<i class="${o === b ? 'on' : ''}" style="background:${o === b ? '#B39459' : SPC[o.group]};height:${Math.round(40 + Math.sqrt(o.chapters) * 22)}px"></i>`).join('')}</div>`;
+    const sp = `<div class="sp">${list.map((o) => `<i class="${o === b ? 'on' : ''}" style="background:${o === b ? '#C9A45C' : SPC[o.group]};height:${Math.round(40 + Math.sqrt(o.chapters) * 22)}px"></i>`).join('')}</div>`;
     const v = bible(b.id).chapters[0].verses[0].text, vs = v.length > 120 ? v.slice(0, 118).replace(/\s+\S*$/, '') + '…' : v;
     card(`book-${b.slug}`, `${esc(T_NAME[b.testament])} · السفر ${ar(b.order)} من ٦٦ · ${chWord(b.chapters)}`, b.name, `${vs} (${plain(refLabel(`${b.id}.1.1`))})`, sp);
   }
-  const GC = { 1: '#B39459', 2: '#8C2F1E', 3: '#3E7A5A', 4: '#1F2A44', 5: '#5A4A7A' }, EMB = { 1: 'lamp', 2: 'door', 3: 'loaves', 4: 'table', 5: 'shofar' }, GN = { 1: 'الأسس', 2: 'الخلاص', 3: 'حياة المؤمن', 4: 'الكنيسة والعبادة', 5: 'الأمور الأخيرة' };
-  for (const t of TOPICS) card(`topic-${t.id}`, `موضوع كتابي · ${GN[t.group]}`, t.ar, t.short, `<div class="em" style="background:${GC[t.group]};color:#FAF8F4">${glyph(EMB[t.group], 120)}</div>`);
+  const GC = { 1: '#C9A45C', 2: '#193C2C', 3: '#48765B', 4: '#193C2C', 5: '#55768C' }, EMB = { 1: 'lamp', 2: 'door', 3: 'loaves', 4: 'table', 5: 'shofar' }, GN = { 1: 'الأسس', 2: 'الخلاص', 3: 'حياة المؤمن', 4: 'الكنيسة والعبادة', 5: 'الأمور الأخيرة' };
+  for (const t of TOPICS) card(`topic-${t.id}`, `موضوع كتابي · ${GN[t.group]}`, t.ar, t.short, `<div class="em" style="background:${GC[t.group]};color:#FFFCF6">${glyph(EMB[t.group], 120)}</div>`);
   card('tree', 'شجرة العائلة · من آدم إلى المسيح', 'نسل الوعد', 'نسب المسيح جيلاً بعد جيل، ومعه الزوجات والإخوة وأهم الأقارب، وكل اسم مربوط بآيته.', []);
   card('harmony', 'الأناجيل جنباً إلى جنب', 'إشباع الخمسة الآلاف', 'حادثة واحدة في الأناجيل الأربعة: ما تتفق عليه، وما ينفرد به كل إنجيل.', []);
 }
@@ -962,12 +1026,12 @@ if (process.env.OG) {
 write('offline.html', page({ title: 'لا يوجد اتصال', depth: 0, nav: 'home', cls: 'v3', body: `<section class="off3"><span class="ic">${IC.read}</span><h1>لا يوجد اتصال بالإنترنت</h1><p>هذه الصفحة لم تُفتح من قبل على هذا الجهاز، فلا توجد نسخة محفوظة منها. الصفحات التي فتحتها سابقاً تعمل بدون إنترنت.</p><a class="btn3" href="index.html">الرئيسية</a></section>` }));
 fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
   name: config.nameAr, short_name: config.nameAr, description: config.description, lang: 'ar', dir: 'rtl',
-  start_url: './index.html', scope: './', display: 'standalone', background_color: '#FAF8F4', theme_color: '#17191E',
+  start_url: './index.html', scope: './', display: 'standalone', background_color: '#FFFCF6', theme_color: '#142F23',
   icons: [{ src: 'assets/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/icon-512-mask.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
 }, null, 1));
 {
   const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-  const core = ['index.html', 'offline.html', 'assets/v2.css', 'assets/v3.css', 'assets/v2.js', 'assets/v3.js', 'assets/search.js', 'assets/icon.svg'];
+  const core = ['index.html', 'offline.html', 'assets/v2.css', 'assets/v3.css', 'assets/v5.css', 'assets/editorial.css', 'assets/fonts.css', 'assets/v2.js', 'assets/v3.js', 'assets/v5.js', 'assets/editorial.js', 'assets/search.js', 'assets/icon.svg'];
   // the version covers every script and stylesheet (not only the core list), so a change to any of them, like the
   // atonement film in t3d.js, makes browsers drop the old cache instead of serving the old file
   const allAssets = fs.readdirSync(path.join(DIST, 'assets')).filter((f) => /\.(js|css)$/.test(f)).sort().map((f) => 'assets/' + f);

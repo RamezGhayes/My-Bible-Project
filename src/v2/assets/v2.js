@@ -441,6 +441,7 @@
   if (!box) return;
   var root = document.body.getAttribute('data-root') || '';
   var q = document.getElementById('sq'), res = document.getElementById('sres'), loaded = false, last = null;
+  var inline = box.classList.contains('inline'), cat = 'all';
   var KIND = { l: 'المكتبة', t: 'موضوع', g: 'القاموس', r: 'شاهد', b: 'سفر', i: 'مقدمة', c: 'أصحاح', p: 'شخصية', x: 'شرح مصوّر', m: 'خريطة' };
   var AR = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); };
   function norm(s) {
@@ -532,9 +533,10 @@
     GROUPS.forEach(function (g) {
       var list = g[0] === 'r' ? (r ? [r] : []) : scored.filter(function (x) { return g[0].indexOf(x[1][0]) >= 0; }).map(function (x) { return x[1]; });
       if (!list.length) return;
-      html += '<section class="sgrp"><h3>' + g[1] + ' <span>' + AR(list.length) + '</span></h3>' + list.slice(0, 8).map(row).join('') + '</section>';
+      html += '<section class="sgrp" data-g="' + g[0] + '"' + (inline && cat !== 'all' && cat !== g[0] ? ' hidden' : '') + '><h3>' + g[1] + ' <span>' + AR(list.length) + '</span></h3>' + list.slice(0, inline && cat === g[0] ? 200 : 8).map(row).join('') + (inline && cat === 'all' && list.length > 8 ? '<button type="button" class="btn-text" data-scat-more="' + g[0] + '">عرض الكل (' + AR(list.length) + ')</button>' : '') + '</section>';
     });
-    html += '<section class="sgrp sv"><h3>في نص الكتاب <span data-vcount></span></h3><div data-vres>' + (v.length < 3 ? '<p class="shint">اكتب ثلاثة أحرف على الأقل للبحث داخل الآيات.</p>' : '<p class="shint">جارٍ البحث في الآيات…</p>') + '</div></section>';
+    if (inline) { try { history.replaceState(null, '', '?q=' + encodeURIComponent(q.value.trim())); } catch (e) {} }
+    html += '<section class="sgrp sv" data-g="sv"' + (inline && cat !== 'all' && cat !== 'sv' ? ' hidden' : '') + '><h3>في نص الكتاب <span data-vcount></span></h3><div data-vres>' + (v.length < 3 ? '<p class="shint">اكتب ثلاثة أحرف على الأقل للبحث داخل الآيات.</p>' : '<p class="shint">جارٍ البحث في الآيات…</p>') + '</div></section>';
     res.innerHTML = html;
     if (v.length < 3 || r) { if (r) { var sv = res.querySelector('.sv'); if (sv) sv.remove(); } return; }
     var mine = v;
@@ -550,11 +552,22 @@
     });
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function open() { box.hidden = false; document.documentElement.classList.add('noscroll'); setTimeout(function () { q.focus(); }, 30); load(function () { last = null; run(); }); }
+  function $$s(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  if (inline) {
+    var q0 = new URLSearchParams(location.search).get('q'); if (q0) q.value = q0;
+    load(function () { last = null; run(); });
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-scat],[data-scat-more]'); if (!c) return;
+      cat = c.getAttribute('data-scat') || c.getAttribute('data-scat-more');
+      $$s('[data-scat]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-scat') === cat ? 'true' : 'false'); });
+      last = null; run();
+    });
+  }
+  function open() { if (inline) { q.focus(); return; } box.hidden = false; document.documentElement.classList.add('noscroll'); setTimeout(function () { q.focus(); }, 30); load(function () { last = null; run(); }); }
   function close() { box.hidden = true; document.documentElement.classList.remove('noscroll'); }
   document.addEventListener('click', function (e) {
     if (e.target.closest('[data-search]')) { e.preventDefault(); open(); return; }
-    if (e.target.closest('[data-sclose]') || e.target === box) close();
+    if (e.target.closest('[data-sclose]') || (e.target === box && !inline)) close();
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !box.hidden) close();

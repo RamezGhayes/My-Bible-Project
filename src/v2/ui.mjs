@@ -1,7 +1,8 @@
 // Shared page shell and small view helpers for the v2 design.
 import { config, esc, up, ar } from '../lib.mjs';
-
-const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap';
+import { LI } from './icons.mjs';
+export { LI };
+// Fonts are self-hosted (assets/fonts, OFL): IBM Plex Sans Arabic (interface), Amiri (scripture), Inter (English & figures).
 
 export const IC = {
   back: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -29,21 +30,51 @@ export const IC = {
   check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
 
-// Four main sections (redesign, Nov 2026). Older section keys fold into them for the "current page" mark.
-export const NAVKEY = { ot: 'bible', nt: 'bible', bible: 'bible', overview: 'bible', people: 'explore', maps: 'explore', topics: 'explore', library: 'explore', explore: 'explore', plans: 'plans', home: 'home' };
-const NAV = [['index.html', 'home', 'الرئيسية', IC.home], ['plans.html', 'plans', 'خلوة اليوم', IC.check], ['bible.html', 'bible', 'الكتاب المقدس', IC.read], ['explore.html', 'explore', 'استكشف', IC.web]];
-export const TOPNAV = NAV.map(([h, k, l]) => [h, k, l]);
+// Global navigation (editorial redesign, v6). One list drives the desktop sidebar, the tablet drawer and the mobile bar.
+// key, href, label, Lucide icon
+export const SECTIONS = [
+  ['home', 'index.html', 'الرئيسية', 'home'],
+  ['bible', 'bible.html', 'الكتاب المقدس', 'bible'],
+  ['plans', 'plans.html', 'الخلوة والقراءة', 'sun'],
+  ['explore', 'explore.html', 'استكشف', 'explore'],
+  ['topics', 'topics.html', 'الدراسات والموضوعات', 'studies'],
+  ['library', 'library.html', 'المكتبة', 'library'],
+  ['search', 'search.html', 'البحث', 'search'],
+  ['account', 'account.html', 'حسابي', 'user'],
+];
+const MOBILE = [['home', 'الرئيسية'], ['bible', 'الكتاب'], ['plans', 'الخلوة'], ['explore', 'استكشف'], ['account', 'حسابي']];
+// Older page keys fold into the sections for the "current page" mark.
+export const NAVKEY = { home: 'home', ot: 'bible', nt: 'bible', bible: 'bible', overview: 'bible', book: 'bible', plans: 'plans', today: 'plans', people: 'explore', maps: 'explore', explore: 'explore', topics: 'topics', library: 'library', search: 'search', account: 'account', login: 'account' };
+export const TOPNAV = SECTIONS.map(([k, h, l]) => [h, k, l]);
 export const BRAND = '<svg class="bm" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 7c-4-3-10-4-16-3v22c6-1 12 0 16 3 4-3 10-4 16-3V4c-6-1-12 0-16 3z"/><path d="M20 7v22"/><path d="M8 10c3 0 6 .5 8 1.6M8 15c3 0 6 .5 8 1.6M24 11.6c2-1.1 5-1.6 8-1.6M24 16.6c2-1.1 5-1.6 8-1.6" opacity=".55"/></svg>';
 
-export function page({ title, depth = 0, nav = null, body, cls = '', after = '', head = '' }) {
+// Breadcrumbs: [[label, href?], ...]
+export const crumbs = (list) => list?.length ? `<nav class="bcrumbs" aria-label="مسار التنقل"><ol>${list.map(([l, h], i) => `<li>${h && i < list.length - 1 ? `<a href="${h}">${l}</a>` : `<span${i === list.length - 1 ? ' aria-current="page"' : ''}>${l}</span>`}</li>`).join('')}</ol></nav>` : '';
+
+export function page({ title, depth = 0, nav = null, body, cls = '', after = '', head = '', trail = null, noSearchOverlay = false }) {
   const u = up(depth);
+  const sec = NAVKEY[nav] || nav;
   const full = title ? `${title} · ${config.nameAr} | ${config.nameEn}` : `${config.nameAr} | ${config.nameEn} · ${config.tagline}`;
+  const side = `<aside id="side" aria-label="التنقل الرئيسي">
+<div class="sb-head"><a class="sb-brand" href="${u}index.html">${BRAND}<span class="sb-tx"><b>${esc(config.nameAr)}</b><small>${esc(config.tagline)}</small></span></a></div>
+<nav class="sb-nav"><ul>${SECTIONS.map(([k, h, l, i]) => `<li><a href="${u}${h}"${k === sec ? ' aria-current="page"' : ''}${k === 'search' ? ' data-search-link' : ''} title="${l}">${LI(i)}<span${k === 'account' ? ' data-acct-label' : ''}>${l}</span></a></li>`).join('')}</ul></nav>
+<div class="sb-foot"><p class="sb-note">النص: ${esc(config.bibleVersion)}</p><button type="button" class="sb-min" data-sbmin aria-label="طيّ القائمة الجانبية" aria-pressed="false">${LI('collapse', 'i-min')}${LI('expand', 'i-max')}<span>طيّ القائمة</span></button></div>
+</aside>`;
+  const top = `<header id="topbar"><div class="tb-in">
+<button type="button" class="tb-ic tb-menu" data-sbopen aria-label="القائمة" aria-controls="side" aria-expanded="false">${LI('menu')}</button>
+<a class="tb-brand" href="${u}index.html">${BRAND}<b>${esc(config.nameAr)}</b></a>
+<div class="tb-ctx">${crumbs(trail)}</div>
+<button type="button" class="tb-search" data-search aria-label="بحث">${LI('search')}<span>ابحث في الكتاب والدراسات</span><kbd>/</kbd></button>
+<button type="button" class="tb-ic tb-s2" data-search aria-label="بحث">${LI('search')}</button>
+<a class="tb-ic tb-acc" href="${u}account.html" data-acct aria-label="حسابي"${sec === 'account' ? ' aria-current="page"' : ''}>${LI('user')}</a>
+</div></header>`;
+  const bnav = `<nav id="bnav" aria-label="التنقل السفلي">${MOBILE.map(([k, l]) => { const s = SECTIONS.find((x) => x[0] === k); return `<a href="${u}${s[1]}"${k === sec ? ' aria-current="page"' : ''}>${LI(s[3])}<span>${l}</span></a>`; }).join('')}</nav>`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#F7F2E8">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(config.description)}">
 <meta name="application-name" content="${esc(config.nameEn)}">
@@ -56,31 +87,50 @@ export function page({ title, depth = 0, nav = null, body, cls = '', after = '',
 <link rel="icon" href="${u}assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="${u}manifest.webmanifest">
 <link rel="apple-touch-icon" href="${u}assets/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${FONTS}">
+<link rel="preload" href="${u}assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${u}assets/fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${u}assets/fonts.css">
 <link rel="stylesheet" href="${u}assets/v2.css">
 <link rel="stylesheet" href="${u}assets/v3.css">
 <link rel="stylesheet" href="${u}assets/v5.css">
 ${head}
+<link rel="stylesheet" href="${u}assets/editorial.css">
+<script>try{if(localStorage.getItem('bs:sbmin')==='1')document.documentElement.classList.add('sb-min')}catch(e){}</script>
 </head>
-<body class="${cls}" data-root="${u}" data-auth="${esc(JSON.stringify(config.auth || {}))}">
-<header id="top"><div class="in"><a class="brand" href="${u}index.html">${BRAND}<span><b>${esc(config.nameAr)}</b></span></a><nav aria-label="الأقسام">${TOPNAV.map(([h, k, l]) => `<a href="${u}${h}"${k === NAVKEY[nav] ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><button type="button" class="sbtn" data-search aria-label="بحث">${IC.search}<span>ابحث</span></button><a class="acct" href="${u}login.html" data-acct aria-label="حسابي"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-acct-label>حسابي</span></a></div></header>
-<div id="app"><main class="main">
+<body class="ed ${cls}" data-root="${u}" data-auth="${esc(JSON.stringify(config.auth || {}))}">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+${side}
+<div class="sb-scrim" data-sbclose hidden></div>
+<div id="shell">
+${top}
+<div id="app"><main class="main" id="main" tabindex="-1">
 ${body}
-</main>
-${nav ? `<nav id="nav" aria-label="التنقل الرئيسي">${NAV.map(([h, k, l, i]) => `<a href="${u}${h}"${k === NAVKEY[nav] ? ' aria-current="page"' : ''}>${i}${l}</a>`).join('')}<button type="button" data-search>${IC.search}بحث</button></nav>` : ''}
+</main></div>
 </div>
+${bnav}
 ${after}
-<div class="srch" id="srch" hidden role="dialog" aria-label="بحث"><div class="sbox"><div class="sin">${IC.search}<input type="search" id="sq" placeholder="ابحث عن سفر، أو أصحاح، أو شخصية، أو اكتب شاهداً مثل يو ٣: ١٦" autocomplete="off" enterkeyhint="search"><button type="button" data-sclose aria-label="إغلاق">${IC.close}</button></div><div class="sres" id="sres"></div></div></div>
-<div class="toast" id="toast" role="status"></div>
+${noSearchOverlay ? '' : `<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="بحث"><div class="sbox"><div class="sin">${IC.search}<input type="search" id="sq" placeholder="ابحث عن سفر، أو أصحاح، أو شخصية، أو اكتب شاهداً مثل يو ٣: ١٦" autocomplete="off" enterkeyhint="search" aria-label="بحث"><button type="button" data-sclose aria-label="إغلاق">${IC.close}</button></div><div class="sres" id="sres"></div></div></div>`}
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="${u}assets/v2.js"></script>
 <script src="${u}assets/v3.js"></script>
 <script src="${u}assets/v5.js"></script>
+<script src="${u}assets/editorial.js"></script>
 <script type="module" src="${u}assets/account.js"></script>
 </body>
 </html>`;
 }
+
+// Shared editorial components (server-rendered).
+export const pageHeader = ({ eyebrow = '', title, lead = '', actions = '', cls = '' }) =>
+  `<header class="phead ${cls}">${eyebrow ? `<p class="ebrow">${eyebrow}</p>` : ''}<h1>${title}</h1>${lead ? `<p class="phead-lead">${lead}</p>` : ''}${actions ? `<div class="phead-act">${actions}</div>` : ''}</header>`;
+export const button = (label, href, { kind = 'primary', icon = '', attrs = '' } = {}) =>
+  `<a class="btn-${kind}" href="${href}" ${attrs}>${icon ? LI(icon) : ''}<span>${label}</span></a>`;
+export const sectionHead = (title, { sub = '', more = '', moreHref = '' } = {}) =>
+  `<div class="sechead"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${more ? `<a class="btn-text" href="${moreHref}">${more}${LI('chevL')}</a>` : ''}</div>`;
+export const featureCard = ({ href, icon, title, text, meta = '', cls = '' }) =>
+  `<a class="fcard ${cls}" href="${href}"><span class="fcard-ic">${LI(icon)}</span><span class="fcard-tx"><b>${title}</b><span>${text}</span>${meta ? `<small>${meta}</small>` : ''}</span>${LI('chevL', 'fcard-go')}</a>`;
+export const emptyState = ({ icon = 'bookmark', title, text, action = '' }) =>
+  `<div class="empty">${LI(icon)}<b>${title}</b><p>${text}</p>${action}</div>`;
 
 export const header = ({ back, title, end = '<span style="width:44px"></span>', backLabel = 'رجوع' }) =>
   `<header class="sh"><a class="b" href="${back}" aria-label="${backLabel}">${IC.back}</a><span class="t">${title}</span>${end}</header>`;
