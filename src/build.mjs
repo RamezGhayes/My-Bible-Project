@@ -11,6 +11,9 @@ import { buildPlans } from './v2/plans.mjs';
 import { buildOverview } from './v2/overview.mjs';
 import { booksStrip } from './v2/booksatlas.mjs';
 import { MAPS, mapForChapter, thumb, mapHref, viewer } from './v2/maps.mjs';
+import { buildHomePreviews } from './v2/homepreview.mjs';
+import RECENT from '../content/recent.mjs';
+import { GROUPS as TGROUPS } from './v2/topics.mjs';
 import { TOPICS, topicLinks, chapterTopicsBlock, topicsIndex, topicPage, topicsHomeSection } from './v2/topics.mjs';
 import { treePage } from './v2/tree.mjs';
 import { harmonyPage } from './v2/harmony.mjs';
@@ -955,8 +958,10 @@ write('topics.html', page({ title: 'موضوعات كتابية', depth: 0, nav:
 for (const t of TOPICS) write(`topics/${t.id}.html`, page({ title: t.ar, depth: 1, nav: 'topics', body: topicPage(t, 1), cls: 'library topicpage' }));
 write('library.html', page({ title: 'المكتبة اللاهوتية', depth: 0, nav: 'library', body: libraryPage(LIB, 0), cls: 'library' }));
 searchIndex();
+// homepage design concepts for review (preview/home-a|b|c.html, noindex, not in the sitemap)
+buildHomePreviews({ write, page, content, studiedCount, isFull, PLANS: PLANS_UI.PLANS, TOPICS, GROUPS: TGROUPS, EXPLAINERS, xChips, glyph, explainHref, PEOPLE, PIMG, MAPS, GLOSSARY, eras: readJSON('data/journey.json').eras, libCount: LIB.works.length, RECENT, DIST });
 // sitemap, robots, icon
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((r) => !r.startsWith('maps/')).map((r) => `<url><loc>${config.domain}/${r === 'index.html' ? '' : r}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((r) => !r.startsWith('maps/') && !r.startsWith('preview/') && r !== '404.html').map((r) => `<url><loc>${config.domain}/${r === 'index.html' ? '' : r}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.domain}/sitemap.xml\n`);
 fs.writeFileSync(path.join(DIST, 'assets/icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#142F23"/><g fill="none" stroke="#E1CB99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 19c-6-4-13-5-20-4v30c7-1 14 0 20 4 6-4 13-5 20-4V15c-7-1-14 0-20 4z"/><path d="M32 19v30"/></g></svg>');
 // ---------- social image sources (only with OG=1; scripts/make-og.py turns them into PNGs) ----------

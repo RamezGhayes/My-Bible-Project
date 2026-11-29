@@ -157,6 +157,7 @@
     q.addEventListener('input', run);
     $$('[data-tf]').forEach(function (b) { b.addEventListener('click', function () { tf = b.getAttribute('data-tf'); $$('[data-tf]').forEach(function (o) { o.setAttribute('aria-selected', o === b ? 'true' : 'false'); }); run(); }); });
     $$('[data-sf]').forEach(function (b) { b.addEventListener('click', function () { sf = b.getAttribute('data-sf'); $$('[data-sf]').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); run(); }); });
+    if (location.hash === '#studied') { var sb0 = $('[data-sf="study"]'); if (sb0) sb0.click(); }
     run();
     var recent = recentList();
     if (recent.length) {

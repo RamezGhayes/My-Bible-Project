@@ -51,30 +51,32 @@ export const BRAND = '<svg class="bm" viewBox="0 0 40 32" aria-hidden="true"><pa
 // Breadcrumbs: [[label, href?], ...]
 export const crumbs = (list) => list?.length ? `<nav class="bcrumbs" aria-label="مسار التنقل"><ol>${list.map(([l, h], i) => `<li>${h && i < list.length - 1 ? `<a href="${h}">${l}</a>` : `<span${i === list.length - 1 ? ' aria-current="page"' : ''}>${l}</span>`}</li>`).join('')}</ol></nav>` : '';
 
-export function page({ title, depth = 0, nav = null, body, cls = '', after = '', head = '', trail = null, noSearchOverlay = false }) {
+// theme 'modern' (homepage previews, Nov 2026): loads only fonts + v2 base + modern.css, nothing from v3/v5/editorial.
+export function page({ title, depth = 0, nav = null, body, cls = '', after = '', head = '', trail = null, noSearchOverlay = false, theme = 'editorial', homeHref = 'index.html' }) {
+  const M = theme === 'modern';
   const u = up(depth);
   const sec = NAVKEY[nav] || nav;
   const full = title ? `${title} · ${config.nameAr} | ${config.nameEn}` : `${config.nameAr} | ${config.nameEn} · ${config.tagline}`;
   const side = `<aside id="side" aria-label="التنقل الرئيسي">
-<div class="sb-head"><a class="sb-brand" href="${u}index.html">${BRAND}<span class="sb-tx"><b>${esc(config.nameAr)}</b><small>${esc(config.tagline)}</small></span></a></div>
-<nav class="sb-nav"><ul>${SECTIONS.map(([k, h, l, i]) => `<li><a href="${u}${h}"${k === sec ? ' aria-current="page"' : ''}${k === 'search' ? ' data-search-link' : ''} title="${l}">${LI(i)}<span${k === 'account' ? ' data-acct-label' : ''}>${l}</span></a></li>`).join('')}</ul></nav>
+<div class="sb-head"><a class="sb-brand" href="${u}${homeHref}">${BRAND}<span class="sb-tx"><b>${esc(config.nameAr)}</b><small>${esc(config.tagline)}</small></span></a></div>
+<nav class="sb-nav"><ul>${SECTIONS.map(([k, h, l, i]) => `<li><a href="${u}${k === 'home' ? homeHref : h}"${k === sec ? ' aria-current="page"' : ''}${k === 'search' ? ' data-search-link' : ''} title="${l}">${LI(i)}<span${k === 'account' ? ' data-acct-label' : ''}>${l}</span></a></li>`).join('')}</ul></nav>
 <div class="sb-foot"><p class="sb-note">النص: ${esc(config.bibleVersion)}</p><button type="button" class="sb-min" data-sbmin aria-label="طيّ القائمة الجانبية" aria-pressed="false">${LI('collapse', 'i-min')}${LI('expand', 'i-max')}<span>طيّ القائمة</span></button></div>
 </aside>`;
   const top = `<header id="topbar"><div class="tb-in">
 <button type="button" class="tb-ic tb-menu" data-sbopen aria-label="القائمة" aria-controls="side" aria-expanded="false">${LI('menu')}</button>
-<a class="tb-brand" href="${u}index.html">${BRAND}<b>${esc(config.nameAr)}</b></a>
+<a class="tb-brand" href="${u}${homeHref}">${BRAND}<b>${esc(config.nameAr)}</b></a>
 <div class="tb-ctx">${crumbs(trail)}</div>
 <button type="button" class="tb-search" data-search aria-label="بحث">${LI('search')}<span>ابحث في الكتاب والدراسات</span><kbd>/</kbd></button>
 <button type="button" class="tb-ic tb-s2" data-search aria-label="بحث">${LI('search')}</button>
 <a class="tb-ic tb-acc" href="${u}account.html" data-acct aria-label="حسابي"${sec === 'account' ? ' aria-current="page"' : ''}>${LI('user')}</a>
 </div></header>`;
-  const bnav = `<nav id="bnav" aria-label="التنقل السفلي">${MOBILE.map(([k, l]) => { const s = SECTIONS.find((x) => x[0] === k); return `<a href="${u}${s[1]}"${k === sec ? ' aria-current="page"' : ''}>${LI(s[3])}<span>${l}</span></a>`; }).join('')}</nav>`;
+  const bnav = `<nav id="bnav" aria-label="التنقل السفلي">${MOBILE.map(([k, l]) => { const s = SECTIONS.find((x) => x[0] === k); return `<a href="${u}${k === 'home' ? homeHref : s[1]}"${k === sec ? ' aria-current="page"' : ''}>${LI(s[3])}<span>${l}</span></a>`; }).join('')}</nav>`;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F2E8">
+<meta name="theme-color" content="${M ? '#F6F5F1' : '#F7F2E8'}">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(config.description)}">
 <meta name="application-name" content="${esc(config.nameEn)}">
@@ -91,13 +93,14 @@ export function page({ title, depth = 0, nav = null, body, cls = '', after = '',
 <link rel="preload" href="${u}assets/fonts/amiri-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${u}assets/fonts.css">
 <link rel="stylesheet" href="${u}assets/v2.css">
-<link rel="stylesheet" href="${u}assets/v3.css">
+${M ? `${head}
+<link rel="stylesheet" href="${u}assets/modern.css">` : `<link rel="stylesheet" href="${u}assets/v3.css">
 <link rel="stylesheet" href="${u}assets/v5.css">
 ${head}
-<link rel="stylesheet" href="${u}assets/editorial.css">
+<link rel="stylesheet" href="${u}assets/editorial.css">`}
 <script>try{if(localStorage.getItem('bs:sbmin')==='1')document.documentElement.classList.add('sb-min')}catch(e){}</script>
 </head>
-<body class="ed ${cls}" data-root="${u}" data-auth="${esc(JSON.stringify(config.auth || {}))}">
+<body class="${M ? 'me' : 'ed'} ${cls}" data-root="${u}" data-auth="${esc(JSON.stringify(config.auth || {}))}">
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 ${side}
 <div class="sb-scrim" data-sbclose hidden></div>
@@ -112,9 +115,9 @@ ${after}
 ${noSearchOverlay ? '' : `<div class="srch" id="srch" hidden role="dialog" aria-modal="true" aria-label="بحث"><div class="sbox"><div class="sin">${IC.search}<input type="search" id="sq" placeholder="ابحث عن سفر، أو أصحاح، أو شخصية، أو اكتب شاهداً مثل يو ٣: ١٦" autocomplete="off" enterkeyhint="search" aria-label="بحث"><button type="button" data-sclose aria-label="إغلاق">${IC.close}</button></div><div class="sres" id="sres"></div></div></div>`}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="${u}assets/v2.js"></script>
-<script src="${u}assets/v3.js"></script>
+${M ? '' : `<script src="${u}assets/v3.js"></script>
 <script src="${u}assets/v5.js"></script>
-<script src="${u}assets/editorial.js"></script>
+`}<script src="${u}assets/editorial.js"></script>
 <script type="module" src="${u}assets/account.js"></script>
 </body>
 </html>`;
