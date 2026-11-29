@@ -38,3 +38,11 @@
   }
   paint();
 })();
+// lesson page: highlight the part you are reading in the side index
+(function () {
+  var links = document.querySelectorAll('.ep-map a'); if (!links.length || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (!e.isIntersecting) return; Array.prototype.forEach.call(links, function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); }); });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  Array.prototype.forEach.call(document.querySelectorAll('.ep-s[id]'), function (s) { io.observe(s); });
+})();

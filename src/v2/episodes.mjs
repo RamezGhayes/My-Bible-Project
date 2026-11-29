@@ -78,7 +78,7 @@ function parse() {
     m = !n && t.match(/^الحلقة ([٠-٩0-9]+|[^:]+?): (.+)$/);
     if (m) { const k = ORD[m[1]] || (/^[٠-٩0-9]+$/.test(m[1]) ? num(m[1]) : 0); if (k) { n = k; title = m[2]; } }
     if (n) {
-      title = title.replace(/^نظرة عامة على الكتاب المقدس\s*\([٠-٩0-9]+\)\s*-\s*/, '').trim();
+      title = title.replace(/^نظرة عامة على الكتاب المقدس\s*\([٠-٩0-9]+\)\s*-\s*/, '').replace(/^النظرة العامة على (العهد القديم|العهد الجديد)\s*[:–-]\s*/, '').trim();
       if (eps.has(n)) { cur = null; continue; } // a repeated episode in the source: keep the first
       cur = { n, title, lines: [] };
       eps.set(n, cur);
@@ -158,7 +158,8 @@ const listHtml = (nodes, depth = 0) => {
   // «label: text» items become cards
   const lab = (t) => t.match(/^([^:،.«»"]{2,34}):\s+(.+)$/);
   if (depth === 0 && nodes.length >= 2 && nodes.length <= 9 && nodes.every((x) => lab(x.t))) {
-    return `<div class="ep-cards">${nodes.map((x, i) => { const m = lab(x.t); return `<div><em>${ar(i + 1)}</em><b>${esc(m[1])}</b><p>${rich(m[2])}</p>${x.kids.length ? listHtml(x.kids, depth + 1) : ''}</div>`; }).join('')}</div>`;
+    const long = nodes.reduce((a, x) => a + x.t.length, 0) / nodes.length > 110;
+    return `<div class="ep-cards${long ? ' long' : ''}">${nodes.map((x, i) => { const m = lab(x.t); return `<div><em>${ar(i + 1)}</em><b>${esc(m[1])}</b><p>${rich(m[2])}</p>${x.kids.length ? listHtml(x.kids, depth + 1) : ''}</div>`; }).join('')}</div>`;
   }
   // a short ordered top-level list becomes a numbered flow (a drawn sequence of steps)
   if (depth === 0 && ordered && nodes.length >= 3 && nodes.length <= 10 && nodes.every((x) => x.t.length <= 140)) {
@@ -213,7 +214,7 @@ function infographics(E, mapPlate) {
   const faces = ppl.length ? `<div class="ep-ig"><h3>شخصيات في هذا الدرس</h3><div class="ep-faces">${ppl.map((p) => `<a href="../${p.href}"><img src="../${p.img}" alt="" loading="lazy"><span>${esc(p.n)}</span></a>`).join('')}</div></div>` : '';
   const M = MAPS_FOR[E.n] && mapPlate ? mapPlate(...MAPS_FOR[E.n]) : '';
   const map = M ? `<div class="ep-ig ep-mapig"><h3>على الخريطة</h3>${M}</div>` : '';
-  return { html: bars || faces || map ? `<div class="ep-igs">${map}${faces}${bars}</div>` : '', hero: ppl[0] && new RegExp(ppl[0].n).test(E.title) ? ppl[0] : null };
+  return { html: bars || faces || map ? `<div class="ep-igs">${map}${faces || bars ? `<div class="ep-igr">${faces}${bars}</div>` : ''}</div>` : '', hero: ppl[0] && new RegExp(ppl[0].n).test(E.title) ? ppl[0] : null };
 }
 
 export function buildEpisodes({ write, page, related = () => [], people = [], mapPlate = null }) {
@@ -225,7 +226,7 @@ export function buildEpisodes({ write, page, related = () => [], people = [], ma
     const P = partOf(n);
     const prev = n > 1 ? n - 1 : 0, next = n < TOTAL ? n + 1 : 0;
     const navA = (k, cls, lab) => (k ? `<a class="${cls}" href="ep-${k}.html"><small>${lab}</small><b>${ar(k)}. ${esc(epTitle(k) || 'درس غير متاح')}</b></a>` : '<span></span>');
-    const map = E ? `<nav class="ep-map" aria-label="خريطة الدرس"><h2>${IC.time} خريطة الدرس</h2><ol>${E.secs.map((s, i) => `<li><a href="#s${i + 1}"><em>${ar(i + 1)}</em><span>${esc(s.h)}</span></a></li>`).join('')}</ol></nav>` : '';
+    const map = E ? `<nav class="ep-map" aria-label="أجزاء الدرس"><h2>في هذا الدرس</h2><ol>${E.secs.map((s, i) => `<li><a href="#s${i + 1}"><em>${ar(i + 1)}</em><span>${esc(s.h)}</span></a></li>`).join('')}</ol></nav>` : '';
     const body = E
       ? E.secs.map((s, i) => secHtml(s, i)).join('\n')
       : `<section class="ep-s"><p class="ep-p">نص هذا الدرس غير متوفر بعد. تابع إلى الدرس التالي.</p></section>`;
@@ -233,21 +234,23 @@ export function buildEpisodes({ write, page, related = () => [], people = [], ma
     const relHtml = rel.length ? `<aside class="ep-rel"><h2>صفحات مصوّرة لنفس الموضوع</h2><div>${rel.map(([id, t]) => `<a href="${id}.html">${esc(t)} ${IC.chev}</a>`).join('')}</div></aside>` : '';
     const IG = E ? infographics(E, mapPlate) : { html: '', hero: null };
     const nRefs = E ? new Set(E.secs.flatMap((s) => s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p]))).flatMap(refsIn).map((r) => r.b.id + r.ch)).size : 0;
-    const html = `<section class="ep-hero${IG.hero ? ' pic' : ''}" style="--c:${P[4]}">${IG.hero ? `<img class="ph" src="../${IG.hero.img}" alt="">` : ''}<div class="in">
-<a class="back5 lt" href="../overview.html">${BACK} العودة إلى كل الدروس</a>
-<span class="ey">${esc(P[2])} · الدرس ${ar(n)} من ${ar(TOTAL)}</span>
+    const html = `<section class="ep-hero" style="--c:${P[4]}"><div class="in">
+<div class="tx"><a class="back5" href="../overview.html">${BACK} كل الدروس</a>
+<span class="ey"><i></i>${esc(P[2])}</span>
 <h1>${esc(E ? E.title : 'درس غير متاح')}</h1>
-${E ? `<div class="ep-facts"><span><b>${ar(E.secs.length)}</b>أجزاء</span><span><b>${ar(E.mins)}</b>دقيقة قراءة</span><span><b>${ar(nRefs)}</b>أصحاحاً مذكوراً</span></div>` : ''}
-${seriesStrip(n, 1)}
+<p class="meta"><span>الدرس ${ar(n)} من ${ar(TOTAL)}</span>${E ? `<span>${ar(E.secs.length)} أجزاء</span><span>نحو ${ar(E.mins)} دقيقة قراءة</span>${nRefs ? `<span>${ar(nRefs)} أصحاحاً مذكوراً</span>` : ''}` : ''}</p>
+<div class="ep-pr"><i style="width:${((n / TOTAL) * 100).toFixed(1)}%"></i></div></div>
+${IG.hero ? `<img class="ph" src="../${IG.hero.img}" alt="">` : ''}
 </div></section>
 <div class="ep-w">
-${map}
+<aside class="ep-side">${map}</aside>
+<div class="ep-main">
 ${IG.html}
 <div class="ep-body">${body}</div>
 ${relHtml}
 <div class="ep-done" data-ep-done="${n}"><button type="button" class="ep-mark">${IC.check}<span>أنهيت هذا الدرس</span></button></div>
 <nav class="ep-nav">${navA(prev, 'pv', BACK + ' السابق')}${navA(next, 'nx', 'التالي ' + FWD)}</nav>
-</div>`;
+</div></div>`;
     write(`overview/ep-${n}.html`, page({ title: `${E ? E.title : 'الدرس ' + n} · الدرس ${ar(n)}`, depth: 1, nav: 'overview', body: html, cls: 'v3 v5hub eph', head: '<link rel="stylesheet" href="../assets/episodes.css">', after: '<script src="../assets/episodes.js" defer></script>' }));
   }
   return { have };
