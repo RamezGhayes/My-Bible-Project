@@ -172,3 +172,19 @@
 .h6-tools{margin-top:12px}
 @media (max-width:640px){.h6-go .pri{width:calc(100% - 28px);justify-content:center}}
 @media (max-width:640px){.h6-doors a,.h6-doors a:last-child{aspect-ratio:auto;min-height:360px}.h6-door .tx{padding-bottom:74px}}
+
+/* v7: calm home */
+.h7-hero{padding:72px 0 64px}
+.h7-go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 22px}
+.h7-b{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:14px;font-family:var(--ui);font-size:18px;font-weight:500;text-decoration:none;transition:transform .15s var(--ease),background .15s}
+.h7-b .ic{width:22px;height:22px}
+.h7-b.pri{background:var(--paper);color:var(--ink)}
+.h7-b.sec{border:1px solid rgba(255,255,255,.35);color:var(--paper)}
+.h7-b:hover{transform:translateY(-1px)}
+.h7-b.sec:hover{background:rgba(255,255,255,.08)}
+.h7-hero .h6-search{margin-top:0}
+.h7-place[hidden]{display:none}
+@media (max-width:600px){.h7-hero{padding:44px 0 40px}.h7-go{flex-direction:column;align-items:stretch;padding:0 6px}.h7-b{justify-content:center}}
+.h7-hero .h6-v span{margin-inline-end:.22em}
+.h6-tools a{display:inline-flex;align-items:center;gap:4px}
+.h6-tools a .ic{width:14px;height:14px}

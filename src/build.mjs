@@ -807,51 +807,33 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   const start = PLANS_UI.PLANS.find((P) => P.id === 'start');
   const STEPS0 = 'why';
   const door = (href, img, k, t, d, go) => `<a class="h6-door" href="${href}"><img src="assets/${img}.webp" alt="" loading="lazy"><span class="tx"><small>${k}</small><b>${t}</b><span>${d}</span><em>${go} ${IC.chev}</em></span></a>`;
-  const body = `${introOverlay(ps)}<section class="h6-hero"><div class="in">
+  // v7: a calm home. One verse, two clear ways in, your place (only if you have one), three doors, a few tools.
+  const body = `<section class="h6-hero h7-hero"><div class="in">
 <p class="h6-hi" data-hi>نعمة وسلام</p>
 <p class="h6-v" lang="ar">${words.map((w, i) => `<span style="--d:${(0.2 + i * 0.07).toFixed(2)}s">${esc(w)} </span>`).join('')}</p>
 <small class="h6-rf">${refLabel(config.verseRef)}</small>
+<div class="h7-go"><a class="h7-b pri" href="bible.html">${IC.read}<span>اقرأ الكتاب المقدس</span></a><a class="h7-b sec" href="plans.html">${IC.check}<span>خلوة اليوم</span></a></div>
 <button type="button" class="h6-search" data-search>${IC.search}<span>ابحث عن سفر، أو شاهد مثل يو ٣: ١٦، أو شخصية</span></button>
-</div>
-<div class="h6-story"><p class="h6-k"><b>القصة كلها في خط واحد</b><span>تسع محطات من الخلق إلى كل شيء جديد. اضغط على أي محطة.</span></p><div class="h6-sc">${line}</div>
-<div class="h6-cap" aria-live="polite"><span class="n" data-cap-n>١</span><div><b data-cap-t>${ST[0][0]}</b><small data-cap-r>${ST[0][1]}</small><p data-cap-d>${ST[0][2]}</p></div></div>
-<div class="h6-go"><a class="pri" href="overview.html#s-${STEPS0}">ابدأ رحلة النظرة العامة من أولها ${IC.chev}</a><a class="sec" data-cap-a href="overview.html#s-${ST[0][3]}">اقرأ عن <span data-cap-t2>${ST[0][0]}</span> فقط</a></div></div>
-</section>
+</div></section>
 
-<section class="h6-sec h6-place"><div class="w"><header class="h6-h sm"><h2>مكانك</h2><p>من حيث توقفت.</p></header><div class="h6-mines">
+<section class="h6-sec h6-place h7-place" data-place hidden><div class="w"><header class="h6-h sm"><h2>كمّل من حيث توقفت</h2></header><div class="h6-mines">
 <a class="h6-mine" data-today-card hidden href="plans.html"><small>خلوة اليوم</small><b data-today-name></b><span data-today-day></span></a>
-<a class="h6-mine" data-today-start href="plans/start/1.html"><small>خلوة اليوم · ابدأ خطة من ${ar(start.days.length)} أيام</small><b>${esc(start.t)}</b><span>${esc(start.sub)}</span></a>
 <a class="h6-mine" data-last hidden href="#"><small>آخر أصحاح قرأته</small><b data-last-t></b><span>كمّل القراءة</span></a>
-<a class="h6-mine" data-ovj href="overview.html"><small>رحلة النظرة العامة</small><b data-ovj-t>لم تبدأ بعد · ٣٢ محطة</b><span class="bar"><i data-ovj-bar></i></span></a>
 </div><div hidden>${PLANS_UI.PLANS.map((P) => PLANS_UI.card(P, 0)).join('')}</div>
 </div></section>
 
 <section class="h6-sec"><div class="w">
-<header class="h6-h"><h2>من أين تبدأ؟</h2><p>ثلاثة أقسام، لكل قسم هدف واحد.</p></header>
+<header class="h6-h"><h2>من أين تبدأ؟</h2><p>اختر باباً واحداً.</p></header>
 <div class="h6-doors">
-${door('plans.html', 'person-pbyh5cb', 'خلوة اليوم', 'اقرأ', 'خطط قراءة يومية: تقرأ، وتفهم، وتصلي في نحو ٢٠ دقيقة.', 'اختر خطة')}
-${door('bible.html', 'person-moses', 'الكتاب المقدس', 'ادرس', 'سفراً بعد سفر: مقدمة لكل سفر، ودراسة لكل أصحاح.', 'افتح المكتبة')}
-${door('overview.html', 'person-abraham', 'النظرة العامة', 'افهم', 'رحلة من ٣٢ محطة قصيرة، من الخلق إلى الكنيسة الأولى.', 'ابدأ الرحلة')}
-</div></div></section>
-
-<section class="h6-sec h6-lib"><div class="w">
-<header class="h6-h"><h2>المكتبة</h2><p>الأسفار الستة والستون على رف واحد، وطول كل سفر بعدد أصحاحاته. اضغط على سفر لتفتح صفحته.</p></header>
-${shelf}
-</div></section>
-
-<section class="h6-sec h6-faces"><div class="w"><header class="h6-h"><h2>وجوه من الكتاب</h2><p>اضغط على أي وجه لتقرأ قصة صاحبه.</p></header></div>
-<div class="h6-mq"><div class="row">${r1.map(face).join('')}${r1.map(face).join('')}</div></div>
-<div class="h6-mq rev"><div class="row">${r2.map(face).join('')}${r2.map(face).join('')}</div></div>
-<div class="w"><a class="h6-more" href="people.html">كل الشخصيات ${IC.chev}</a></div></section>
-
-<section class="h6-sec"><div class="w">
-<header class="h6-h"><h2>أماكن من الرحلات</h2><p>صور حقيقية للمدن التي مرّ بها بولس. اضغط على مدينة لتراها على الخريطة.</p></header>
-<div class="h6-places">${places.map((p) => `<a href="maps/paul.html"><img src="assets/place-${p}.webp" alt="" loading="lazy"><span>${PN[p]}</span></a>`).join('')}</div>
-<p class="h6-tk">أدوات أخرى</p><div class="h6-tools">${[['people.html', 'الشخصيات'], ['maps.html', 'الخرائط والشروح'], ['journey.html', 'الخط الزمني'], ['topics.html', 'الموضوعات'], ['glossary.html', 'القاموس'], ['harmony.html', 'الأناجيل جنباً إلى جنب']].map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</div>
+${door('plans.html', 'person-pbyh5cb', 'خلوة اليوم', 'اقرأ', 'أصحاح كل يوم في نحو ٢٠ دقيقة: تقرأ، وتفهم، وتصلي.', 'اختر خطة')}
+${door('bible.html', 'person-moses', 'الكتاب المقدس', 'ادرس', 'اختر سفراً، ثم أصحاحاً، واقرأ النص ودراسته.', 'افتح الكتاب')}
+${door('overview.html', 'person-abraham', 'النظرة العامة', 'افهم', 'القصة كلها في محطات قصيرة، من الخلق إلى الكنيسة الأولى.', 'ابدأ')}
+</div>
+<p class="h6-tk">أدوات أخرى</p><div class="h6-tools">${[['people.html', 'الشخصيات'], ['maps.html', 'الخرائط'], ['topics.html', 'الموضوعات'], ['glossary.html', 'القاموس']].map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a href="explore.html">الكل ${IC.chev}</a></div>
 </div></section>
 
 <footer class="h3f full"><div><p class="s">${esc(quoteText('2Tim.3.16'))}</p><small>${refLabel('2Tim.3.16')}</small><span>${esc(config.description)} · النص: ${esc(config.bibleVersion)}</span></div></footer>
-<script>window.H6=${JSON.stringify({ st: ST, bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
+<script>window.H6=${JSON.stringify({ st: [], bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
   write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 h6', head: '<link rel="stylesheet" href="assets/home6.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script>' }));
 }
 

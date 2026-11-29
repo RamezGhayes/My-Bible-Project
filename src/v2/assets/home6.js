@@ -13,7 +13,9 @@
   if (hi) hi.textContent = h < 5 ? 'سلام في هدوء الليل' : h < 12 ? 'صباح الخير' : h < 17 ? 'نعمة وسلام' : 'مساء الخير';
 
   // the story line
-  var marks = $$('.h6-line .lm'), cap = $('.h6-cap'), cur = -1, timer = null;
+  var marks = $$('.h6-line .lm');
+  if (marks.length) (function () {
+  var cap = $('.h6-cap'), cur = -1, timer = null;
   var show = function (i) {
     if (i === cur || !D.st[i]) return; cur = i; var s = D.st[i];
     marks.forEach(function (m, j) { m.classList.toggle('on', j === i); });
@@ -33,6 +35,8 @@
   show(0);
   if (!reduce) setTimeout(function () { var i = 0; timer = setInterval(function () { i = (cur + 1) % D.st.length; show(i); }, 3800); }, 3600);
 
+  })();
+
   // your place: last chapter read, overview journey
   try {
     var read = JSON.parse(get('sola.read') || '[]'), last = read[read.length - 1];
@@ -41,8 +45,11 @@
       if (bk) { a.hidden = false; a.setAttribute('href', 'book/' + bk[0] + '/' + p[1] + '.html'); $('[data-last-t]').textContent = bk[1] + ' ' + AR(p[1]); }
     }
     var seen = JSON.parse(get('sola.ovj') || '[]');
-    if (seen.length) { $('[data-ovj-t]').textContent = 'قرأت ' + AR(seen.length) + ' من ٣٢ محطة'; $('[data-ovj-bar]').style.width = Math.round(seen.length / 32 * 100) + '%'; }
+    if (seen.length && $('[data-ovj-t]')) { $('[data-ovj-t]').textContent = 'قرأت ' + AR(seen.length) + ' من ٣٢ محطة'; $('[data-ovj-bar]').style.width = Math.round(seen.length / 32 * 100) + '%'; }
   } catch (e) {}
+
+  // v7: the "your place" row shows only when it has something in it
+  var pl = $('[data-place]'); if (pl && $$('.h6-mine', pl).some(function (a) { return !a.hidden; })) pl.hidden = false;
 
   // reveal sections as they arrive
   if ('IntersectionObserver' in window && !reduce) {

@@ -98,3 +98,28 @@
     box.querySelectorAll('.vx5p').forEach(function (p) { p.hidden = p.id !== t.getAttribute('data-vt'); });
   });
 })();
+
+/* v7: "back" always takes you to the page you came from on this site (not a fixed page), so you never lose your place.
+   When you arrived from somewhere else (a search engine, a shared link), the link keeps its normal target. */
+(function () {
+  var ref = document.referrer, same = false;
+  try { same = !!ref && new URL(ref).origin === location.origin && ref.split('#')[0] !== location.href.split('#')[0]; } catch (e) {}
+  if (!same || history.length < 2) return;
+  var SEL = 'a.back5, a.ob-back, header.sh > a.b:first-child';
+  var path = function (u) { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  Array.prototype.forEach.call(document.querySelectorAll(SEL), function (a) {
+    var h = a.getAttribute('href') || '';
+    if (!h || h.charAt(0) === '#' || a.hasAttribute('data-c5back')) return;
+    a.setAttribute('data-hback', '');
+    // the link names a page; if you came from a different one, call it simply "رجوع"
+    if (path(h) !== path(ref) && /العودة إلى/.test(a.textContent)) {
+      var arw = a.querySelector('.arw'); a.textContent = ''; if (arw) { a.appendChild(arw); a.appendChild(document.createTextNode(' ')); }
+      a.appendChild(document.createTextNode('رجوع'));
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-hback]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); history.back();
+  });
+})();
