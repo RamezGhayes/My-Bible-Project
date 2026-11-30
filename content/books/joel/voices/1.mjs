@@ -1,0 +1,7 @@
+export default [
+  { r: '1-4', k: 'mhc', p: 'يلخص هنري الأصحاح بأنه وصف لخراب محزن أصاب أرض يهوذا بالجراد واليرقات.', basis: ['This chapter is the description of a lamentable devastation made of the country of Judah by locusts and caterpillars.'] },
+  { r: '4', k: 'calvin', at: '4', p: 'يرى كالفن أن الدينونة كانت أن رجاء الطعام خاب لسنوات كثيرة. ويقول إن الجراد كثيراً ما كان يأكل الزرع القائم، لكن الشعب تجاهل أحكام الله التي كانت واضحة جداً ولا تُنسى.', basis: ['He adds what that judgment was, — that the hope of food had for many years disappointed them.', 'and you have been hitherto very regardless having overlooked God’s judgments'] },
+  { r: '1-20', k: 'kd', p: 'يقسم كايل وديليتش السفر إلى نصفين، ويريان أن النبي في النصف الأول يصور خراباً رهيباً أصاب يهوذا بالجراد والحر الحارق.', basis: ['In the first half the prophet depicts a terrible devastation of Judah by locusts and scorching heat;'] },
+  { r: '14', k: 'calvin', at: '14', p: 'يشرح كالفن أن الصوم كان مرتبطاً باعتراف علني رسمي بالتوبة. فالدعوة إلى تقديس الصوم وجمع الشيوخ دعوة إلى توبة جماعية أمام الله.', basis: ['Hence with a fast was connected a solemn profession of repentance.'] },
+  { r: '15', k: 'calvin', at: '15', p: 'يرى كالفن أن النبي يعلن قرب يوم الرب، وأن صيغة الحزن «اه على اليوم» تعني أن الدينونة لا يجب الاستهانة بها لأنها ستكون مخيفة.', basis: ['But the interjection, expressive of grief, intimates that the judgment, of which the Prophet speaks, was not to be despised, for it would be dreadful;'] }
+];
