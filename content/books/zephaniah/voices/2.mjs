@@ -1,0 +1,7 @@
+export default [
+  { r: '1-2', k: 'mhc', p: 'يرى هنري في الدعوة إلى التجمع دعوة إلى أن يتضع الشعب معاً أمام الله، ويصوم ويصلي ويطلب وجهه.', basis: ['Gather together, that you may in a body humble yourselves before God, may fast, and pray, and seek his face.'] },
+  { r: '3', k: 'mhc', p: 'يرى هنري أنه لا يكفي أن يجتمع الشعب في فزع، بل عليهم أن ينصرفوا بجدية وهدوء إلى واجب ذلك اليوم: أن يطلبوا الرب.', basis: ['It is not enough to gather together in a consternation, but they must seriously and calmly apply to the duty of the day'] },
+  { r: '3', k: 'calvin', at: '3', p: 'يرى كالفن أن النبي يخاطب الودعاء بالذات، ويسميهم ودعاء لأنهم انتفعوا من سياط الله. وعليهم أن يكونوا قابلين للتعليم حين يمد الله يده ويظهر أنه سيكون رحيماً إن رجعوا إلى الطريق المستقيم.', basis: ['He calls them meek who had profited under the scourges of God;'] },
+  { r: '3', k: 'gill', p: 'يرى جل أن طلب البر الحقيقي يعني أن يعترف الإنسان بنقص بره فيخضع لبر المسيح. والذين يطلبون الرب حقاً يطلبونه بكل قلوبهم، بصدق واجتهاد واستمرار.', basis: ['and, conscious of the imperfection of their own righteousness, submit to the righteousness of Christ;', 'who seek him with their whole hearts, sincerely, diligently, and constantly;'] },
+  { r: '11', k: 'calvin', at: '11', p: 'يرى كالفن أن الله سيجوّع كل اختراعات الأمم، ويشير بذلك إلى المجاعة التي سببتها الأوثان في العالم كله.', basis: ['God then will famish all the inventions of the nations: and he alludes to that famine which idols had occasioned through the whole world;'] }
+];
