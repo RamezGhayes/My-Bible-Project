@@ -857,53 +857,95 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   const way = (href, ic, k, t, d, go) => `<a class="hm-way" href="${href}"><span class="ico">${ic}</span><small>${k}</small><b>${t}</b><p>${d}</p><em>${go} ${IC.chev}</em></a>`;
   const tool = (href, ic, t, d) => `<a class="hm-tool" href="${href}"><span class="ico">${ic}</span><span><b>${t}</b><small>${d}</small></span></a>`;
   const { EP_PARTS: EPP, seriesStrip: SS, TOTAL: EPT } = await import('./v2/episodes.mjs');
-  const body = `<section class="hm-hero"><div class="bg" style="background-image:url(assets/place-jerusalem.webp)"></div><div class="in">
-<span class="hm-ey" data-hi>نعمة وسلام</span>
-<h1>ادرس الكتاب المقدس<br>بوضوح وبساطة</h1>
-<p class="hm-sub">النص كاملاً، مع دراسة لكل أصحاح، وخلوة يومية، وسلسلة من ${ar(EPT)} درساً تعطيك القصة كلها، بحسب التعليم الكتابي المصلح.</p>
-<div class="hm-go"><a class="hm-b pri" href="bible.html">${IC.read}<span>اقرأ الكتاب المقدس</span></a><a class="hm-b sec" href="overview.html">${TI.road}<span>ابدأ النظرة العامة</span></a></div>
-<button type="button" class="hm-search" data-search>${IC.search}<span>ابحث عن سفر، أو شاهد مثل يو ٣: ١٦، أو شخصية</span></button>
+  // ---- v8 home (Nov 2026): the order of bibleproject.com, in our own words, palette and drawings ----
+  // hero feature, four doors, people of the story, two "where do I start?" rows, our story. Edit FEATURE for the season.
+  const { ART } = await import('./v2/homeart.mjs');
+  const FEATURE = { ey: 'في أيام الميلاد', t: 'الله معنا', ref: 'Matt.1.23', d: 'اقرأ قصة الميلاد كما يرويها متى: نسب الملك ابن داود، والعذراء التي تحبل وتلد ابناً، والاسم الذي يعلن المهمة.', go: ['book/matthew/1.html', 'ادرس متى ١'], alt: ['plans/life-of-jesus.html', 'خطة حياة يسوع'], img: 'place-jerusalem.webp' };
+  const hdoor = (href, art, t, d, bg) => `<a class="hp-door" href="${href}" style="--bg:${bg}"><span class="hp-pic">${ART[art]}</span><b>${t}</b><span>${d}</span></a>`;
+  const helpCard = (href, art, t, d, bg) => `<a class="hp-help" href="${href}" style="--bg:${bg}"><span class="hp-pic">${ART[art]}</span><span class="hp-tx"><b>${t}</b><span>${d}</span><em>${IC.chev}</em></span></a>`;
+  const PICK = ['adam', 'noah', 'abraham', 'sarah', 'isaac', 'jacob', 'joseph', 'moses', 'miriam', 'aaron', 'joshua', 'paul'];
+  const faces = PICK.map((id) => PEOPLE.list.find((p) => p.id === id)).filter((p) => p && hasPage(p) && /\.webp$/.test(PIMG.get(p.id) || '')).slice(0, 10);
+  const tile = (p) => `<a class="hp-tile" href="people/${p.id}.html"><img src="assets/${PIMG.get(p.id)}" alt="" loading="lazy" width="480" height="360"><span><b>${esc(p.prof ? p.prof.n : p.label)}</b>${p.prof?.role ? `<small>${esc(clip(p.prof.role, 40))}</small>` : ''}</span></a>`;
+  const ntBooks = books.filter((b) => b.testament === 'nt').length, otBooks = books.length - ntBooks;
+  const shelfMini = `<div class="hp-shelf" aria-hidden="true">${books.map((b) => `<i style="--c:${GC[b.group]};--h:${Math.round(18 + Math.sqrt(b.chapters) * 5.4)}px"></i>`).join('')}</div>`;
+  const body = `<section class="hp-hero" aria-labelledby="hpT"><div class="hp-bg" style="background-image:url(assets/${FEATURE.img})" aria-hidden="true"></div><div class="hp-w hp-hin">
+<p class="hp-ey">${FEATURE.ey}</p>
+<h1 id="hpT">${FEATURE.t}</h1>
+<p class="hp-ref">${refLabel(FEATURE.ref)}</p>
+<p class="hp-sub">${FEATURE.d}</p>
+<div class="hp-go"><a class="hp-btn pri" href="${FEATURE.go[0]}">${FEATURE.go[1]} ${IC.chev}</a><a class="hp-btn ghost" href="${FEATURE.alt[0]}">${FEATURE.alt[1]}</a></div>
 </div></section>
 
-<section class="h6-sec h6-place h7-place hm-place" data-place hidden><div class="w"><header class="h6-h sm"><h2>كمّل من حيث توقفت</h2></header><div class="h6-mines">
+<section class="h6-place hp-place" data-place hidden aria-label="تابع من حيث توقفت"><div class="hp-w hp-mines">
+<span class="hp-k">تابع من حيث توقفت</span>
 <a class="h6-mine" data-today-card hidden href="plans.html"><small>خلوة اليوم</small><b data-today-name></b><span data-today-day></span></a>
-<a class="h6-mine" data-last hidden href="#"><small>آخر أصحاح قرأته</small><b data-last-t></b><span>كمّل القراءة</span></a>
-</div><div hidden>${PLANS_UI.PLANS.map((P) => PLANS_UI.card(P, 0)).join('')}</div>
-</div></section>
+<a class="h6-mine" data-last hidden href="#"><small>آخر أصحاح قرأته</small><b data-last-t></b><span>تابع القراءة</span></a>
+</div><div hidden>${PLANS_UI.PLANS.map((P) => PLANS_UI.card(P, 0)).join('')}</div></section>
 
-<section class="hm-sec"><div class="hm-w">
-<header class="hm-h"><small>من أين تبدأ؟</small><h2>ثلاث طرق للدراسة</h2><p>اختر الطريق الذي يناسبك اليوم. كل طريق يأخذك خطوة بخطوة.</p></header>
-<div class="hm-ways">
-${way('bible.html', TI.book, 'الكتاب المقدس', 'اقرأ وادرس', 'اختر سفراً ثم أصحاحاً: النص، ثم شرح مبسّط، وأسئلة للتأمل.', 'افتح الكتاب')}
-${way('plans.html', TI.sun, 'كل يوم', 'خلوة اليوم', 'أصحاح كل يوم في نحو ٢٠ دقيقة: تقرأ، وتفهم، وتصلي.', 'اختر خطة')}
-${way('overview.html', TI.road, 'سلسلة دراسية', 'النظرة العامة', `القصة كلها في ${ar(EPT)} درساً متتابعة، من الخلق إلى الكنيسة الأولى.`, 'ابدأ الدرس الأول')}
+<section class="hp-sec hp-intro" aria-labelledby="hpI"><div class="hp-w">
+<header class="hp-h c"><h2 id="hpI">الكتاب المقدس كله، بوضوح وبساطة</h2><p>موقع عربي مجاني يساعدك أن تقرأ كلمة الله وتفهمها وتعيشها، سفراً سفراً وأصحاحاً أصحاحاً، من منظور الإيمان المُصلَح.</p></header>
+<div class="hp-doors">
+${hdoor('bible.html', 'bible', 'اقرأ وادرس', `${ar(books.length)} سفراً، مع دراسة لكل أصحاح.`, '#F6EFE0')}
+${hdoor('plans.html', 'today', 'خلوة اليوم', 'أصحاح كل يوم في نحو ٢٠ دقيقة.', '#F6E7CF')}
+${hdoor('overview.html', 'road', 'النظرة العامة', `القصة كلها في ${ar(EPT)} درساً متتابعة.`, '#E7ECF3')}
+${hdoor('explore.html', 'map', 'استكشف', 'خرائط، وشخصيات، وشروح مصوّرة.', '#E3EBE4')}
 </div></div></section>
 
-<section class="hm-series"><div class="hm-w">
-<div class="tx"><small>سلسلة «نظرة عامة على الكتاب المقدس»</small><h2>افهم القصة كلها قبل التفاصيل</h2>
-<p>${ar(EPT)} درساً، كل درس صفحة مرتّبة بعناوين ونقاط وخريطة صغيرة لأجزائها، وكل درس يسلّمك للذي بعده.</p>
-<a class="hm-b pri" href="overview.html" data-ep-next><span data-ep-next-l>ابدأ من الدرس الأول</span>${IC.chev}</a></div>
-<div class="gr">${SS(0, 0)}<ol class="hm-parts">${EPP.map((P) => `<li style="--c:${P[4]}"><a href="overview.html#part-${P[0]}"><i></i><b>${esc(P[2])}</b><small>${ar(P[0])}${P[1] > P[0] ? '–' + ar(P[1]) : ''}</small></a></li>`).join('')}</ol></div>
+<section class="hp-sec" aria-labelledby="hpP"><div class="hp-w">
+<header class="hp-h row"><div><h2 id="hpP">تعرّف على أبطال القصة</h2><p>من هو، وأين ذُكر، وماذا نتعلم منه.</p></div><a class="hp-link" href="people.html">كل الشخصيات ${IC.chev}</a></header>
+<div class="hp-tiles">${faces.map(tile).join('')}</div>
 </div></section>
 
-<section class="hm-sec"><div class="hm-w">
-<header class="hm-h"><small>أدوات الدراسة</small><h2>كل ما تحتاجه بجانب النص</h2></header>
-<div class="hm-tools">
-${tool('people.html', TI.ppl, 'الشخصيات', 'من هو، وأين ذُكر، وماذا نتعلم منه')}
-${tool('maps.html', TI.map, 'الخرائط', 'أين جرت الأحداث')}
-${tool('topics.html', TI.tag, 'الموضوعات والعقيدة', 'التعليم الكتابي مرتباً، مع إقرار وستمنستر')}
-${tool('glossary.html', TI.abc, 'القاموس', 'معاني الكلمات الصعبة')}
-${tool('tree.html', TI.tree, 'شجرة العائلة', 'من آدم إلى المسيح')}
-${tool('library.html', TI.lib, 'المكتبة', 'شروحات وكتب مختارة')}
+<section class="hp-sec hp-band" aria-labelledby="hpL"><div class="hp-w">
+<header class="hp-h"><h2 id="hpL">تشعر أنك تائه في الكتاب المقدس؟</h2><p>ابدأ بخطوة صغيرة واضحة. لا تحتاج أن تعرف كل شيء لتبدأ.</p></header>
+<div class="hp-helps">
+${helpCard('plans/start.html', 'start', 'ابدأ من هنا', 'خطة قصيرة لمن يقرأ الكتاب المقدس لأول مرة.', '#F3E6DC')}
+${helpCard('plans.html', 'daily', 'أصحاح كل يوم', 'اختر خطة قراءة، وتقدّمك يُحفظ على جهازك.', '#EFE9F3')}
+${helpCard('glossary.html', 'glossary', 'كلمات صعبة؟', 'القاموس يشرح الكلمات الكتابية ببساطة.', '#E6EEF0')}
 </div>
-<p class="hm-all"><a href="explore.html">كل الأدوات ${IC.chev}</a></p>
+<div class="hp-feat"><div class="hp-ftx"><small>سلسلة دراسية · ${ar(EPT)} درساً</small><h3>النظرة العامة على الكتاب المقدس</h3><p>افهم القصة كلها قبل التفاصيل: من الخلق والآباء، مروراً بأرض الكتاب والملوك والأنبياء، إلى حياة المسيح والكنيسة الأولى.</p>
+<a class="hp-btn pri" href="overview.html" data-ep-next><span data-ep-next-l>ابدأ السلسلة</span> ${IC.chev}</a></div>
+<ol class="hp-parts">${EPP.map((P) => `<li style="--c:${P[4]};--w:${P[1] - P[0] + 1}"><a href="overview.html#part-${P[0]}" title="${esc(P[2])}"><i></i><span>${esc(P[2])}</span></a></li>`).join('')}</ol></div>
 </div></section>
 
-<section class="hm-verse"><div class="hm-w"><p lang="ar">${esc(ps)}</p><small>${refLabel(config.verseRef)}</small></div></section>
+<section class="hp-sec" aria-labelledby="hpB"><div class="hp-w">
+<header class="hp-h"><h2 id="hpB">تدرس سفراً معيناً؟</h2><p>لكل سفر مقدمة تشرح كاتبه وزمنه وبنيته، ولكل أصحاح دراسة وخلوة، ولكثير منها دراسة معمّقة آية بآية.</p></header>
+<div class="hp-helps">
+${helpCard('book/genesis.html', 'genesis', 'التكوين', 'البدايات: الخلق، والسقوط، والوعد لإبراهيم.', '#17203A')}
+${helpCard('book/exodus.html', 'exodus', 'الخروج', 'الفداء من مصر، والشريعة، والمسكن.', '#F1DCC0')}
+${helpCard('book/matthew.html', 'nativity', 'إنجيل متى', 'يسوع هو الملك الموعود ابن داود.', '#1F2A44')}
+</div>
+<div class="hp-feat dk"><div class="hp-ftx"><small>${ar(books.length)} سفراً</small><h3>كل أسفار الكتاب المقدس</h3><p>طول كل خط يمثّل عدد أصحاحات السفر، ولونه يوضّح قسمه.</p>
+<div class="hp-pills"><a href="ot.html">العهد القديم <small>${ar(otBooks)} سفراً</small></a><a href="nt.html">العهد الجديد <small>${ar(ntBooks)} سفراً</small></a></div></div>${shelfMini}</div>
+</div></section>
+
+<section class="hp-sec hp-story" aria-labelledby="hpS"><div class="hp-w">
+<div class="hp-collage" aria-hidden="true">${['place-jerusalem', 'person-abraham', 'place-ephesus', 'person-moses', 'place-rome'].map((f) => `<img src="assets/${f}.webp" alt="" loading="lazy">`).join('')}</div>
+<h2 id="hpS">لماذا «لمجد الله»؟</h2>
+<p>لأن الكلمة أولاً، والمسيح في قلب القصة كلها. نكتب بعربية واضحة، ونعرض كل رأي بأمانة مع مصدره، بلا حسابات ولا إعلانات.</p>
+<a class="hp-link" href="about.html">تعرّف على منهجنا ${IC.chev}</a>
+</div></section>
 
 <footer class="h3f full"><div><p class="s">${esc(quoteText('2Tim.3.16'))}</p><small>${refLabel('2Tim.3.16')}</small><span>${esc(config.description)} · النص: ${esc(config.bibleVersion)}</span></div></footer>
 <script>window.H6=${JSON.stringify({ st: [], bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
-  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 h6 hm', head: '<link rel="stylesheet" href="assets/home6.css"><link rel="stylesheet" href="assets/home7.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
+  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 hp', head: `<link rel="preload" as="image" href="assets/${FEATURE.img}"><link rel="stylesheet" href="assets/home.css">`, after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
+  // our approach, linked from the home page
+  write('about.html', page({ title: 'منهجنا', depth: 0, nav: 'home', cls: 'v3 hp hp-about', head: '<link rel="stylesheet" href="assets/home.css">', body: `<section class="hp-sec"><div class="hp-w hp-narrow">
+<p class="hp-k">من نحن</p><h1>منهجنا</h1>
+<p class="hp-lead">«لمجد الله» موقع عربي لدراسة الكتاب المقدس سفراً سفراً وأصحاحاً أصحاحاً، بشكل واضح ومبسّط ومرئي، من منظور الإيمان المُصلَح. نكتب للقارئ العادي: عمق حقيقي بلا تعقيد أكاديمي، وبلا سطحية.</p>
+<h2>ما نلتزم به</h2>
+<ol class="hp-rules">
+<li><b>الكلمة أولاً.</b> كل شرح يبدأ من النص ومربوط بشواهده. المنهج: اقرأ، لاحظ، افهم، طبّق.</li>
+<li><b>نص فاندايك كما هو.</b> علامات التنصيص المزدوجة مخصصة للاقتباس الحرفي من ترجمة فاندايك (١٨٦٥)، ويفحصها برنامج آلياً في كل نسخة من الموقع.</li>
+<li><b>منظور مُصلَح بأصوات متعددة.</b> نعرض أقوال المفسرين عبر العصور ملخصةً بأمانة، مع اسم الكتاب أو العظة، والآراء المُصلَحة عليها علامة واضحة.</li>
+<li><b>كل رأي بحجته.</b> نميّز بين ما هو متفق عليه، وما هو الرأي الراجح، وما هو قضية تفسيرية، حتى ترى بنفسك درجة الاتفاق.</li>
+<li><b>المسيح في كل أصحاح.</b> نربط كل نص بالمسيح، لأن الكتاب كله يشهد له.</li>
+<li><b>الدقة.</b> ما لا يمكن التحقق منه يُحذف أو يُكتب بتحفظ. ولا نصوّر المسيح أبداً.</li>
+</ol>
+<h2>خصوصيتك</h2>
+<p>لا حسابات ولا إعلانات. ملاحظاتك وتقدّمك محفوظة على جهازك فقط، ولا تُرسل إلى أي مكان.</p>
+<p class="hp-go"><a class="hp-btn pri" href="bible.html">ابدأ القراءة ${IC.chev}</a></p>
+</div></section>` }));
 }
 
 await home6();
