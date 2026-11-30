@@ -1,0 +1,6 @@
+export default [
+  { r: '1', k: 'mhc', p: 'يرى هنري أن التهمة الموجهة إلى نينوى خطيرة، وأن عدد سكانها وعظمتها لن يحمياها من المحاكمة. ويلاحظ أنهم لم يعرفوا متى يكتفون من النهب والظلم.', basis: ['It is a high charge that is here drawn up against that great city, and neither her numbers nor her grandeur shall secure her from prosecution.'] },
+  { r: '1', k: 'gill', p: 'يرى جل أن نينوى كانت في حرب دائمة مع الأمم المجاورة، تسفك دماءهم لتوسع ثروتها وسلطانها.', basis: ['and which was continually making war with neighbouring nations, and shedding their blood, which it stuck not at, to enlarge its wealth and dominions;'] },
+  { r: '1', k: 'kd', p: 'يشرح كايل وديليتش أن «مدينة الدماء» تعني مدينة الدم المسفوك، أي مدينة القتل.', basis: ['city of drops of blood, i.e., of blood shed, or of murders.'] },
+  { r: '19', k: 'calvin', at: '19', p: 'يرى كالفن أن الأشرار مع أنهم لا يفلتون من البلاء، يحملون آمالاً كاذبة بأنهم سيستعيدون قوتهم قريباً. فالنبي ينزع هذا الرجاء، ويشبه سقوط نينوى بجرح لا يمكن خياطته ولا شفاؤه.', basis: ['Though the wicked cannot escape calamity, yet they harbor false expectations, and think that they can in a short time gather new strength.', 'for he compares the ruin of Nineveh to a wound which cannot be seamed and healed.'] }
+];

@@ -1,0 +1,6 @@
+export default [
+  { r: '2', k: 'mhc', p: 'يرى هنري في الآية 2 إعلاناً لأسباب الحرب. ويذكر أن السالبين أفرغوا المدن وأتلفوا قضبان الكروم في بلاد يعقوب وإسرائيل.', basis: ['Emptiers have emptied the cities, and marred the vine-branches in the country of Jacob and Israel;'] },
+  { r: '2', k: 'kd', p: 'يقرأ كايل وديليتش الآية بأن الرب يرجع إلى عظمة يعقوب، ويلاحظان أن يعقوب هنا لا يعني يهوذا ولا إسرائيل العشرة أسباط وحدها، لأن ناحوم لا يميز بينهما.', basis: ['Jacob does not stand for Judah, nor Israel for the ten tribes, for Nahum never refers to the ten tribes in distinction from Judah;'] },
+  { r: '6', k: 'calvin', at: '6', p: 'يرى كالفن أن أبواب الأنهار هي الجزء الأكثر تحصيناً من المدينة بنهر دجلة، وأن النهر لن يمنع الأعداء من الاقتحام، لأن الله يعبر الأنهار بسهولة كما يمشي في سهل لا عائق فيه.', basis: ['By the gates of the rivers the Prophet means that part of the city which was most fortified by the river Tigris;', 'for God can no less easily pass through rivers than go along the plain, where there is no obstacle.'] },
+  { r: '13', k: 'calvin', at: '13', p: 'يرى كالفن أن الله يتكلم الآن علانية «ها انا عليك»، وأنه سيقطع من الأرض الثروات التي جُمعت كأن أسداً كان يجمع الفرائس في كل مكان.', basis: ['This then is the reason why God now openly speaks: Behold, I am, he says, against thee.'] }
+];
