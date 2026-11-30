@@ -40,53 +40,74 @@
   if (st5) { var all = [].slice.call(document.querySelectorAll('.cr5[data-key], .chg5 a[data-key], .car .cc[data-key]')); var any = all.some(function (a) { return rl.indexOf(a.getAttribute('data-key')) >= 0; }); var nx = all.filter(function (a) { return rl.indexOf(a.getAttribute('data-key')) < 0; })[0]; if (any && nx) { st5.setAttribute('href', nx.getAttribute('href')); st5.firstChild.nodeValue = 'تابع القراءة: الأصحاح ' + AR(nx.getAttribute('data-key').split(':')[1]) + ' '; } }
   document.querySelectorAll('.chg5 a[data-key], .cr5[data-key], .car .cc[data-key]').forEach(function (a) { if (rl.indexOf(a.getAttribute('data-key')) >= 0) { a.classList.add('read');  } });
 
-  // ---------- chapter: hub and focused views (hash routing) ----------
+  // ---------- chapter workspace: section rail + one panel at a time (hash routing) ----------
+  // No hash opens the default panel for the mode: the verse-by-verse commentary in Deep Study, the text in Quiet Time.
   var c5 = document.querySelector('[data-c5]');
   if (c5) {
-    var hub = document.getElementById('hub'), back = c5.querySelector('[data-c5back]'), backT = back.querySelector('span:not(.arw)');
-    var bookHref = back.getAttribute('href'), bookName = back.getAttribute('data-book'), hereName = back.getAttribute('data-here');
+    var canvas = document.getElementById('canvas');
     var views = [].slice.call(c5.querySelectorAll('.c5v'));
-    var OLD = { 'read': 'x-read', 'study': '', 'study3': '', 'live3': 'x-reflect', 's-sum': 'x-idea', 's-christ': 'x-christ', 's-map': 'x-bg', 's-people': 'x-bg', 's-bg': 'x-bg', 's-word': 'x-comm', 's-hard': 'x-hard', 's-views': 'x-hard', 's-refs': 'x-more', 's-voices': 'x-voices', 's-you': 'x-reflect' };
+    var links = [].slice.call(c5.querySelectorAll('[data-rail]'));
+    var OLD = { 'read': 'x-read', 'hub': '', 'study': '', 'study3': '', 'live3': 'x-reflect', 's-sum': 'x-idea', 's-christ': 'x-christ', 's-map': 'x-bg', 's-people': 'x-bg', 's-bg': 'x-bg', 's-word': 'x-comm', 's-hard': 'x-hard', 's-views': 'x-hard', 's-refs': 'x-more', 's-voices': 'x-voices', 's-you': 'x-reflect' };
     var mode = function () { return window.SolaMode.get(); };
     var inMode = function (v) { return (v.getAttribute('data-modes') || 'qt ds').indexOf(mode()) >= 0; };
     var order = function () { return views.filter(inMode); };
-    var cur = null;
-    function show(v, target) {
+    var byId = function (id) { return views.filter(function (v) { return v.id === id; })[0]; };
+    var def = function () { var o = order(); return byId(mode() === 'ds' ? 'x-comm' : 'x-read') && inMode(byId(mode() === 'ds' ? 'x-comm' : 'x-read')) ? byId(mode() === 'ds' ? 'x-comm' : 'x-read') : o[0]; };
+    var cur = null, first = true, routing = false;
+    var barH = function () { var t = document.getElementById('top'), b = c5.querySelector('.c5bar'), r = c5.querySelector('.s-rail'); return (t ? t.offsetHeight : 0) + (b ? b.offsetHeight : 0) + (r && window.matchMedia('(max-width: 959px)').matches ? r.offsetHeight : 0); };
+    function show(v, target, quiet) {
       cur = v;
-      hub.hidden = !!v;
       views.forEach(function (x) { x.hidden = x !== v; });
-      if (v) {
-        backT.textContent = 'العودة إلى ' + hereName; back.setAttribute('href', '#');
-        var o = order(), i = o.indexOf(v), nx = v.querySelector('[data-c5next]');
-        if (nx) { var n2 = o[i + 1]; if (n2) { nx.textContent = 'القسم التالي: ' + n2.getAttribute('data-t') + ' ←'; nx.setAttribute('href', '#' + n2.id); } else { nx.textContent = ''; nx.removeAttribute('href'); } }
-        if (target) { target.classList.add('hl'); setTimeout(function () { window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 150); }, 60); }
-        else { window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 120); v.focus({ preventScroll: true }); }
-      } else { backT.textContent = 'العودة إلى ' + bookName; back.setAttribute('href', bookHref); }
+      links.forEach(function (a) { if (a.getAttribute('data-rail') === v.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      var o = order(), i = o.indexOf(v), nx = v.querySelector('[data-c5next]');
+      if (nx) { var n2 = o[i + 1]; if (n2) { nx.textContent = 'القسم التالي: ' + n2.getAttribute('data-t') + ' ←'; nx.setAttribute('href', '#' + n2.id); } else { nx.textContent = ''; nx.removeAttribute('href'); } }
+      // keep the active rail item visible in the mobile strip
+      var on = links.filter(function (a) { return a.getAttribute('aria-current') === 'true'; })[0];
+      if (on && window.matchMedia('(max-width: 959px)').matches) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+      if (target) { target.classList.add('hl'); setTimeout(function () { window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - barH() - 16); }, 60); }
+      else if (!quiet) {
+        var top = canvas.getBoundingClientRect().top + window.scrollY - barH() - 12;
+        if (window.scrollY > top) window.scrollTo(0, top);
+        v.focus({ preventScroll: true });
+      }
     }
     function route() {
       var h = decodeURIComponent(location.hash.slice(1));
       if (OLD.hasOwnProperty(h)) { h = OLD[h]; history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); }
-      if (!h || h === 'hub') { var was = cur; show(null); if (was) { var c = hub.querySelector('a[href="#' + was.id + '"]'); if (c) { c.scrollIntoView({ block: 'center' }); } } else window.scrollTo(0, 0); return; }
+      var quiet = first; first = false;
+      if (!h) { show(def(), null, quiet); return; }
       if (/^p-/.test(h)) return; // person card overlay
       var el = document.getElementById(h);
-      if (!el) return;
+      if (!el) { if (!cur) show(def(), null, true); return; }
       var v = el.classList.contains('c5v') ? el : el.closest('.c5v');
-      if (!v) return;
-      if (!inMode(v)) window.SolaMode.set('ds');
+      if (!v) { if (!cur) show(def(), null, true); return; }
+      if (!inMode(v)) { routing = true; window.SolaMode.set('ds'); paint(); routing = false; }
       [].slice.call(c5.querySelectorAll('.hl')).forEach(function (x) { x.classList.remove('hl'); });
       show(v, v === el ? null : el);
     }
-    back.addEventListener('click', function (e) { if (cur) { e.preventDefault(); location.hash = ''; } });
-    c5.addEventListener('click', function (e) { if (e.target.closest('[data-c5hub]')) { e.preventDefault(); location.hash = ''; } });
     window.addEventListener('hashchange', route);
-    window.SolaC5 = { paint: function () { if (cur && !inMode(cur)) location.hash = ''; else if (cur) show(cur); } };
+    window.SolaC5 = { paint: function () {
+      if (routing) return;
+      // a chosen panel stays when the mode allows it; otherwise (or with no chosen panel) open the mode's default
+      if (cur && inMode(cur) && location.hash) return show(cur, null, true);
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      show(def(), null, true);
+    } };
+    var goDs = c5.querySelector('[data-go-ds]');
+    if (goDs) goDs.addEventListener('click', function () { window.SolaMode.set('ds'); paint(); });
     route();
-    // notes, kept in this browser only
+    // notes, kept in this browser only; a small label lets the notes drawer list them on any page
     var ta = c5.querySelector('[data-note]');
     if (ta) {
       var nk = 'sola.note.' + ta.getAttribute('data-note'), st = c5.querySelector('[data-note-state]'), tm;
+      var here = c5.querySelector('[data-c5back]');
       ta.value = get(nk) || '';
-      ta.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { set(nk, ta.value); st.textContent = ta.value ? 'حُفظت ملاحظاتك على هذا الجهاز.' : ''; }, 400); });
+      ta.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () {
+        set(nk, ta.value);
+        set('sola.notemeta.' + ta.getAttribute('data-note'), JSON.stringify({ t: here ? here.getAttribute('data-here') : '', h: location.pathname }));
+        st.textContent = ta.value ? 'حُفظت ملاحظاتك على هذا الجهاز.' : '';
+        document.dispatchEvent(new CustomEvent('sola:notes'));
+      }, 400); });
     }
   }
 

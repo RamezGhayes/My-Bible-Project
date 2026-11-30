@@ -456,29 +456,42 @@ ${S.questions?.length ? `<h2>أسئلة للمناقشة</h2><ol class="hq">${S.
   view('reflect', IC.pen, 'تأمل وتطبيق عملي', 'أسئلة، وخطوة عملية، وملاحظاتك', reflectHtml, 'qt ds');
   view('pray', IC.pray, 'صلاة الأصحاح', 'سبّح، واعترف، واشكر، واطلب', prayHtml, 'qt ds');
   view('more', IC.list, 'شواهد ومراجع للتوسع', 'الكتاب يفسر الكتاب، وكتب موثوقة', `${DET.refs?.h || ''}${dsec('d-more')}`, 'ds');
-  const readSub = `${ar(1)}–${ar(vs.length)}`;
-  const hub = `<section class="c5hub" id="hub" aria-labelledby="c5t">
-<div class="ch3h c5h"><div class="hd"><span class="big">${ar(n)}</span><div><small>${esc(b.name)} · ${md(S.section)}</small><h1 id="c5t">${md(S.title)}</h1><p>${esc(b.name)} · الأصحاح ${ar(n)} من ${ar(b.chapters)}</p></div></div></div>
-<div class="c5hw">
-<a class="c5read" href="#x-read"><span class="e">${IC.read}</span><span><b>اقرأ نص الأصحاح كاملاً (${readSub})</b><small>${vWord(vs.length)} · نحو ${ar(mins)} دقائق · ${esc(config.bibleVersion.split('،')[0])}</small></span>${ARW}</a>
-${(() => { // v9: the sections in three clear groups, numbered, so a study is easy to find
-  const card = (x, k) => `<a class="c5c" href="#x-${x.id}" data-modes="${x.modes}"><span class="e">${x.e}</span><b>${x.t}</b><small>${esc(plain(x.sub))}</small></a>`;
-  const G = [['١', 'افهم النص', 'الفكرة، والآية المفتاحية، والشرح آية بآية', ['idea', 'key', 'comm']], ['٢', 'تعمّق', 'المسيح في النص، والخلفية، والعقيدة، وآراء المفسرين', ['christ', 'bg', 'theo', 'voices', 'hard']], ['٣', 'طبّق وصلِّ', 'أسئلة للتأمل، وصلاة، ومراجع للتوسع', ['reflect', 'pray', 'more']]];
-  const used = new Set(G.flatMap((g) => g[3]));
-  const rest = V.filter((x) => !used.has(x.id));
-  return G.map(([no, t, d, ids], gi) => { const xs = ids.map((id) => V.find((x) => x.id === id)).filter(Boolean).concat(gi === 2 ? rest : []); if (!xs.length) return ''; const modes = xs.some((x) => x.modes.includes('qt')) ? 'qt ds' : 'ds'; return `<div class="c5grp" data-modes="${modes}"><div class="c5gh"><span>${no}</span><div><b>${t}</b><small>${d}</small></div></div><div class="c5grid">${xs.map(card).join('')}</div></div>`; }).join('');
-})()}
-<p class="c5mode qt">أنت في <b>وضع الخلوة اليومية</b>. للتفسير والخلفية والمسيح في النص اختر «الدراسة المعمّقة» من الأعلى.</p>
-<div class="c5tools"><button type="button" data-print>${IC.print}اطبع ورقة الدراسة</button></div>
-<nav class="c5ch" aria-label="أصحاحات أخرى">${prev ? `<a href="${chapterHref(prev.b, prev.n, depth)}"><small>→ السابق</small><b>${chTitle(prev.b, prev.n)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="${chapterHref(next.b, next.n, depth)}"><small>التالي ←</small><b>${chTitle(next.b, next.n)}</b></a>` : '<span></span>'}</nav>
+  // ---- chapter workspace (design manual §6.4): hero band, sticky section rail, verse jump, one panel at a time ----
+  const allV = [{ id: 'read', e: IC.read, t: 'نص الأصحاح كاملاً', sub: '', modes: 'qt ds' }, ...V];
+  const RG = [['افهم النص', ['comm', 'read', 'idea', 'key']], ['تعمّق', ['christ', 'bg', 'theo', 'voices', 'hard']], ['طبّق وصلِّ', ['reflect', 'pray', 'more']]];
+  const placed = new Set(RG.flatMap((g) => g[1]));
+  RG[2][1].push(...V.filter((x) => !placed.has(x.id)).map((x) => x.id));
+  const railLink = (x) => `<a class="s-rl" href="#x-${x.id}" data-modes="${x.modes}" data-rail="x-${x.id}">${x.e}<span>${x.id === 'comm' ? 'التفسير آية بآية' : x.t}</span>${x.id === 'comm' && D ? `<i class="s-rb">${b.testament === 'ot' ? 'عبري' : 'يوناني'}</i>` : ''}</a>`;
+  const rail = RG.map(([t, ids]) => {
+    const xs = ids.map((id) => allV.find((x) => x.id === id)).filter(Boolean);
+    if (!xs.length) return '';
+    return `<div class="s-rg" data-modes="${xs.some((x) => x.modes.includes('qt')) ? 'qt ds' : 'ds'}"><p class="s-rgl">${t}</p>${xs.map(railLink).join('')}</div>`;
+  }).join('');
+  const covered = new Set((D?.verses || []).flatMap((x) => vspan(x.r)));
+  const keyNums = new Set((D?.verses || []).filter((x) => x.key).flatMap((x) => vspan(x.r)));
+  const vjump = D ? `<div class="s-card s-vjump" data-modes="ds"><p class="s-rgl">الانتقال إلى آية <small>الذهبي: آية محورية</small></p><nav class="s-vgrid" aria-label="الانتقال إلى آية">${vs.map((v) => `<a href="#${covered.has(v.number) ? 'dv' : 'v'}${v.number}"${keyNums.has(v.number) ? ' class="key" aria-label="الآية ' + ar(v.number) + '، آية محورية"' : ''}>${ar(v.number)}</a>`).join('')}</nav></div>` : '';
+  // a key verse can open or close a quoted speech; drop a guillemet whose partner is in another verse
+  const heroVerse = (t) => { const o = (t.match(/«/g) || []).length, c = (t.match(/»/g) || []).length; return o === c ? t : t.replace(o > c ? /«/g : /»/g, '').trim(); };
+  const kvNum = (() => { try { return parseRef(kvRef).vs || 1; } catch { return 1; } })();
+  const kvLink = D && covered.has(kvNum) ? [`#dv${kvNum}`, 'تفسير الآية'] : ['#x-key', 'تأمل الآية'];
+  const hero = `<section class="s-hero" aria-labelledby="c5t"><div class="s-wrap s-hg">
+<div class="s-ht"><span class="s-hn" aria-hidden="true">${ar(n)}</span><div><p class="s-he">${esc(b.name)}${S.section ? ' · ' + md(S.section) : ''}</p><h1 id="c5t">${md(S.title)}</h1><p class="s-hm"><span>${vWord(vs.length)}</span><span>نحو ${ar(mins)} دقائق قراءة</span><span>${esc(config.bibleVersion.split('،')[0])}</span></p></div></div>
+${kvRef ? `<aside class="s-kv" aria-label="الآية المفتاحية"><p class="s-kvl">الآية المفتاحية · ${refLabel(kvRef)}</p><blockquote>${esc(heroVerse(quoteText(kvRef)))}</blockquote><p class="s-kvf"><a href="${kvLink[0]}">${kvLink[1]} ${ARW}</a></p></aside>` : ''}
 </div></section>`;
-  const views = [{ id: 'read', e: IC.read, t: 'نص الأصحاح', sub: '', html: readerHTML(b, n, S, depth, { overlay: false, embed: true }), modes: 'qt ds' }, ...V].map((x) => `<article class="c5v" id="x-${x.id}" data-modes="${x.modes}" data-t="${esc(x.t)}" hidden tabindex="-1" aria-label="${esc(x.t)}">
-<div class="c5in"><header class="c5vh"><span class="e">${x.e}</span><div><span class="z5k">${chTitle(b, n)}</span><h2>${x.t}</h2></div></header>
-<div class="c5body${x.id === 'read' ? ' rd5' : ' dc'}">${x.html}</div>${x.id === 'read' ? `<p class="by5">النص: ${esc(config.bibleVersion)}.</p>` : `<p class="by5">الشرح في هذا القسم من إعداد «لمجد الله». كل رأي منسوب إلى شخص مكتوب معه اسمه ومصدره، والآراء المُصلَحة عليها علامة ${RTAG}.</p>`}
-<nav class="c5foot"><a href="#" data-c5hub>${BACK} العودة لاختيار قسم آخر</a><a href="#" data-c5next class="nx"></a></nav></div></article>`).join('');
-  const bar = `<div class="c5bar"><div class="c5bw"><a class="back5" data-c5back href="../${b.slug}.html" data-book="${esc(b.name)}" data-here="${esc(chTitle(b, n))}">${BACK} <span>العودة إلى ${esc(b.name)}</span></a>
-<div class="pill5" role="radiogroup" aria-label="وضع القراءة"><button type="button" role="radio" data-mode-pick="qt" aria-checked="true"><span class="lf">وضع </span>الخلوة<span class="lf"> اليومية</span></button><button type="button" role="radio" data-mode-pick="ds" aria-checked="false"><span class="lf">وضع </span>الدراسة المعمّقة</button></div></div></div>`;
-  const body = `<div class="c5" data-c5 data-chapter="${b.id}:${n}">${bar}${hub}${views}</div>${handout}`;
+  const SW = [['paper', 'ورقي دافئ'], ['light', 'نهاري'], ['night', 'ليلي'], ['contrast', 'تباين عالٍ']];
+  const disp = `<span class="s-sz"><button type="button" data-sz="-1" aria-label="تصغير الخط" title="تصغير الخط">أ−</button><button type="button" data-sz="1" aria-label="تكبير الخط" title="تكبير الخط">أ+</button></span><span class="s-sw" role="group" aria-label="ألوان القراءة">${SW.map(([k, l]) => `<button type="button" data-set-theme="${k}" aria-label="${l}" title="${l}" aria-pressed="false"></button>`).join('')}</span>`;
+  const bar = `<div class="c5bar"><div class="c5bw"><a class="back5" data-c5back href="../${b.slug}.html" data-book="${esc(b.name)}" data-here="${esc(chTitle(b, n))}">${BACK} <span>${esc(b.name)}</span></a>
+<div class="s-bc"><div class="pill5" role="radiogroup" aria-label="وضع القراءة"><button type="button" role="radio" data-mode-pick="qt" aria-checked="true"><span class="lf">وضع </span>الخلوة<span class="lf"> اليومية</span></button><button type="button" role="radio" data-mode-pick="ds" aria-checked="false"><span class="lf">وضع </span>الدراسة المعمّقة</button></div>
+<span class="s-disp">${disp}</span><details class="s-dd"><summary aria-label="إعدادات العرض"><span aria-hidden="true">Aa</span></summary><div class="s-ddp">${disp}</div></details></div></div></div>`;
+  const pager = `<nav class="c5ch s-pager" aria-label="أصحاحات أخرى">${prev ? `<a href="${chapterHref(prev.b, prev.n, depth)}"><small>→ الأصحاح السابق</small><b>${chTitle(prev.b, prev.n)}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="${chapterHref(next.b, next.n, depth)}"><small>الأصحاح التالي ←</small><b>${chTitle(next.b, next.n)}${study(next.b, next.n) ? ': ' + md(study(next.b, next.n).title) : ''}</b></a>` : '<span></span>'}</nav>`;
+  const views = allV.map((x) => `<article class="c5v" id="x-${x.id}" data-modes="${x.modes}" data-t="${esc(x.t)}" hidden tabindex="-1" aria-label="${esc(x.t)}">
+<div class="c5in"><header class="c5vh"><span class="e">${x.e}</span><div><span class="z5k">${chTitle(b, n)}</span><h2>${x.id === 'comm' && D ? 'التفسير آية بآية' : x.t}</h2>${x.sub ? `<p class="s-vsub">${esc(plain(x.sub))}</p>` : ''}</div>${x.id === 'comm' && D ? '<span class="s-legend" aria-label="معنى العلامات"><span class="dtag agreed">متفق عليه</span><span class="dtag likely">الرأي الراجح</span><span class="dtag debated">قضية تفسيرية</span></span>' : ''}</header>
+<div class="c5body${x.id === 'read' ? ' rd5' : ' dc'}">${x.id === 'read' ? readerHTML(b, n, S, depth, { overlay: false, embed: true }) : x.html}</div>${x.id === 'read' ? `<p class="by5">النص: ${esc(config.bibleVersion)}.</p>` : `<p class="by5">الشرح في هذا القسم من إعداد «لمجد الله». كل رأي منسوب إلى شخص مكتوب معه اسمه ومصدره، والآراء المُصلَحة عليها علامة ${RTAG}.</p>`}
+<nav class="c5foot"><a href="#" data-c5next class="nx"></a></nav></div></article>`).join('');
+  const qtb = `<div class="s-qtb" data-modes="qt"><span>أنت في <b>وضع الخلوة اليومية</b>: النص، والفكرة، والتطبيق والصلاة. للتفسير والكلمات الأصلية ومسائل الخلاف:</span><button type="button" data-go-ds>تفعيل الدراسة المعمّقة</button></div>`;
+  const body = `<div class="c5 s-ch" data-c5 data-chapter="${b.id}:${n}">${bar}${hero}
+<div class="s-wrap s-work"><aside class="s-rail"><div class="s-card s-rcard"><p class="s-rgt">أقسام الأصحاح</p><nav class="s-rnav" aria-label="أقسام الأصحاح">${rail}</nav></div>${vjump}<div class="s-card s-rtools"><button type="button" data-print>${IC.print}اطبع ورقة الدراسة</button></div></aside>
+<div class="s-canvas" id="canvas">${qtb}${views}${pager}</div></div></div>${handout}`;
   write(`book/${b.slug}/${n}.html`, page({ title: `${chTitle(b, n)}: ${plain(S.title)}`, depth, nav: b.testament, body, cls: 'chapter v3 v5ch', after: viewerHtml + '<script src="../../assets/c5toc.js" defer></script>' }));
 }
 
@@ -555,18 +568,21 @@ const vsrc = (v, b, n) => {
   if (v.k === 'guzik') { const C = CMT.guzik.chapters[`${b.slug}-${n}`]; return `<p class="vx5s"><b>المصدر:</b> تفسير Enduring Word (${C.lang === 'en' ? 'الأصل الإنجليزي' : 'الترجمة العربية'})، ${bn} ${ar(n)}، قسم «${esc(C.secs[v.sec])}». <a href="${esc(C.url)}" rel="noopener" target="_blank">افتح الصفحة</a></p>`.replace(/«([^»]*)»/g, '"$1"'); }
   if (v.k === 'mac') { const M = CMT.mac.sermons[v.ser]; return `<p class="vx5s"><b>المصدر:</b> عظة "${esc(M.t)}"، ${M.date ? arDate(M.date) + '، ' : ''}على ${bn} ${ar(M.ch)}: ${ar(M.v[0])}–${ar(M.v[1])} (رقم ${esc(v.ser.split('@')[0])}). <a href="${esc(M.url)}" rel="noopener" target="_blank">افتح العظة</a></p>`; }
   if (SERK.includes(v.k)) { const M = SREG(v.k)[v.ser]; const lab = M.kind || SLAB[v.k] || ''; return `<p class="vx5s"><b>المصدر:</b> ${lab ? lab + ' ' : ''}"${esc(M.t)}"، ${M.date ? arDate(M.date) + '، ' : ''}على ${bn} ${ar(M.ch)}: ${ar(M.v[0])}${M.v[1] !== M.v[0] ? '–' + ar(M.v[1]) : ''}. <a href="${esc(M.url)}" rel="noopener" target="_blank">افتح المصدر</a></p>`; }
-  return `<p class="vx5s"><b>المصدر:</b> ${VWORK(v.k, b)}، على ${bn} ${ar(String(v.r).replace('-', '–'))}.</p><details><summary>العبارة الأصلية (بالإنجليزية)</summary>${(v.basis || []).map((x) => `<blockquote dir="ltr" lang="en">${esc(x)}</blockquote>`).join('')}</details>`;
+  return `<p class="vx5s"><b>المصدر:</b> ${ar(VWORK(v.k, b))}، على ${bn} ${ar(String(v.r).replace('-', '–'))}.</p><details><summary>العبارة الأصلية (بالإنجليزية)</summary>${(v.basis || []).map((x) => `<blockquote dir="ltr" lang="en">${esc(x)}</blockquote>`).join('')}</details>`;
 };
 let vxN = 0;
-const voxBox = (b, n, r) => {
-  const L = (VOX[`${b.id}:${n}`] || []).filter((v) => { const a = vspan(v.r), z = vspan(r); return a.some((x) => z.includes(x)); });
+// One box per passage unit (design manual §5.7). `used` holds items already shown on this page, so a comment
+// whose range spans several verse cards appears once, not under every card it touches.
+const voxBox = (b, n, r, used = new Set()) => {
+  const L = (VOX[`${b.id}:${n}`] || []).filter((v) => { if (used.has(v)) return false; const a = vspan(v.r), z = vspan(r); return z.includes(a[0]) || (a[0] < z[0] && a.some((x) => z.includes(x))); });
+  L.forEach((v) => used.add(v));
   if (!L.length) return '';
   const who = VORDER.filter((k) => L.some((v) => v.k === k));
   const id = 'vx' + (++vxN);
   const tabs = who.length > 1 ? `<div class="vx5t" role="tablist">${who.map((k, i) => `<button type="button" role="tab" data-vt="${id}-${k}" aria-selected="${i ? 'false' : 'true'}">${VWHO[k].n}${VWHO[k].rf ? '<i class="rd" title="مُصلَح"></i>' : ''}</button>`).join('')}</div>` : '';
-  const panels = who.map((k, i) => `<div class="vx5p" id="${id}-${k}" role="tabpanel"${i ? ' hidden' : ''}><div class="vx5w"><b>${VWHO[k].n}</b>${VWHO[k].rf ? RTAG : ''}<small>${VWHO[k].d}</small></div>${L.filter((v) => v.k === k).map((v) => `<div class="vx5i"><p>${esc(v.p)}</p>${vsrc(v, b, n)}</div>`).join('')}</div>`).join('');
+  const panels = who.map((k, i) => `<div class="vx5p" id="${id}-${k}" role="tabpanel"${i ? ' hidden' : ''}><div class="vx5w"><b>${VWHO[k].n}</b>${VWHO[k].rf ? RTAG : ''}<small>${ar(VWHO[k].d)}</small></div>${L.filter((v) => v.k === k).map((v) => `<div class="vx5i"><p>${esc(v.p)}</p>${vsrc(v, b, n)}</div>`).join('')}</div>`).join('');
   const credit = who.includes('guzik') ? `<p class="vx5f" dir="ltr">${esc(CMT.guzik.credit)}</p>` : '';
-  return `<div class="vx5"><div class="vx5h"><b>ماذا قال المفسرون؟</b><small>${who.length === 1 ? 'مفسر واحد' : who.length === 2 ? 'مفسران' : ar(who.length) + ' مفسرين'}</small></div>${tabs}${panels}<p class="vx5f">كلامهم ملخّص بتصرّف بالعربية، مع اسم الكتاب أو العظة والقسم بالضبط. اقتباسات كالفن وهنري الإنجليزية منقولة حرفياً من مصادرها.</p>${credit}</div>`;
+  return `<div class="vx5"><div class="vx5h"><b>ماذا قال المفسرون؟ <span class="vx5r">(${rlab(n, r)})</span></b><small>${who.length === 1 ? 'مفسر واحد' : who.length === 2 ? 'مفسران' : ar(who.length) + ' مفسرين'}</small></div>${tabs}${panels}<p class="vx5f">كلامهم ملخّص بتصرّف بالعربية، مع اسم الكتاب أو العظة والقسم بالضبط. اقتباسات كالفن وهنري الإنجليزية منقولة حرفياً من مصادرها.</p>${credit}</div>`;
 };
 const DTAG = { agreed: 'متفق عليه', likely: 'الرأي الراجح', debated: 'قضية تفسيرية' };
 const dtag = (t) => (t && DTAG[t] ? `<span class="dtag ${t}">${DTAG[t]}</span>` : '');
@@ -592,7 +608,9 @@ ${F.note ? `<div class="dnote"><b>${md(F.note.t)}</b><p>${gmd(F.note.d)}</p></di
   // 2. verse by verse
   const chips = `<nav class="dchips" aria-label="الآيات">${vs.map((v) => `<a href="#dv${v.number}">${ar(v.number)}</a>`).join('')}</nav>`;
   let lastU = -2;
-  const blocks = (D.verses || []).map((V) => {
+  const usedVox = new Set();
+  const DV = D.verses || [];
+  const blocks = DV.map((V, vi) => {
     const nums = vspan(V.r);
     const u = unitOf(V.r);
     const uh = u !== lastU && u >= 0 ? `<div class="dunit" id="du${u}"><span>${ar(String(units[u].r).replace('-', ' – '))}</span><h3>${md(units[u].t)}</h3></div>` : '';
@@ -605,8 +623,17 @@ ${V.notes?.length ? `<ul class="dnotes">${V.notes.map((x) => `<li>${gmd(x)}</li>
 ${V.words?.length ? `<div class="dwords">${V.words.map((w) => `<div class="dw"><div class="dwg"><span class="gk" ${wl(w.g)}>${esc(w.g)}</span>${w.l && w.l !== w.g ? `<small ${wl(w.l)}>${esc(w.l)}</small>` : ''}</div><div class="dwb"><b>${md(w.t)}</b>${w.p ? `<small>${esc(w.p)}</small>` : ''}<p>${gmd(w.d)}</p></div></div>`).join('')}</div>` : ''}
 ${V.views?.length ? `<div class="dviews"><div class="dvlh"><b>قراءات المفسرين</b>${dtag(V.viewsTag)}</div><div class="dvg">${V.views.map((x) => `<div><b>${md(x.t)}</b>${dtag(x.tag)}<p>${gmd(x.d)}</p></div>`).join('')}</div></div>` : ''}
 ${V.extra ? `<div class="dnote sm"><b>${md(V.extra.t)}</b>${dtag(V.extra.tag)}<p>${gmd(V.extra.d)}</p></div>` : ''}
-${voxBox(b, n, V.r)}</article>`;
-  }).join('');
+</article>${(() => {
+  // close the unit: one commentators box for the whole passage, after its last verse card
+  const nxt = DV[vi + 1];
+  if (u >= 0 && nxt && unitOf(nxt.r) === u) return '';
+  const span = u >= 0 ? units[u].r : V.r;
+  return voxBox(b, n, span, usedVox);
+})()}`;
+  }).join('') + (() => { // anything not yet placed (a comment on verses outside every card) goes at the end
+    const rest = (VOX[`${b.id}:${n}`] || []).filter((v) => !usedVox.has(v));
+    return rest.length ? voxBox(b, n, `1-${vs.length}`, usedVox) : '';
+  })();
   sec('d-verses', 'الشرح آية بآية', `${vWord(vs.length)}، مع الكلمات ${b.testament === 'ot' ? 'العبرية' : 'اليونانية'} وتصريفها`, chips + blocks);
 
   // 3. background
@@ -993,7 +1020,7 @@ fs.writeFileSync(path.join(DIST, 'manifest.webmanifest'), JSON.stringify({
 }, null, 1));
 {
   const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
-  const core = ['index.html', 'offline.html', 'assets/v2.css', 'assets/v3.css', 'assets/v2.js', 'assets/v3.js', 'assets/search.js', 'assets/icon.svg'];
+  const core = ['index.html', 'offline.html', 'assets/v2.css', 'assets/v3.css', 'assets/v2.js', 'assets/v3.js', 'assets/v5.css', 'assets/v5.js', 'assets/sola.css', 'assets/sola.js', 'assets/search.js', 'assets/icon.svg'];
   // the version covers every script and stylesheet (not only the core list), so a change to any of them, like the
   // atonement film in t3d.js, makes browsers drop the old cache instead of serving the old file
   const allAssets = fs.readdirSync(path.join(DIST, 'assets')).filter((f) => /\.(js|css)$/.test(f)).sort().map((f) => 'assets/' + f);

@@ -26,7 +26,8 @@ export const IC = {
   col: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></svg>',
   bulb: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6V16h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3z"/></svg>',
   print: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>',
-  check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  notebook: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6zM6 3v18M10 8h5M10 12h5"/></svg>'
 };
 
 // Four main sections (redesign, Nov 2026). Older section keys fold into them for the "current page" mark.
@@ -38,10 +39,15 @@ export const BRAND = '<svg class="bm" viewBox="0 0 40 32" aria-hidden="true"><pa
 export function page({ title, depth = 0, nav = null, body, cls = '', after = '', head = '' }) {
   const u = up(depth);
   const full = title ? `${title} · ${config.nameAr} | ${config.nameEn}` : `${config.nameAr} | ${config.nameEn} · ${config.tagline}`;
+  // Reading themes and font size apply to pages built on the new tokens (chapter pages for now). The inline script
+  // runs before the first paint, so the saved theme, size and reading mode never flash (design manual §4.2).
+  const themable = /\bv5ch\b/.test(cls);
+  const authOn = !!(config.auth && config.auth.url && config.auth.anonKey);
   return `<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl"${themable ? ' data-themable' : ''}>
 <head>
 <meta charset="utf-8">
+<script>(function(d){try{var s=localStorage,m=s.getItem('sola.mode');d.setAttribute('data-mode',m==='ds'?'ds':'qt');if(d.hasAttribute('data-themable')){var t=s.getItem('sola:v1:theme'),k=s.getItem('sola:v1:scale');if(t)d.setAttribute('data-theme',t);if(k)d.style.setProperty('--scale',k)}}catch(e){}})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F4">
 <title>${esc(full)}</title>
@@ -62,10 +68,11 @@ export function page({ title, depth = 0, nav = null, body, cls = '', after = '',
 <link rel="stylesheet" href="${u}assets/v2.css">
 <link rel="stylesheet" href="${u}assets/v3.css">
 <link rel="stylesheet" href="${u}assets/v5.css">
+<link rel="stylesheet" href="${u}assets/sola.css">
 ${head}
 </head>
 <body class="${cls}" data-root="${u}" data-auth="${esc(JSON.stringify(config.auth || {}))}">
-<header id="top"><div class="in"><a class="brand" href="${u}index.html">${BRAND}<span><b>${esc(config.nameAr)}</b></span></a><nav aria-label="الأقسام">${TOPNAV.map(([h, k, l]) => `<a href="${u}${h}"${k === NAVKEY[nav] ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><button type="button" class="sbtn" data-search aria-label="بحث">${IC.search}<span>ابحث</span></button><a class="acct" href="${u}login.html" data-acct aria-label="حسابي"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-acct-label>حسابي</span></a></div></header>
+<header id="top"><div class="in"><a class="brand" href="${u}index.html">${BRAND}<span><b>${esc(config.nameAr)}</b></span></a><nav aria-label="الأقسام">${TOPNAV.map(([h, k, l]) => `<a href="${u}${h}"${k === NAVKEY[nav] ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><button type="button" class="sbtn" data-search aria-label="بحث">${IC.search}<span>ابحث</span></button>${authOn ? `<a class="acct" href="${u}login.html" data-acct aria-label="حسابي"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-acct-label>حسابي</span></a>` : `<button type="button" class="acct s-notes-btn" data-notes-open aria-haspopup="dialog" aria-controls="notesDrawer" aria-label="ملاحظاتي">${IC.notebook}<span>ملاحظاتي</span><i class="s-dot" data-has-notes hidden></i></button>`}</div></header>
 <div id="app"><main class="main">
 ${body}
 </main>
@@ -74,9 +81,15 @@ ${nav ? `<nav id="nav" aria-label="التنقل الرئيسي">${NAV.map(([h, k
 ${after}
 <div class="srch" id="srch" hidden role="dialog" aria-label="بحث"><div class="sbox"><div class="sin">${IC.search}<input type="search" id="sq" placeholder="ابحث عن سفر، أو أصحاح، أو شخصية، أو اكتب شاهداً مثل يو ٣: ١٦" autocomplete="off" enterkeyhint="search"><button type="button" data-sclose aria-label="إغلاق">${IC.close}</button></div><div class="sres" id="sres"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
+<dialog class="s-drawer" id="notesDrawer" aria-labelledby="ndT"><div class="s-dh"><h2 id="ndT">ملاحظاتي</h2><button type="button" data-notes-close aria-label="إغلاق">${IC.close}</button></div>
+<p class="s-dp">ملاحظاتك محفوظة على هذا الجهاز فقط، بلا حساب، ولا تُرسل إلى أي مكان.</p>
+<ul class="s-dl" data-notes-list></ul>
+<p class="s-de" data-notes-empty hidden>لا توجد ملاحظات بعد. اكتب ملاحظتك في قسم تأمل وتطبيق عملي في أي أصحاح، وستجدها هنا.</p>
+<div class="s-df"><button type="button" class="s-btn2" data-notes-export>تنزيل ملاحظاتي (ملف نصي)</button></div></dialog>
 <script src="${u}assets/v2.js"></script>
 <script src="${u}assets/v3.js"></script>
 <script src="${u}assets/v5.js"></script>
+<script src="${u}assets/sola.js"></script>
 <script type="module" src="${u}assets/account.js"></script>
 </body>
 </html>`;
