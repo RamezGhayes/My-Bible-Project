@@ -1,0 +1,9 @@
+export default [
+  { r: '1', k: 'calvin', p: 'يرى كالفن أن جوهر هذا الأصحاح أن الله قصد أن يحفظ أذهان المؤمنين في رجاء ثابت طوال السبي، لئلا يغمرهم اليأس فيخوروا تماماً.', basis: ['The substance of this chapter is, that it was God’s purpose to keep in firm hope the minds of the faithful during the exile, lest being overwhelmed with despair they should wholly faint.'] },
+  { r: '1', k: 'mhc', p: 'يرى هنري في الآية الأولى صلاح الله وشر إسرائيل، كل منهما يُظهر الآخر بوضوح غريب.', basis: ["God's goodness and Israel's badness strangely serving for a foil to each other,"] },
+  { r: '2', k: 'gill', p: 'يذكر جل أن الثمن، خمسة عشر شاقلاً من الفضة، كان نصف ثمن العبد في الشريعة.', basis: ['this was but half the price of a servant, Exodus 21:32,'] },
+  { r: '4', k: 'calvin', p: 'يرى كالفن أن النبي يقول «اياما كثيرة» ليهيئ الشعب لاحتمال طويل، فلا يضعفوا من التعب حتى لو لم يحررهم الرب سريعاً من ضيقاتهم.', basis: ['that they might prepare themselves for long endurance, and be not dispirited through weariness, though the Lord should not soon free them from their calamities.'] },
+  { r: '5', k: 'calvin', p: 'ويرى كالفن أن الإسرائيليين، بعد أن يتطهروا تماماً بالتأديب الطويل، سيعترفون بإلههم حقاً وبإخلاص.', basis: ['but when thoroughly cleansed by long correction, they would then truly and sincerely confess their God.'] },
+  { r: '5', k: 'kd', p: 'يرى كايل وديليتش أن الرجوع الحقيقي إلى الرب لا يمكن أن يتم بلا رجوع إلى داود ملكهم، لأن الله وعد داود ونسله بالمملكة إلى الأبد. وداود الملك هذا ليس إلا المسيا.', basis: ['the true return to the Lord cannot take place without a return to David their king,', 'This King David, however, is no other than the Messiah.'] },
+  { r: '5', k: 'gill', p: 'يرى جل أن الرجوع هنا لا يعني مجرد العودة إلى أرضهم، بل الرجوع إلى الرب بالتوبة.', basis: ['does not barely mean their return to their own land,', 'but their return to the Lord by repentance;'] }
+];
