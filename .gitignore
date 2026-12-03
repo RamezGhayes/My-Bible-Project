@@ -4,3 +4,7 @@ preview-dist/
 proto/
 /deep/
 /.gk/
+
+# local tool caches (not part of the site)
+graphify-out/
+.gk/
