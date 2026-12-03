@@ -1,0 +1,11 @@
+export default [
+  { r: '1', k: 'calvin', p: 'يرى كالفن أن عاموس لا يدعي أنه يقول شيئاً من نفسه، بل يقر بأنه خادم لله فقط، لأنه يضيف أنه استلم الكلام برؤيا. ويرى أنه بذكر أنه راعٍ يحتقر كبرياء ملك إسرائيل والشعب كله.', basis: ['but avows himself to be only the minister of God; for he immediately adds that he received them by a vision.', 'by saying that he was a shepherd, pours contempt on the pride of the king of Israel, and of the whole people;'] },
+  { r: '1', k: 'mhc', p: 'يرى هنري أن الله أخذ عاموس من وراء القطيع، كما أخذ داود.', basis: ['and that God took him, as he did David, from following the flock,'] },
+  { r: '2', k: 'calvin', p: 'يرى كالفن في زئير الرب من صهيون مقابلة ضمنية بين جبل صهيون والهياكل التي بناها يربعام الأول.', basis: ['There is, then, to be understood an implied or indirect contrast between mount Zion and the temples which the first Jeroboam built'] },
+  { r: '3', k: 'calvin', p: 'يرى كالفن أن النبي يبدأ بالأمم ليبين أن الله كقاض سيستدعي كل الأمم المجاورة للحساب، حتى لا يظن إسرائيل أن ما يصيبه صدفة.', basis: ['he shows that God, as a judge, would call all the neighboring nations to an account.'] },
+  { r: '3-5', k: 'kd', p: 'يرى كايل وديليتش أن الأعداد «الثلاثة والأربعة» تدل فقط على كثرة الخطايا، وأن عددها بالضبط لا أهمية له.', basis: ['the numbers merely serve to denote the multiplicity of the sins, the exact number of which has no bearing upon the matter.'] },
+  { r: '9', k: 'gill', p: 'يذكر جل أن «عهد الإخوة» قد يكون العهد بين حيرام ملك صور وداود ملك إسرائيل، الذي تجدد بين حيرام وسليمان.', basis: ['or else the covenant made between Hiram king of Tyre, and David king of Israel, and which was renewed between Hiram and Solomon,'] },
+  { r: '11', k: 'calvin', p: 'يرى كالفن أن الأدوميين يرجعون في أصلهم إلى أبيهم المشترك إسحق، ولذلك كانت قسوتهم على اليهود أفظع.', basis: ['The Idumeans derived their origin, as it is well known, from their common father Isaac'] },
+  { r: '13', k: 'calvin', p: 'يرى كالفن أن إبراهيم كان الأب المشترك لليهود وبني عمون، لأن لوط تربى عنده كابنه، فلا عذر لقسوتهم.', basis: ['Then Abraham was the common father of the Jews and of the Ammonites.'] },
+  { r: '13-15', k: 'mhc', p: 'يقول هنري إن الله يحتمل طويلاً، لكنه لا يحتمل دائماً مع الذين يغيظونه.', basis: ['Though God bear long, he will not bear always, with those that provoke him;'] }
+];
