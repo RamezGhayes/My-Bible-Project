@@ -1,0 +1,12 @@
+export default [
+  { r: '1-2', k: 'kd', p: 'يرى كايل وديليتش أن الآية 2 تقطع جذر كل ثقة كاذبة في الاختيار الإلهي.', basis: ['This cuts off the root of all false confidence in divine election.'] },
+  { r: '2', k: 'calvin', p: 'يرى كالفن أن الله عرف إسرائيل لأنه أنعم عليهم وحدهم بتبنٍّ مجاني، وقصد أن يكونوا شعباً خاصاً له.', basis: ['Israel, then, is said to be known, because God favored them alone with a gratuitous adoption, and designed them to be a peculiar people to himself.'] },
+  { r: '3', k: 'gill', p: 'يرى جل أن قصد الكلام أنه بلا صداقة لا شركة، وبلا اتفاق لا تواصل، وأن هذا يصدق بين الله والإنسان كما بين إنسان وإنسان.', basis: ['The design of these words is to show, that without friendship there is no fellowship, and without concord no communion;'] },
+  { r: '3-8', k: 'kd', p: 'يرى كايل وديليتش أن الاثنين اللذين يسيران معاً هما الرب والنبي، لا الرب والشعب.', basis: ['The two who walk together are Jehovah and the prophet (Cyril); not Jehovah and the nation,'] },
+  { r: '6', k: 'gill', p: 'يرى جل أن «بلية» لا تُفهم عن شر الخطية، لأن الله ليس مصدره، وهو ضد طبيعته ومشيئته.', basis: ['which is not to be understood of the evil of sin, of which God is not the author, it being contrary to his nature and will;'] },
+  { r: '6', k: 'calvin', p: 'يرى كالفن أن النبي أراد أن يفهم الشعب أن لا شيء يحدث صدفة، وأن العقوبات يوقعها الرب لأسباب عادلة.', basis: ['that the people might understand that nothing happens by accident, and that punishments are, for just reasons, inflicted by the Lord;'] },
+  { r: '7', k: 'calvin', p: 'يرى كالفن أن عاموس لم يقصد أن يفرض على الله ضرورة، كأنه غير حر أن يفعل شيئاً قبل أن يعلنه.', basis: ['Amos did not intend to impose a necessity on God, as if he was not free to do any thing without previously revealing it;'] },
+  { r: '9', k: 'mhc', p: 'يرى هنري أن خطية إسرائيل كانت مشهورة لدرجة أن الأمم المجاورة تستطيع أن تشهد عليهم.', basis: ['this intimates that the sin of Israel had been so notorious that the neighboring nations could come in witnesses against them,'] },
+  { r: '12', k: 'calvin', p: 'يرى كالفن أن النبي لا يقصد هنا أن يخفف الدينونة القاسية التي تكلم عنها قبلاً.', basis: ['it is not the Prophet’s design to mitigate the severe judgment of which he had before spoken;'] },
+  { r: '13-15', k: 'kd', p: 'يرى كايل وديليتش أن بيت إيل كان مركز عبادة الصور، ومصدر الفساد الديني والأدبي للأسباط العشرة.', basis: ['the seat of the idolatrous image-worship, the hearth and home of the religious and moral corruption of the ten tribes.'] }
+];
