@@ -1,0 +1,13 @@
+/mnt/c/Users/20127/Documents/My-Bible-Project/CLAUDE.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/PROJECT-LOG.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/README.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/AUDIT.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/COMMENTARY-PROGRESS.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/DESIGN-AND-BRAND-MANUAL.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/HANDOFF.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/audit/matthew-11-15.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/audit/matthew-21-24.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/design/next-designs.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/login-setup.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/docs/portrait-prompts.md
+/mnt/c/Users/20127/Documents/My-Bible-Project/src/templates/paul-card.html
