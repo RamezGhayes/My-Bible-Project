@@ -1,0 +1,13 @@
+export default [
+  { r: '1', k: 'calvin', p: 'يرى أن النبي يذكر أن نبوخذنصر لم يأت بقوة صغيرة بل بشعوب كثيرة، ليُظهر مقدار رهبة الحصار.', basis: ["The Prophet mentions the circumstances, by which we may understand how formidable that siege was, for Nebuchadnezzar had not brought a small force, but had armed many and various people."] },
+  { r: '4', k: 'calvin', p: 'يرى أن موت صدقيا بلا سيف كان تخفيفاً، لكنه يرى أن الموت الفوري كان أخف من حياة البؤس الدائم.', basis: ["It was indeed some mitigation of punishment, that God extended his life and suffered him not to be immediately smitten with the sword."] },
+  { r: '5', k: 'calvin', p: 'يرى أن الدفن، كرمز للخلود، يميز الإنسان عن البهائم بعد الموت، لأن الناس يُدفنون على رجاء القيامة.', basis: ["Burial, then, as it is a symbol of our immortality, makes a distinction between us and brute animals after death."] },
+  { r: '5', k: 'kd', p: 'يرفضون رأي من يرى الوعد مشروطاً باستسلام صدقيا، لأن كلمة الرب هنا لا تعطي توجيهاً بل إعلاناً لنهاية حياته لا يقدر أن يغيرها.', basis: ["for the word of Jahveh which Zedekiah is to hear, gives no directions as to how he is to act, but is simply an intimation as to what the end of his life shall be"] },
+  { r: '5', k: 'gill', p: 'يرى أن صدقيا سيموت موتاً طبيعياً على سريره، وربما في سلام مع الله إن تاب في سبيه.', basis: ["Upon his bed, a natural death, and in good friendship with the king of Babylon; and, it may be, in peace with God"] },
+  { r: '7', k: 'calvin', p: 'يرى أن ذكر مدينتين فقط باقيتين هو سخرية ضمنية من ثقة الملك الباطلة.', basis: ["This, then, was no unsuitable way of indirectly exposing to ridicule the vain confidence of the king"] },
+  { r: '8', k: 'kd', p: 'يرون العهد نذراً رسمياً أمام الرب في الهيكل، ربما مثبتاً بذبائح، لإطلاق العبيد العبرانيين بحسب الشريعة.', basis: ["consisted in a solemn vow made before the Lord in the temple, probably confirmed by sacrifices, to set free the male and female slaves of Hebrew descent, in conformity with the law"] },
+  { r: '11', k: 'calvin', p: 'يرى أن رجوعهم يعني تغيير القصد، فقد ندموا حالاً على ما فعلوه.', basis: ["The turning refers to a change of purpose, for they immediately repented of what they had done."] },
+  { r: '15', k: 'calvin', p: 'يرى أن الله مدح توبة الشعب ليُظهر مقدار بشاعة الرياء.', basis: ["So then God commended the repentance of the people, in order to shew how detestable is hypocrisy"] },
+  { r: '17', k: 'calvin', p: 'يرى أن إعلان الحرية أمام الله ليس الكلامي بل المنفذ فعلاً.', basis: ["Hence the promulgation of liberty is not before God the verbal one, but that which is carried into effect."] },
+  { r: '18', k: 'calvin', p: 'يرى أن قطع العجل والمرور بين قطعتيه كان طريقة القسم منذ زمن إبراهيم.', basis: ["Now we know that this was the custom in the time of Abraham"] }
+];
