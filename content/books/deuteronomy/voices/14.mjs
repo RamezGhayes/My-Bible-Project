@@ -1,0 +1,19 @@
+export default [
+  { r: '1', k: 'mhc', p: 'يرى ماثيو هنري أن الله تبنى إسرائيل لا لأنه يحتاج إلى أولاد، بل لأنهم كانوا أيتاماً يحتاجون إلى أب.', basis: ["not because he needed children, but because they were orphans, and needed a father."] },
+  { r: '1', k: 'kd', p: 'يرى كايل وديليتش أن بنوة إسرائيل في العهد القديم تُفهم تبنياً نابعاً من محبة الله المجانية.', basis: ["simply as an adoption springing out of the free love of God"] },
+  { r: '1', k: 'gill', p: 'يرى جل أن بعضهم كانوا أولاداً لله بنعمة التبني الخاصة، وكلهم بالتبني القومي.', basis: ["Some of them were so by the special grace of adoption, and all of them by national adoption"] },
+  { r: '2', k: 'mhc', p: 'يرى ماثيو هنري أن الله لم يخترهم لأنهم كانوا شعباً خاصاً بتكريسهم، بل اختارهم لكي يصيروا كذلك بنعمته.', basis: ["He did not choose them because they were by their own dedication and subjection a peculiar people to him above other nations, but he chose them that they might be so by his grace"] },
+  { r: '3', k: 'mhc', p: 'يرى ماثيو هنري أن حفظ شرائع الطعام كان يجعلهم ظاهرين كشعب منفصل في كل مجلس مختلط.', basis: ["their observance of it would cause them to be taken notice of in all mixed companies as a separate people"] },
+  { r: '21', k: 'mhc', p: 'يرى ماثيو هنري أن شرائع الطعام كانت لليهود وحدهم، وليست أدبية ولا دائمة، لأنها لم تكن ملزمة للجميع.', basis: ["they belonged only to the Jews, and were not moral, nor of perpetual use, because not of universal obligation"] },
+  { r: '21', k: 'calvin', p: 'يرى كالفن أن الحيوان الذي مات من نفسه صار نجساً بسبب طريقة موته، مع أنه في ذاته طاهر.', basis: ["for, from the nature of its death, it contracted impurity, although in itself it were otherwise pure."] },
+  { r: '21', k: 'gill', p: 'يرى جل أن الغريب الذي يُعطى الجثة هو "دخيل الباب" الذي التزم ألا يعبد الأوثان.', basis: ["but to a proselyte of the gate, who took upon him, as Jarchi observes, not to serve idols"] },
+  { r: '22', k: 'mhc', p: 'يرى ماثيو هنري أن الناموس ترك فرز العشر لأصحابه ليشجعهم على الأمانة بالثقة فيهم، وليمتحن مخافتهم لله.', basis: ["the law encouraging them to be honest by reposing a confidence in them, and so trying their fear of God."] },
+  { r: '23', k: 'mhc', p: 'يرى ماثيو هنري أنه كلما وجدنا لذة أكبر في طرق الدين زاد احتمال ثباتنا فيها.', basis: ["The more pleasure we find in the ways of religion the more likely we shall be to persevere in those ways."] },
+  { r: '23', k: 'calvin', p: 'يرى كالفن أن كل التقدمات حُصرت في مكان واحد لئلا يتسلل فساد يهدم وحدة الإيمان.', basis: ["lest any corruption should creep in to destroy the unity of the faith."] },
+  { r: '24', k: 'kd', p: 'يرى كايل وديليتش أن الذين يسكنون بعيداً عن المقدس سُمح لهم أن يبيعوا العشور في بيوتهم.', basis: ["permission was given for those who lived at a great distance from the sanctuary to sell the tithes at home"] },
+  { r: '26', k: 'mhc', p: 'يرى ماثيو هنري أن القناعة والفرح المقدس والشكر تجعل كل وجبة وليمة دينية.', basis: ["Contentment, holy joy, and thankfulness, make every meal a religious feast."] },
+  { r: '27', k: 'mhc', p: 'يرى ماثيو هنري أن اللاوي يجب ألا يكون غريباً عن مائدتك، خصوصاً حين تأكل أمام الرب.', basis: ["Let him never be a stranger to thy table, especially when thou eatest before the Lord."] },
+  { r: '28', k: 'calvin', p: 'يرى كالفن أن الذين يظنون أن الآية تتكلم عن نوع آخر من العشر مخطئون.', basis: ["Those are mistaken, in my opinion, who think that another kind of tithe is here referred to."] },
+  { r: '28', k: 'kd', p: 'يرى كايل وديليتش أن العشر يُوضع في المدن مرتين في كل دورة سبع سنين، في السنة الثالثة والسادسة.', basis: ["Twice, therefore, within the period of a sabbatical year, namely in the third and sixth years"] },
+  { r: '29', k: 'mhc', p: 'يرى ماثيو هنري أن الله يعتني عناية خاصة بالأرامل والأيتام، ويطلب منا العناية نفسها.', basis: ["God has a particular care for widows and fatherless, and he requires that we should have the same."] }
+];
