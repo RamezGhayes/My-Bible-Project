@@ -1,0 +1,12 @@
+export default [
+  { r: '1', k: 'calvin', p: 'يرى أن إرميا يبدو هنا مؤرخاً أكثر منه نبياً، لكنه يختم نبواته السابقة ويُظهر أنه لم يقل شيئاً بتهور.', basis: ["Jeremiah seems here indeed to undertake the office of an historian rather than that of a Prophet; but he seals his previous prophecies"] },
+  { r: '1', k: 'kd', p: 'يرون أن الآيات 1 – 14 تروي باختصار أحداث أخذ أورشليم لكي تُظهر كيف تحققت إعلانات إرميا.', basis: ["In Jer 39:1-14 the events which took place at the taking of Jerusalem are summarily related, for the purpose of showing how the announcements of Jeremiah the prophet have been fulfilled."] },
+  { r: '2', k: 'calvin', p: 'يحسب أن المدينة حوصرت سنة ونصفاً.', basis: ["We hence see that the city was besieged for a year and half"] },
+  { r: '5', k: 'calvin', p: 'يرى أن الكلدانيين طاردوا الملك الهارب بدافع خفي من فوق، وأنه كان يمكن أن يفلت لولا أن الله أسلمه.', basis: ["The Chaldeans pursued the fugitive king, no doubt, through a hidden impulse from above.", "he might have escaped, had he not been given up by the hand of God."] },
+  { r: '7', k: 'gill', p: 'يرى أن عمى صدقيا قبل وصوله إلى بابل حقق نبوتي إرميا وحزقيال معاً، وأنه برهان على علم الله السابق وصدق النبوة.', basis: ["a full proof this of the prescience of God; of his foreknowledge of future and contingent events; of the truth and certainty of prophecy"] },
+  { r: '10', k: 'calvin', p: 'يرى أن الفقر كثيراً ما يكون نافعاً، فالأشراف قُتلوا، أما الفقراء فأُعطوا الأرض.', basis: ["We here see that poverty is often an advantage"] },
+  { r: '14', k: 'calvin', p: 'يرى أن الملك الوثني نظر إلى مصلحته، لكن عقله كان محكوماً بقوة الله الخفية الذي أراد أن ينقذ عبده.', basis: ["yet his mind was ruled by the secret power of God, who thus designed to rescue his servant from death"] },
+  { r: '15', k: 'calvin', p: 'يرى أن الله لم ينس الكوشي الغريب الذي حفظ النبي، لأنه وحده دافع عنه.', basis: ["The Prophet tells us here that God was not unmindful of that Ethiopian, by whom he had been preserved"] },
+  { r: '15', k: 'kd', p: 'يرون أن هذه الكلمة لعبد ملك جاءت لإرميا بلا شك بعد إنقاذه من الجب بوقت قصير.', basis: ["This word of God for Ebedmelech came to the prophet, no doubt, very soon after his deliverance"] },
+  { r: '18', k: 'gill', p: 'يرى أن ما فعله عبد ملك في خدمة النبي نبع من مبدأ الإيمان والثقة بالله.', basis: ["what he had done in serving the prophet, and other good actions, sprung from a principle of faith and confidence in the Lord"] }
+];
