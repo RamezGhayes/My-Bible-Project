@@ -1,0 +1,23 @@
+export default [
+  { r: '2', k: 'mhc', p: 'يرى ماثيو هنري أنه خير لنا أن نتذكر كل طرق عناية الله ونعمته التي قادنا بها حتى الآن في هذه البرية، لكي نخدمه بفرح ونثق به.', basis: ["It is very good for us to remember all the ways both of God's providence and grace, by which he has led us hitherto through this wilderness"] },
+  { r: '2', k: 'kd', p: 'يرى كايل وديليتش أن الإذلال كان الطريق لامتحان موقف الشعب من الله.', basis: ["Humiliation was the way to prove their attitude towards God."] },
+  { r: '3', k: 'calvin', p: 'يرى كالفن أن الناس يربطون الله بالوسائل الخارجية التي يتعلقون بها، كأن يده لا تقدر أن تفعل شيئاً بدون أدوات.', basis: ["but rather bind Him down to the outward means to which they are attached, as if His hand, of itself, and without instruments, could not effect or supply anything."] },
+  { r: '3', k: 'kd', p: 'يرى كايل وديليتش أن «ما يخرج من فم الرب» ليس كلمة الناموس كما ظن الربانيون، بل إرادة الله المعلنة لحفظ حياة الإنسان بأي طريقة.', basis: ["is not the word of the law, as the Rabbins suppose"] },
+  { r: '3', k: 'mhc', p: 'يرى ماثيو هنري أن كلمة الله طعام النفس، والحياة التي تُسند بها هي حياة الإنسان الحقيقية.', basis: ["the life which is supported by that is the life of the man"] },
+  { r: '3', k: 'gill', p: 'يرى جل أن الإنسان يعيش لا بالطعام نفسه بقدر ما يعيش ببركة الله عليه.', basis: ["not so much by the food he eats as by the blessing of God upon it"] },
+  { r: '4', k: 'kd', p: 'يرى كايل وديليتش أن ثيابهم لم تبل ولم تسقط عنهم ممزقة، لأن الله أعطاها متانة عجيبة.', basis: ["because God gave them a miraculous durability"] },
+  { r: '4', k: 'gill', p: 'يرى جل في الثياب التي لم تبل صورة لبر المسيح، الذي يُشبّه بالثياب ولا يبلى ولا يفنى.', basis: ["This, in a spiritual sense, may denote the righteousness of Christ, which is often compared to raiment, the property of which is, that it never waxes old"] },
+  { r: '5', k: 'calvin', p: 'يرى كالفن أن فعل التأديب لا يعني العقاب فقط، بل يشمل كل عملية التربية الصحيحة.', basis: ["whereas it comprehends the whole process of a proper education"] },
+  { r: '5', k: 'mhc', p: 'يرى ماثيو هنري أن الله أب محب لكل أولاده، ومع ذلك يشعرون بوجع العصا حين يلزم الأمر.', basis: ["God is a loving tender Father to all his children, yet when there is occasion they shall feel the smart of the rod."] },
+  { r: '7', k: 'mhc', p: 'يرى ماثيو هنري أن الذين يحتملون ضيق الحال بصبر وخضوع هم الأكثر استعداداً لظروف أفضل.', basis: ["Those that bear the inconveniences of an afflicted state with patience and submission, are humbled by them and prove well under them, are best prepared for better circumstances."] },
+  { r: '10', k: 'mhc', p: 'يرى ماثيو هنري أن كل ما نتعزى به يجب أن يأخذ الله مجده.', basis: ["Whatever they had the comfort of God must have the glory of."] },
+  { r: '11', k: 'mhc', p: 'يرى ماثيو هنري أننا جاحدون بحقارة إن كنا كلما أحسن الله إلينا صرنا أسوأ نحوه.', basis: ["But we are basely ungrateful if the better God is to us the worse we are to him."] },
+  { r: '14', k: 'mhc', p: 'يرى ماثيو هنري أن التواضع هو راحة الرخاء وزينته، وأن الذين يعجبون بأنفسهم يحتقرون الله.', basis: ["humility is both the ease and the ornament of prosperity.", "Those that admire themselves despise God."] },
+  { r: '15', k: 'gill', p: 'يرى جل أن ضرب الصوان يخرج ناراً عادة لا ماء، فإخراج الماء منه أمر غير عادي.', basis: ["by striking flint, fire is ordinarily produced, and not water."] },
+  { r: '16', k: 'calvin', p: 'يرى كالفن أن الوفرة تضع على أعيننا غطاء، والحرمان والحاجة ينقيان البصر لنرى عطايا الله بوضوح.', basis: ["For whilst abundance covers our eyes with a veil, or dims their sight, so, on the other hand, deprivation and want purge and remove this dimness"] },
+  { r: '16', k: 'mhc', p: 'يرى ماثيو هنري أن الله يحفظ الأفضل إلى الآخر لإسرائيله.', basis: ["God reserves the best till the last for his Israel."] },
+  { r: '17', k: 'calvin', p: 'يرى كالفن أن الأساس الأول للكبرياء أن ننسب لأنفسنا ما هو لله.', basis: ["but this is the principal ground of pride, to assume and assign to ourselves what belongs to God."] },
+  { r: '17', k: 'gill', p: 'يرى جل أن هذا ينسب للإنسان وتعبه واجتهاده ما يجب أن يُنسب لجود الله وبركته.', basis: ["so ascribing that to themselves, their labour, and diligence, which ought to be ascribed to the bounty and blessing of God"] },
+  { r: '18', k: 'mhc', p: 'يرى ماثيو هنري أن كل عطايا الله تأتي تحقيقاً لوعوده.', basis: ["All God's gifts are in pursuance of his promises."] },
+  { r: '18', k: 'gill', p: 'يرى جل أن بركة الله هي التي تغني، ويجب أن يُنسب لها الغنى كلما وُجد.', basis: ["it is the blessing of God that makes rich, and to that it should be imputed whenever it is enjoyed"] }
+];
