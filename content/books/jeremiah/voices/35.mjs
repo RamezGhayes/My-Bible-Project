@@ -1,0 +1,12 @@
+export default [
+  { r: '1', k: 'calvin', p: 'يرى أن الأنبياء كانوا يلخصون عظاتهم بعد الكرازة، وتُعلق نسخة على أبواب الهيكل ثم تُحفظ، ومنها تكونت الأسفار، فالترتيب ليس زمنياً دائماً.', basis: ["The Prophets, after having been preaching, reduced to a summary what they had spoken; a copy of this was usually affixed to the doors of the Temple"] },
+  { r: '2', k: 'calvin', p: 'يرى أن الهيكل اختير لأن الله أراد أن يُظهر شر اليهود، فحتى الكهنة لم يمتنعوا عن الخمر إلا وقت خدمتهم.', basis: ["for God’s purpose was to shew how wicked and perverse the Jews were, for not even the priests abstained from wine except when they were performing their duties."] },
+  { r: '2', k: 'kd', p: 'يرون الركابيين فرعاً من القينيين، نسل حمي موسى، الذين جاؤوا مع إسرائيل إلى كنعان.', basis: ["the Rechabites were a branch of the Kenites, i.e., descendants of the Kenite, the father-in-law of Moses"] },
+  { r: '2', k: 'gill', p: 'يرى أن الركابيين أُدخلوا إلى الهيكل لأنهم كانوا عابدين للإله الحقيقي، مع أنهم غرباء غير مختونين.', basis: ["for they were worshippers of the true God, though foreigners and uncircumcised persons"] },
+  { r: '5', k: 'calvin', p: 'يرى أن الزراعة في نفسها شريفة وبريئة، فقد تبدو نصيحة يوناداب مستحقة للوم، لكنه يجد لها حكمة.', basis: ["Agriculture is in itself a mode of living not only honest and innocent, but also remote from ambition, fraud, and plunder"] },
+  { r: '11', k: 'calvin', p: 'يرى أن طاعة الركابيين نفعتهم، لأنهم لو كانوا مقيدين بأملاكهم لسُبوا مع الآخرين.', basis: ["It hence appears that it proved advantageous to the Rechabites to observe what their father had commanded them"] },
+  { r: '14', k: 'calvin', p: 'يرى التباين بين وصية يوناداب الصعبة وعدل الناموس، فالله لم يطلب من شعبه إلا العبادة النقية.', basis: ["There is, then, a contrast between the hard precept of Jonadab and the equity of the Law"] },
+  { r: '16', k: 'calvin', p: 'يرى أن إنساناً ميتاً حفظ سلطانه على نسله في أمر صعب، بينما الله الحي لم يحقق شيئاً مع شعبه.', basis: ["inasmuch as, on one hand, a mortal man, and he now dead, retained authority over his posterity, having once laid on them a restraint in a matter hard and difficult"] },
+  { r: '18', k: 'calvin', p: 'يرى أن الوعد للركابيين يرتبط بالوصية الخامسة، الوصية الأولى بوعد.', basis: ["for this commandment, as Paul says, is the first to which a promise is annexed."] },
+  { r: '19', k: 'kd', p: 'يرون "الوقوف أمامي" استمرار العائلة في خدمة الرب، دون أن يعني الخدمة الكهنوتية.', basis: ["their continuance in the service of the Lord, without, of course, involving sacerdotal service"] }
+];
