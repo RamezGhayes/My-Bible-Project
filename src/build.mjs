@@ -860,7 +860,6 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   // ---- v8 home (Nov 2026): the order of bibleproject.com, in our own words, palette and drawings ----
   // hero feature, four doors, people of the story, two "where do I start?" rows, our story. Edit FEATURE for the season.
   const { ART } = await import('./v2/homeart.mjs');
-  const { HERO_LAMP } = await import('./v2/heroart.mjs');
   const FEATURE = { ey: 'في أيام الميلاد', t: 'الله معنا', ref: 'Matt.1.23', d: 'اقرأ قصة الميلاد كما يرويها متى: نسب الملك ابن داود، والعذراء التي تحبل وتلد ابناً، والاسم الذي يعلن المهمة.', go: ['book/matthew/1.html', 'ادرس متى ١'], alt: ['plans/life-of-jesus.html', 'خطة حياة يسوع'] };
   const hdoor = (href, art, t, d, bg) => `<a class="hp-door" href="${href}" style="--bg:${bg}"><span class="hp-pic">${ART[art]}</span><b>${t}</b><span>${d}</span></a>`;
   const helpCard = (href, art, t, d, bg) => `<a class="hp-help" href="${href}" style="--bg:${bg}"><span class="hp-pic">${ART[art]}</span><span class="hp-tx"><b>${t}</b><span>${d}</span><em>${IC.chev}</em></span></a>`;
@@ -869,7 +868,7 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   const tile = (p) => `<a class="hp-tile" href="people/${p.id}.html"><img src="assets/${PIMG.get(p.id)}" alt="" loading="lazy" width="480" height="360"><span><b>${esc(p.prof ? p.prof.n : p.label)}</b>${p.prof?.role ? `<small>${esc(clip(p.prof.role, 40))}</small>` : ''}</span></a>`;
   const ntBooks = books.filter((b) => b.testament === 'nt').length, otBooks = books.length - ntBooks;
   const shelfMini = `<div class="hp-shelf" aria-hidden="true">${books.map((b) => `<i style="--c:${GC[b.group]};--h:${Math.round(18 + Math.sqrt(b.chapters) * 5.4)}px"></i>`).join('')}</div>`;
-  const body = `<section class="hp-hero hp-lamp" aria-labelledby="hpT"><div class="hp-bg" aria-hidden="true">${HERO_LAMP}</div><div class="hp-w hp-hin">
+  const body = `<section class="hp-hero hp-lamp" aria-labelledby="hpT"><div class="hp-bg" aria-hidden="true"><img src="assets/hero-study.webp" alt="" width="740" height="494" fetchpriority="high"></div><div class="hp-w hp-hin">
 <p class="hp-ey">${FEATURE.ey}</p>
 <h1 id="hpT">${FEATURE.t}</h1>
 <p class="hp-ref">${refLabel(FEATURE.ref)}</p>
@@ -936,7 +935,7 @@ ${helpCard('book/matthew.html', 'nativity', 'إنجيل متى', 'يسوع هو 
 
 <footer class="h3f full"><div><p class="s">${esc(quoteText('2Tim.3.16'))}</p><small>${refLabel('2Tim.3.16')}</small><span>${esc(config.description)} · النص: ${esc(config.bibleVersion)}</span></div></footer>
 <script>window.H6=${JSON.stringify({ st: [], bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
-  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 hp', head: '<link rel="stylesheet" href="assets/home.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
+  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 hp', head: '<link rel="preload" as="image" href="assets/hero-study.webp"><link rel="stylesheet" href="assets/home.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
   // ---- Christmas readings (Dec 2026): the nativity chapters that already have a study. Linked from the seasonal banner (25 Dec to 10 Jan); open all year as an archive.
   const XMAS = [['isaiah', 7], ['isaiah', 9], ['micah', 5], ['matthew', 1], ['matthew', 2], ['luke', 1], ['luke', 2], ['john', 1]];
   const xmasItems = XMAS.map(([slug, n]) => { const b = books.find((x) => x.slug === slug); const S = b && study(b, n); return S ? `<li><a href="book/${slug}/${n}.html"><small>${esc(b.name)} ${ar(n)}</small><b>${md(S.title)}</b>${IC.chev}</a></li>` : ''; }).join('');

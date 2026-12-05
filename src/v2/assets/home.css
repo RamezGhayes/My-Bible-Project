@@ -121,15 +121,13 @@
 .hp-rules li::marker{color:var(--s-gold);font-family:var(--ui);font-weight:700}
 .hp-rules b{color:var(--s-ink)}
 .hp-about p{font-size:17px;line-height:1.9}
-@media (prefers-reduced-motion:reduce){.hq-steam path{animation:none}.hp-pic,.hp-tile img{transition:none}}
+@media (prefers-reduced-motion:reduce){.hp-pic,.hp-tile img{transition:none}}
 
-/* hero drawing: quiet time at dawn, Bible on a desk by a window (Dec 2026) */
-@keyframes hqs{0%{transform:translateY(4px);opacity:0}30%{opacity:.6}100%{transform:translateY(-10px);opacity:0}}
-.hq-steam path{animation:hqs 4s ease-in-out infinite}.hq-steam path+path{animation-delay:-2s}
+/* hero photo: Bible study around a table (Dec 2026) */
 .hp-lamp .hp-bg{inset:0;transform:none}
-.hp-lamp .hp-bg svg{display:block;width:100%;height:100%}
-.hp-lamp::after{background:linear-gradient(to left,rgba(14,18,28,.72) 0%,rgba(14,18,28,.35) 40%,rgba(14,18,28,0) 65%),linear-gradient(to top,rgba(14,16,22,.55) 0%,rgba(14,16,22,0) 40%)}
-@media (max-width:899px){.hp-lamp .hp-bg svg{width:100%}.hp-lamp::after{background:linear-gradient(to top,rgba(14,16,22,.88) 0%,rgba(14,16,22,.45) 55%,rgba(14,16,22,.05) 100%)}}
+.hp-lamp .hp-bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hp-lamp::after{background:linear-gradient(to left,rgba(14,16,22,.85) 0%,rgba(14,16,22,.55) 40%,rgba(14,16,22,.15) 75%),linear-gradient(to top,rgba(14,16,22,.6) 0%,rgba(14,16,22,0) 45%)}
+@media (max-width:899px){.hp-lamp::after{background:linear-gradient(to top,rgba(14,16,22,.92) 0%,rgba(14,16,22,.6) 55%,rgba(14,16,22,.25) 100%)}}
 
 /* Christmas banner: shown 25 Dec to 10 Jan by a date check in the page */
 .hp-xmas{position:relative;overflow:hidden;background:#1B1E27;color:#FAF7F2;border-bottom:1px solid rgba(179,148,89,.5)}
@@ -153,7 +151,7 @@
 .hx-btn:hover,.hx-btn:focus-visible{background:#E6CF98;color:#17191E}
 .hx-btn svg{width:16px;height:16px}
 @media (max-width:599px){.hx-star{width:56px;height:56px}.hx-btn{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.hq-steam path{animation:none}.hx-sw::after,.hx-star{animation:none}.hx-motes{display:none}}
+@media (prefers-reduced-motion:reduce){.hx-sw::after,.hx-star{animation:none}.hx-motes{display:none}}
 
 /* Christmas readings page */
 .xm-list ol{list-style:none;margin:0 auto 80px;padding:0;max-width:760px}
