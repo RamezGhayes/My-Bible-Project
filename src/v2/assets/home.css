@@ -123,13 +123,11 @@
 .hp-about p{font-size:17px;line-height:1.9}
 @media (prefers-reduced-motion:reduce){.hp-pic,.hp-tile img{transition:none}}
 
-/* hero drawing: open book and lit lamp (Dec 2026) */
-.hp-lamp .hp-bg{inset:0 auto 0 0;width:50%;transform:none;display:flex;align-items:flex-end}
-.hp-lamp .hp-bg svg{width:100%;height:100%}
-.hp-lamp::after{background:linear-gradient(to left,rgba(23,25,30,.88) 0%,rgba(23,25,30,.4) 45%,rgba(23,25,30,0) 70%)}
-@keyframes hfl{0%,100%{transform:scaleY(1) skewX(0)}35%{transform:scaleY(1.06) skewX(-2deg)}70%{transform:scaleY(.96) skewX(1.5deg)}}
-.hp-lamp .hflame{transform-box:fill-box;transform-origin:50% 100%;animation:hfl 3.2s ease-in-out infinite}
-@media (max-width:899px){.hp-lamp .hp-bg{width:100%;opacity:.55}.hp-lamp::after{background:linear-gradient(to top,rgba(14,16,22,.92) 0%,rgba(14,16,22,.5) 50%,rgba(14,16,22,.1) 100%)}}
+/* hero drawing: path through the hills at sunset (Dec 2026) */
+.hp-lamp .hp-bg{inset:0;transform:none}
+.hp-lamp .hp-bg svg{display:block;width:100%;height:100%}
+.hp-lamp::after{background:linear-gradient(to left,rgba(14,18,28,.72) 0%,rgba(14,18,28,.35) 40%,rgba(14,18,28,0) 65%),linear-gradient(to top,rgba(14,16,22,.55) 0%,rgba(14,16,22,0) 40%)}
+@media (max-width:899px){.hp-lamp .hp-bg svg{width:100%}.hp-lamp::after{background:linear-gradient(to top,rgba(14,16,22,.88) 0%,rgba(14,16,22,.45) 55%,rgba(14,16,22,.05) 100%)}}
 
 /* Christmas banner: shown 25 Dec to 10 Jan by a date check in the page */
 .hp-xmas{position:relative;overflow:hidden;background:#1B1E27;color:#FAF7F2;border-bottom:1px solid rgba(179,148,89,.5)}
@@ -153,7 +151,7 @@
 .hx-btn:hover,.hx-btn:focus-visible{background:#E6CF98;color:#17191E}
 .hx-btn svg{width:16px;height:16px}
 @media (max-width:599px){.hx-star{width:56px;height:56px}.hx-btn{width:100%;justify-content:center}}
-@media (prefers-reduced-motion:reduce){.hp-lamp .hflame,.hx-sw::after,.hx-star{animation:none}.hx-motes{display:none}}
+@media (prefers-reduced-motion:reduce){.hx-sw::after,.hx-star{animation:none}.hx-motes{display:none}}
 
 /* Christmas readings page */
 .xm-list ol{list-style:none;margin:0 auto 80px;padding:0;max-width:760px}
