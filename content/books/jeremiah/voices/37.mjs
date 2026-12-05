@@ -1,0 +1,12 @@
+export default [
+  { r: '1', k: 'calvin', p: 'يرى أن اليهود لم يتوبوا بعد سبي يكنيا، مع أن الله كأنه أجبرهم على الرجوع إليه بتأديب شديد.', basis: ["The Prophet tells us here, that after Jeconiah the king had been led into exile, the Jews had not on that account repented, though God had as it were forced them to return to him"] },
+  { r: '3', k: 'calvin', p: 'يرى أن الخوف أجبر الملك على إرسال رسل إلى النبي، لأنه رجا معونة المصريين لكنه كان متحيراً.', basis: ["For though they hoped for some help from the Egyptians, they were yet perplexed, and fear constrained the king to send messengers to the Prophet Jeremiah"] },
+  { r: '10', k: 'calvin', p: 'يرى أن الله كان في حرب مع اليهود، فلو قرر إهلاكهم لأهلكهم بنفخة واحدة بلا عدو.', basis: ["and therefore if God had resolved to destroy them, though there were no enemy, yet he could by one breath slay them all."] },
+  { r: '12', k: 'kd', p: 'يرون أن عبارة «لينساب من هناك» تعني أن يأخذ نصيبه من هناك، لا أن يأخذ ميراثاً.', basis: ["\"to receive a portion thence,\" not, to receive an inheritance"] },
+  { r: '12', k: 'gill', p: 'يرى أن أسباب خروج إرميا غير مؤكدة، ويذكر احتمالات منها الخوف من السجن بعد نبوته.', basis: ["what were his reasons for it are not certain; whether that he might not be put into prison"] },
+  { r: '13', k: 'calvin', p: 'يرى أن هذا المقطع يعلمنا أن خدام الله لا يفلتون من التعرض لافتراءات وشكوك كاذبة كثيرة.', basis: ["This passage teaches us that God’s servants cannot escape without being exposed to many calumnies and false suspicions."] },
+  { r: '17', k: 'calvin', p: 'يرى أن صدقيا، مع أنه لم يطع الله، لم يكن من أسوأ الملوك، فقد استدعى النبي من تلقاء نفسه.', basis: ["was not yet one of the worst, for of his own self he called the Prophet to him, and wished to find out whether he could in any way appease God."] },
+  { r: '17', k: 'calvin', p: 'يرى أن هذه عادة المرائين: يريدون الصلح مع الله، لكنهم يريدون البقاء أحراراً في ميولهم الخاطئة.', basis: ["But this is usually the case with hypocrites: they would willingly be reconciled with God, but at the same time they wish to remain free"] },
+  { r: '20', k: 'calvin', p: 'يرى أن الأنبياء لم يكونوا أخشاباً ولا قلوبهم حديداً، فإرميا خاف الموت، لكن الخوف لم يبعده عن واجبه.', basis: ["We hence see that the Prophets were not logs of wood, nor had iron hearts"] },
+  { r: '21', k: 'calvin', p: 'يرى أن الملك ما كان ليلين بهذه السهولة لولا عمل روح الله الخفي فيه.', basis: ["yet he would not have been so easily eritreated by the Prophet, had he not been influenced by the hidden working of God’s Spirit."] }
+];

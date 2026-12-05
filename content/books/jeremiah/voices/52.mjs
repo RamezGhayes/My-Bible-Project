@@ -1,0 +1,13 @@
+export default [
+  { r: '1-11', k: 'mhc', p: 'يرى أن التاريخ أفضل مفسر للنبوة، وأن هذا الأصحاح أُضيف ليعطي النور لسفر المراثي ويكون مفتاحاً له.', basis: ["History is the best expositor of prophecy", "to give light to the book of the Lamentations, which follows next, and to serve as a key to it."] },
+  { r: '1-11', k: 'mhc', p: 'يذكر رأي من يظن أن الأصحاح كتبه رجل ملهم من المسبيين، لأن رفع يهوياكين حدث بعد زمن إرميا.', basis: ["gives colour to the conjecture of those who suppose that this chapter was not written by Jeremiah himself, but by some man divinely inspired among those in captivity"] },
+  { r: '1-11', k: 'kd', p: 'يرون أن الآيات 1 – 3 تطابق 2 ملوك 24: 18 – 20 كلمة بكلمة تقريباً.', basis: ["The statements regarding Zedekiah’s ascension and his government, Jer 52:1-3, agree word for word with 2Ki 24:18-20"] },
+  { r: '3', k: 'gill', p: 'يرى أن الله، بسبب غضبه على خطايا اليهود، ترك صدقيا يتمرد على ملك بابل لكي يأتي وينتقم منهم.', basis: ["that because of the anger of the Lord for the sins of the Jews, God suffered Zedekiah to rebel against the king of Babylon, that so he might be provoked to come against them, and take vengeance on them"] },
+  { r: '12', k: 'gill', p: 'يقترح أن نبوزرادان ربما خرج من ربلة في اليوم السابع ووصل إلى أورشليم في العاشر.', basis: ["he might set out from Riblah on the seventh day, and come to Jerusalem on the tenth"] },
+  { r: '17-23', k: 'kd', p: 'يرون أن رواية حمل أدوات الهيكل هنا أوفى مما في 2 ملوك.', basis: ["The carrying away of the vessels of the temple is more fully stated than in 2Ki 25:13-17."] },
+  { r: '24-30', k: 'kd', p: 'يرون أن دقة الأعداد ومطابقة المجموع للأجزاء تشهد لصحتها.', basis: ["The correctness of these data is vouched for by the exactness of the separate numbers, and the agreement of the sum with the individual items."] },
+  { r: '28', k: 'gill', p: 'يوفق بين العددين: 3023 كانوا من سبط يهوذا، والباقون من بنيامين وأسباط أخرى.', basis: ["which may be reconciled thus, there were three thousand twenty and three of the tribe of Judah, here called Jews"] },
+  { r: '31-34', k: 'mhc', p: 'يرى أن ليل الضيق مهما طال يجب ألا نيأس، لأن النهار قد يطلع أخيراً.', basis: ["That, though the night of affliction be very long, yet we must not despair but that the day may dawn at last."] },
+  { r: '31-34', k: 'mhc', p: 'يرى أن الله يقدر أن يجعل شعبه يجدون نعمة في عيون ظالميهم، ويحول قلوبهم إلى الشفقة.', basis: ["That god can make his people to find favour in the eyes of those that are their oppressors, and unaccountably turn their hearts to pity them"] },
+  { r: '31-34', k: 'kd', p: 'يرون اختلاف اليوم بين هذا الأصحاح و2 ملوك ناتجاً عن خطأ نسخ في أحد النصين.', basis: ["has arisen through the entrance of a clerical error into one text or the other."] }
+];
