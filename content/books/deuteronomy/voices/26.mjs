@@ -1,0 +1,14 @@
+export default [
+  { r: '2', k: 'mhc', p: 'يرى ماثيو هنري أن البواكير تعلّمنا أن نعطي الله الأول والأفضل، لأننا نؤمن أنه أول الكائنات وأفضلها.', basis: ["To give to God the first and best we have, as those that believe him to be the first and best of beings."] },
+  { r: '2', k: 'calvin', p: 'يرى كالفن أن هذا الطقس الرمزي قد انتهى، لكن بولس يعلّمنا أن حقيقته لا تزال باقية.', basis: ["This typical rite has now, indeed, ceased, but Paul tells us that the true observation of it still remains"] },
+  { r: '3', k: 'calvin', p: 'يرى كالفن أن الإسرائيليين يعترفون أنهم لم ينالوا الأرض بقوتهم أو حظهم، بل بعطية الله المجانية.', basis: ["In these words the Israelites confess that they had not gained dominion of the land either by their own strength or good fortune, but by the free gift of God"] },
+  { r: '3', k: 'kd', p: 'يرى كايل وديليتش أن الثمر برهان ملموس على امتلاك الأرض، وتقديم أوله اعتراف عملي أنهم مدينون للرب بها.', basis: ["The fruit was the tangible proof that they were in possession of the land, and the presentation of the first of this fruit the practical confession that they were indebted to the Lord for the land."] },
+  { r: '3', k: 'mhc', p: 'يرى ماثيو هنري أن الله حين يتمم وعوده لنا يتوقع أن نعترف بذلك لكرامة أمانته.', basis: ["When God has made good his promises to us he expects that we should own it, to the honour of his faithfulness"] },
+  { r: '5', k: 'kd', p: 'يرى كايل وديليتش أن الكلمة العبرية لا تعني التيه فقط، بل الهلاك أو الخطر به.', basis: ["signifies not only going astray, wandering, but perishing, in danger of perishing"] },
+  { r: '5', k: 'mhc', p: 'يرى ماثيو هنري أن تذكر الأصل الوضيع يحفظهم من الكبرياء، ويجعلهم شاكرين للإله الذي اختارهم بنعمته وهم منخفضون جداً ورفعهم عالياً.', basis: ["that they might not be proud of their privileges and advantages, but might for ever be thankful to that God whose grace chose them when they were so low and raised them so high."] },
+  { r: '10', k: 'mhc', p: 'يرى ماثيو هنري أن القلب المتواضع الوقور الشاكر هو ما ينظر إليه الله ويطلبه.', basis: ["A humble, reverent, thankful heart is that which God looks at and requires"] },
+  { r: '13', k: 'kd', p: 'يرى كايل وديليتش أن إعلان الأمانة لا علاقة له بعمى بر الفريسيين الذاتي.', basis: ["and has nothing in common with the blindness of pharisaic self-righteousness"] },
+  { r: '15', k: 'mhc', p: 'يرى ماثيو هنري أننا نتعلم من هذه الصلاة أن نكون ذوي روح عامة في صلواتنا.', basis: ["We must learn hence to be public-spirited in prayer"] },
+  { r: '18', k: 'mhc', p: 'يرى ماثيو هنري أن القداسة هي الكرامة الحقيقية، والطريق الوحيد إلى الكرامة الأبدية.', basis: ["for holiness is true honour, and the only way to everlasting honour."] },
+  { r: '19', k: 'calvin', p: 'يرى كالفن أن الله لا يريد أن يُمجد منا إلا لكي يجعلنا بدورنا شركاء في مجده.', basis: ["For no otherwise does He desire to be glorified by us, than to make us in turn partakers of His glory"] }
+];
