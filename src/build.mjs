@@ -860,7 +860,8 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   // ---- v8 home (Nov 2026): the order of bibleproject.com, in our own words, palette and drawings ----
   // hero feature, four doors, people of the story, two "where do I start?" rows, our story. Edit FEATURE for the season.
   const { ART } = await import('./v2/homeart.mjs');
-  const FEATURE = { ey: 'في أيام الميلاد', t: 'الله معنا', ref: 'Matt.1.23', d: 'اقرأ قصة الميلاد كما يرويها متى: نسب الملك ابن داود، والعذراء التي تحبل وتلد ابناً، والاسم الذي يعلن المهمة.', go: ['book/matthew/1.html', 'ادرس متى ١'], alt: ['plans/life-of-jesus.html', 'خطة حياة يسوع'], img: 'place-jerusalem.webp' };
+  const { HERO_LAMP } = await import('./v2/heroart.mjs');
+  const FEATURE = { ey: 'في أيام الميلاد', t: 'الله معنا', ref: 'Matt.1.23', d: 'اقرأ قصة الميلاد كما يرويها متى: نسب الملك ابن داود، والعذراء التي تحبل وتلد ابناً، والاسم الذي يعلن المهمة.', go: ['book/matthew/1.html', 'ادرس متى ١'], alt: ['plans/life-of-jesus.html', 'خطة حياة يسوع'] };
   const hdoor = (href, art, t, d, bg) => `<a class="hp-door" href="${href}" style="--bg:${bg}"><span class="hp-pic">${ART[art]}</span><b>${t}</b><span>${d}</span></a>`;
   const helpCard = (href, art, t, d, bg) => `<a class="hp-help" href="${href}" style="--bg:${bg}"><span class="hp-pic">${ART[art]}</span><span class="hp-tx"><b>${t}</b><span>${d}</span><em>${IC.chev}</em></span></a>`;
   const PICK = ['adam', 'noah', 'abraham', 'sarah', 'isaac', 'jacob', 'joseph', 'moses', 'miriam', 'aaron', 'joshua', 'paul'];
@@ -868,13 +869,20 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   const tile = (p) => `<a class="hp-tile" href="people/${p.id}.html"><img src="assets/${PIMG.get(p.id)}" alt="" loading="lazy" width="480" height="360"><span><b>${esc(p.prof ? p.prof.n : p.label)}</b>${p.prof?.role ? `<small>${esc(clip(p.prof.role, 40))}</small>` : ''}</span></a>`;
   const ntBooks = books.filter((b) => b.testament === 'nt').length, otBooks = books.length - ntBooks;
   const shelfMini = `<div class="hp-shelf" aria-hidden="true">${books.map((b) => `<i style="--c:${GC[b.group]};--h:${Math.round(18 + Math.sqrt(b.chapters) * 5.4)}px"></i>`).join('')}</div>`;
-  const body = `<section class="hp-hero" aria-labelledby="hpT"><div class="hp-bg" style="background-image:url(assets/${FEATURE.img})" aria-hidden="true"></div><div class="hp-w hp-hin">
+  const body = `<section class="hp-hero hp-lamp" aria-labelledby="hpT"><div class="hp-bg" aria-hidden="true">${HERO_LAMP}</div><div class="hp-w hp-hin">
 <p class="hp-ey">${FEATURE.ey}</p>
 <h1 id="hpT">${FEATURE.t}</h1>
 <p class="hp-ref">${refLabel(FEATURE.ref)}</p>
 <p class="hp-sub">${FEATURE.d}</p>
 <div class="hp-go"><a class="hp-btn pri" href="${FEATURE.go[0]}">${FEATURE.go[1]} ${IC.chev}</a><a class="hp-btn ghost" href="${FEATURE.alt[0]}">${FEATURE.alt[1]}</a></div>
 </div></section>
+
+<section class="hp-xmas" data-xmas hidden aria-label="أيام الميلاد"><span class="hx-sw" aria-hidden="true"></span><span class="hx-motes" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="left:${4 + (i * 67) % 92}%;animation-duration:${(9 + (i % 5) * 2.2).toFixed(1)}s;animation-delay:-${((i * 1.7) % 11).toFixed(1)}s"></i>`).join('')}</span><div class="hp-w hx-in">
+<svg class="hx-star" width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#B39459" stroke-opacity=".45"/><circle cx="50" cy="50" r="30" fill="#E6CF98" fill-opacity=".08"/><path d="M50 10l6 34 34 6-34 6-6 34-6-34-34-6 34-6z" fill="#E6CF98"/><path d="M50 30l2.5 17.5L70 50l-17.5 2.5L50 70l-2.5-17.5L30 50l17.5-2.5z" fill="#1B1E27"/></svg>
+<div class="hx-tx"><p class="hx-k">أيام الميلاد · ${ar(25)} ديسمبر – ${ar(10)} يناير</p><p class="hx-v">«لأنه يولد لنا ولد ونعطى ابنا» <small>${refLabel('Isa.9.6')}</small></p><p class="hx-d">قراءات الميلاد: من النبوات إلى بيت لحم.</p></div>
+<a class="hx-btn" href="christmas.html">اقرأ نصوص الميلاد ${IC.chev}</a>
+</div></section>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if((m===11&&n>=25)||(m===0&&n<=10)){var e=document.querySelector('[data-xmas]');if(e)e.hidden=false}})();</script>
 
 <section class="h6-place hp-place" data-place hidden aria-label="تابع من حيث توقفت"><div class="hp-w hp-mines">
 <span class="hp-k">تابع من حيث توقفت</span>
@@ -928,7 +936,12 @@ ${helpCard('book/matthew.html', 'nativity', 'إنجيل متى', 'يسوع هو 
 
 <footer class="h3f full"><div><p class="s">${esc(quoteText('2Tim.3.16'))}</p><small>${refLabel('2Tim.3.16')}</small><span>${esc(config.description)} · النص: ${esc(config.bibleVersion)}</span></div></footer>
 <script>window.H6=${JSON.stringify({ st: [], bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
-  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 hp', head: `<link rel="preload" as="image" href="assets/${FEATURE.img}"><link rel="stylesheet" href="assets/home.css">`, after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
+  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 hp', head: '<link rel="stylesheet" href="assets/home.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
+  // ---- Christmas readings (Dec 2026): the nativity chapters that already have a study. Linked from the seasonal banner (25 Dec to 10 Jan); open all year as an archive.
+  const XMAS = [['isaiah', 7], ['isaiah', 9], ['micah', 5], ['matthew', 1], ['matthew', 2], ['luke', 1], ['luke', 2], ['john', 1]];
+  const xmasItems = XMAS.map(([slug, n]) => { const b = books.find((x) => x.slug === slug); const S = b && study(b, n); return S ? `<li><a href="book/${slug}/${n}.html"><small>${esc(b.name)} ${ar(n)}</small><b>${md(S.title)}</b>${IC.chev}</a></li>` : ''; }).join('');
+  write('christmas.html', page({ title: 'نصوص الميلاد', depth: 0, cls: 'v3 v5hub', head: '<link rel="stylesheet" href="assets/home.css">', body: `<section class="hub5h"><a class="back5" href="index.html">${BACK} العودة إلى الرئيسية</a><h1>نصوص الميلاد</h1><p>من النبوات إلى بيت لحم: الأصحاحات التي تروي ميلاد المسيح، ولكل منها دراسة وخلوة.</p></section>
+<section class="hp-w xm-list"><ol>${xmasItems}</ol></section>` }));
   // our approach, linked from the home page
   write('about.html', page({ title: 'منهجنا', depth: 0, nav: 'home', cls: 'v3 hp hp-about', head: '<link rel="stylesheet" href="assets/home.css">', body: `<section class="hp-sec"><div class="hp-w hp-narrow">
 <p class="hp-k">من نحن</p><h1>منهجنا</h1>

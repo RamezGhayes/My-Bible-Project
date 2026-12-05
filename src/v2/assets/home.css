@@ -122,3 +122,44 @@
 .hp-rules b{color:var(--s-ink)}
 .hp-about p{font-size:17px;line-height:1.9}
 @media (prefers-reduced-motion:reduce){.hp-pic,.hp-tile img{transition:none}}
+
+/* hero drawing: open book and lit lamp (Dec 2026) */
+.hp-lamp .hp-bg{inset:0 auto 0 0;width:50%;transform:none;display:flex;align-items:flex-end}
+.hp-lamp .hp-bg svg{width:100%;height:100%}
+.hp-lamp::after{background:linear-gradient(to left,rgba(23,25,30,.88) 0%,rgba(23,25,30,.4) 45%,rgba(23,25,30,0) 70%)}
+@keyframes hfl{0%,100%{transform:scaleY(1) skewX(0)}35%{transform:scaleY(1.06) skewX(-2deg)}70%{transform:scaleY(.96) skewX(1.5deg)}}
+.hp-lamp .hflame{transform-box:fill-box;transform-origin:50% 100%;animation:hfl 3.2s ease-in-out infinite}
+@media (max-width:899px){.hp-lamp .hp-bg{width:100%;opacity:.55}.hp-lamp::after{background:linear-gradient(to top,rgba(14,16,22,.92) 0%,rgba(14,16,22,.5) 50%,rgba(14,16,22,.1) 100%)}}
+
+/* Christmas banner: shown 25 Dec to 10 Jan by a date check in the page */
+.hp-xmas{position:relative;overflow:hidden;background:#1B1E27;color:#FAF7F2;border-bottom:1px solid rgba(179,148,89,.5)}
+.hp-xmas[hidden]{display:none}
+.hx-sw{position:absolute;top:0;left:0;right:0;height:1px;background:#B39459;overflow:hidden}
+.hx-sw::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(230,207,152,.9),transparent);animation:hxsw 7s ease-in-out infinite}
+@keyframes hxsw{from{transform:translateX(120%)}to{transform:translateX(-120%)}}
+.hx-motes{position:absolute;inset:0;pointer-events:none}
+.hx-motes i{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:#E6CF98;opacity:.6;animation:hxr linear infinite}
+@keyframes hxr{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-220px);opacity:0}}
+.hx-in{position:relative;display:flex;align-items:center;gap:36px;flex-wrap:wrap;padding-block:40px}
+.hx-star{flex:none;animation:hxg 5s ease-in-out infinite;transform-origin:center}
+@keyframes hxg{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.hx-tx{flex:999 1 380px;display:flex;flex-direction:column;gap:6px}
+.hx-tx p{margin:0}
+.hx-k{font-family:var(--ui);font-size:13px;letter-spacing:1px;color:#D7C49A}
+.hx-v{font-family:'Noto Naskh Arabic',serif;font-weight:600;font-size:clamp(22px,2.6vw,30px);line-height:1.5}
+.hx-v small{font-family:var(--ui);font-weight:400;font-size:14px;color:#D7C49A;margin-inline-start:8px}
+.hx-d{font-size:16px;line-height:1.7;color:#C7C2B8}
+.hx-btn{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid #D7C49A;color:#E6CF98;font-family:var(--ui);font-weight:600;font-size:16px;text-decoration:none;transition:background .2s,color .2s}
+.hx-btn:hover,.hx-btn:focus-visible{background:#E6CF98;color:#17191E}
+.hx-btn svg{width:16px;height:16px}
+@media (max-width:599px){.hx-star{width:56px;height:56px}.hx-btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.hp-lamp .hflame,.hx-sw::after,.hx-star{animation:none}.hx-motes{display:none}}
+
+/* Christmas readings page */
+.xm-list ol{list-style:none;margin:0 auto 80px;padding:0;max-width:760px}
+.xm-list li a{display:flex;align-items:center;gap:16px;padding:20px 4px;border-top:1px solid var(--s-line,#E5DEC9);color:inherit;text-decoration:none}
+.xm-list li:last-child a{border-bottom:1px solid var(--s-line,#E5DEC9)}
+.xm-list small{flex:none;min-width:7.5rem;font-family:var(--ui);font-size:14px;color:var(--s-gold,#9A7632)}
+.xm-list b{flex:1;font-family:var(--ui);font-weight:500;font-size:18px}
+.xm-list a:hover b{color:var(--s-brand,#8C2F1E)}
+.xm-list a svg{width:16px;height:16px;flex:none;opacity:.6}
