@@ -1,0 +1,21 @@
+export default [
+  { r: '1', k: 'mhc', p: 'يرى ماثيو هنري أن قسماً كبيراً من الشركة بين الله وشعبه، ووجه الديانة في الأمة، كان يُحفظ بالأعياد الثلاثة السنوية.', basis: ["Much of the communion between God and his people Israel was kept up, and a face of religion preserved in the nation, by the three yearly feasts"] },
+  { r: '2', k: 'kd', p: 'يرى كايل وديليتش أن «الفصح» هنا لا يعني خروف الفصح وحده، بل ذبائح الفصح عموماً.', basis: ["and includes not only the paschal lamb, but the paschal sacrifices generally"] },
+  { r: '3', k: 'calvin', p: 'يرى كالفن أن الفطير سُمي «خبز المشقة» لكي تعظّم طريقة خلاصهم نعمة الله أكثر.', basis: ["that the manner of their deliverance may the more enhance God’s grace."] },
+  { r: '3', k: 'mhc', p: 'يرى ماثيو هنري أننا نحتفل بذكرى موت المسيح في أوقات معينة لكي نتذكره في كل الأوقات.', basis: ["Thus we celebrate the memorial of Christ's death at certain times, that we may remember it at all times"] },
+  { r: '4', k: 'kd', p: 'يرى كايل وديليتش أن منع الخمير وبقاء اللحم إلى الغد كان لإبعاد كل فساد عن طعام الفصح.', basis: ["in order that all corruption might be kept at a distance from the paschal food."] },
+  { r: '5', k: 'mhc', p: 'يرى ماثيو هنري أن حصر الذبائح في المكان المعين حفظهم من أن يحيدوا عن القاعدة ويُدخلوا اختراعات حمقاء من عندهم.', basis: ["By confining them to the appointed rule, from which they would have been apt to vary, and to introduce foolish inventions of their own"] },
+  { r: '10', k: 'mhc', p: 'يرى ماثيو هنري أنه حيث يزرع الله بوفرة يتوقع أن يحصد بالمثل.', basis: ["Where God sows plentifully he expects to reap accordingly."] },
+  { r: '11', k: 'mhc', p: 'يرى ماثيو هنري أن الفرح المقدس هو قلب التسبيح الشاكر وروحه.', basis: ["Holy joy is the heart and soul of thankful praises"] },
+  { r: '15', k: 'mhc', p: 'يرى ماثيو هنري أن مشيئة الله أن يكون شعبه شعباً فرحاً.', basis: ["It is the will of God that his people should be a cheerful people."] },
+  { r: '16', k: 'gill', p: 'يرى جل أن الشريعة تكررت هنا لأجل ذكر المكان الذي يحضرون فيه.', basis: ["and is repeated here for the sake of mentioning the place where they were to appear"] },
+  { r: '16', k: 'kd', p: 'يرى كايل وديليتش أن الأمة كان عليها أن تُظهر نفسها أمة الرب المقدسة في علاقاتها السياسية كما في عبادتها.', basis: ["Just as in its religious worship the Israelitish nation was to show itself to be the holy nation of Jehovah, so was it in its political relations also."] },
+  { r: '17', k: 'mhc', p: 'يرى ماثيو هنري أن الله لم يكن غير معقول في مطالبه: ليعطِ كل واحد حسب قدرته، ولا يُطلب أكثر.', basis: ["let every man but give as he was able, and no more was expected."] },
+  { r: '18', k: 'calvin', p: 'يرى كالفن أن الحكام، أياً كانت طريقة تعيينهم، خدام الله الضروريون ليُخضعوا الجميع لنير القوانين.', basis: ["let us learn that they are the necessary ministers of God, to confine all men under the yoke of the laws."] },
+  { r: '18', k: 'kd', p: 'يرى كايل وديليتش أن النظام المدني، الشرط الذي لا غنى عنه لثبات الأمم وازدهارها، يقوم على حفظ الحق بضمير.', basis: ["Civil order - that indispensable condition of the stability and prosperity of nations and states - rests upon a conscientious maintenance of right"] },
+  { r: '19', k: 'mhc', p: 'يرى ماثيو هنري أنه من الأفضل ألا يحكم القاضي أبداً من أن يحكم بغير عدل.', basis: ["Better not judge at all than not judge with just judgment"] },
+  { r: '20', k: 'calvin', p: 'يرى كالفن أن التكرار ضروري، لأنه لا شيء أسهل من أن تُغشى عقول الناس بالمحاباة أو البغض.', basis: ["nothing is more likely to happen than that men’s minds should be clouded by favor or hatred."] },
+  { r: '21', k: 'calvin', p: 'يرى كالفن أن المنع كان لئلا يقتربوا من الأمم أكثر من اللازم فيُدخلوا خلطة آثمة في العبادة.', basis: ["lest by too closely approaching the Gentiles, they should introduce a sinful medley."] },
+  { r: '21', k: 'mhc', p: 'يرى ماثيو هنري أن ما هو حق وصالح يحب النور، فلا يحتاج إلى سرية الغابات.', basis: ["that which is true and good desires the light rather"] },
+  { r: '22', k: 'calvin', p: 'يرى كالفن أن النصب الممنوع هو صورة كاذبة لله يضعه فيها الناس أمامهم بهيئة جسدية.', basis: ["a false image of God, in which men set Him before them in bodily form"] }
+];

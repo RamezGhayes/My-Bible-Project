@@ -1,0 +1,21 @@
+export default [
+  { r: '1', k: 'mhc', p: 'يرى ماثيو هنري أن الله أفضل الكائنات، فكل ما يُخدم به يجب أن يكون الأفضل في نوعه.', basis: ["God is the best of beings, and therefore whatsoever he is served with ought to be the best in its kind."] },
+  { r: '2', k: 'mhc', p: 'يرى ماثيو هنري أن الخطايا الأخرى تعدٍّ على الوصية، أما عبادة الأوثان فتعدٍّ على العهد نفسه، وزنى روحي يكسر رباط الزواج.', basis: ["Other sins were transgressions of the command, but this was a transgression of the covenant.", "It was spiritual adultery, which breaks them marriage bond."] },
+  { r: '3', k: 'mhc', p: 'يرى ماثيو هنري أن تأسيس الله وتعيينه يجب أن يكون قاعدتنا وسندنا في عبادته.', basis: ["for in the worship of God his institution and appointment must be our rule and warrant"] },
+  { r: '5', k: 'kd', p: 'يرى كايل وديليتش أن تنفيذ الحكم خارج المدينة كان إعلاناً لإخراج المجرم من الجماعة ومن الشركة مع الله.', basis: ["to indicate the exclusion of the criminal from the congregation, and from fellowship with God."] },
+  { r: '6', k: 'mhc', p: 'يرى ماثيو هنري أنه لا يجوز تحت ستار إكرام الله أن يُظلم إنسان بريء.', basis: ["They must not, under pretence of honouring God, wrong an innocent man."] },
+  { r: '7', k: 'calvin', p: 'يرى كالفن أن إلزام الشهود بالرجم أولاً كان علاجاً ممتازاً للاتهامات الخفيفة: لا تُقبل شهادة من لا تستعد يده لتنفيذ الحكم.', basis: ["This, then, was an excellent remedy for the repression of light accusations, not to admit the testimony of any, whose hand was not prepared to execute the sentence."] },
+  { r: '9', k: 'kd', p: 'يرى كايل وديليتش أن المحكمة العليا لم تكن محكمة استئناف، لأنها لم تحكم بعد حكم المحكمة المحلية.', basis: ["this superior court was not a court of appeal; for it did not adjudicate after the local court had already given a verdict"] },
+  { r: '12', k: 'calvin', p: 'يرى كالفن أن الله لم يخلع نفسه حين عيّن الكهنة، فلم يُعطهم سلطاناً مستبداً.', basis: ["For neither did God dethrone Himself when He appointed them"] },
+  { r: '12', k: 'mhc', p: 'يرى ماثيو هنري أن الاختلاف في الرأي عن ضعف يُعذر ويُحتمل، أما الطغيان فهو المرفوض.', basis: ["To differ in opinion from weakness and infirmity may be excused and must be borne with"] },
+  { r: '14', k: 'mhc', p: 'يرى ماثيو هنري أن من يحكمون غيرهم يجب أن يتذكروا أنهم هم أنفسهم تحت الأمر.', basis: ["those that rule others must themselves remember that they are under command."] },
+  { r: '14', k: 'calvin', p: 'يرى كالفن أن سلطة الملوك وُضعت هنا تحت سلطة الله.', basis: ["In sum, the power of kings is here put beneath that of God"] },
+  { r: '15', k: 'kd', p: 'يرى كايل وديليتش أن المُلك الأرضي في إسرائيل لم يكن مضاداً لحكم الرب ملكاً على شعبه.', basis: ["The earthly kingdom in Israel was not opposed to the theocracy, i.e., to the rule of Jehovah as king over the people of His possession"] },
+  { r: '15', k: 'mhc', p: 'يرى ماثيو هنري أن الملوك نواب الله، فيليق أن يختارهم هو.', basis: ["Kings are God's vicegerents, and therefore it is fit that he should have the choosing of them"] },
+  { r: '16', k: 'calvin', p: 'يرى كالفن أن شهوات الملوك لا تشبع، لأنهم يظنون أن كل شيء مباح لهم، فلذلك حُصرت سلطتهم بحدود.', basis: ["For we know how insatiable are the desires of kings, inasmuch as they imagine that all things are lawful to them."] },
+  { r: '17', k: 'mhc', p: 'يرى ماثيو هنري أن الغنى والكرامة واللذة هي العوائق الثلاثة الكبرى للتقوى.', basis: ["Riches, honours, and pleasures are the three great hindrances of godliness"] },
+  { r: '18', k: 'kd', p: 'يرى كايل وديليتش أن «يكتب» لا تعني الكتابة بيده كما قال فيلو، بل أن تُكتب له.', basis: ["does not involve writing with his own hand (Philo), but simply having it written."] },
+  { r: '19', k: 'calvin', p: 'يرى كالفن أن الله أمر بالقراءة طول الحياة، لأن الملوك عادة يقتنون الكتب للتباهي والأبهة فقط.', basis: ["because kings are usually supplied with books only out of ostentation and pomp"] },
+  { r: '19', k: 'mhc', p: 'يرى ماثيو هنري أنه لا يكفي أن نقتني الكتب المقدسة، بل يجب أن نستعملها كل يوم، وأن تلاميذ المسيح لا يتعلمون أبداً فوق كتابهم المقدس.', basis: ["It is not enough to have Bibles, but we must use them, use them daily", "Christ's scholars never learn above their Bibles"] },
+  { r: '20', k: 'mhc', p: 'يرى ماثيو هنري أننا إذا أورثنا الدين لنسلنا، يورّث الله البركة معه.', basis: ["Entail religion upon posterity, and God will entail a blessing upon it."] }
+];

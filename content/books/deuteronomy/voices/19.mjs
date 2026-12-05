@@ -1,0 +1,15 @@
+export default [
+  { r: '3', k: 'mhc', p: 'يرى ماثيو هنري أن المسيح ليس ملجأ بعيداً نصعد إلى السماء أو ننزل إلى العمق لنجده، بل الكلمة قريبة منا، والمسيح في الكلمة.', basis: ["Thus Christ is not a refuge at a distance, which we must ascend to heaven or go down to the deep for, but the word is nigh us, and Christ in the word"] },
+  { r: '3', k: 'mhc', p: 'يرى ماثيو هنري أن خدام الإنجيل، كالذين كانوا يصلحون طرق الملجأ، عليهم أن يُروا الناس الطريق إلى المسيح.', basis: ["In allusion to this, gospel ministers are to show people the way to Christ"] },
+  { r: '3', k: 'gill', p: 'ينقل جل أن كلمة "ملجأ" كانت تُكتب عند مفترق الطرق حتى لا يتحير الهارب لحظة واحدة في أي طريق يأخذ.', basis: ["at the parting of ways, or where two or more ways met, that he might not be at a loss one moment which way to take"] },
+  { r: '4', k: 'calvin', p: 'يرى كالفن أن الإرادة هي المصدر الوحيد للذنب وسببه، فحيث لا قصد شرير لا جريمة.', basis: ["because the will is the sole source and cause of criminality, and therefore, where there is no malicious feeling, there is no crime."] },
+  { r: '6', k: 'mhc', p: 'يرى ماثيو هنري أن خطايا الجهل تعرّضنا لغضب الله، لكن العون مُعد إن استعملناه بالإيمان والتوبة.', basis: ["Sins of ignorance indeed do expose us to the wrath of God, but there is relief provided, if by faith and repentance we make use of it."] },
+  { r: '9', k: 'kd', p: 'يرى كايل وديليتش أن الظروف التي افترضها موسى لم تحدث أبداً، لأن إسرائيل لم يحفظ الشروط المذكورة.', basis: ["The circumstances supposed by Moses never existed, since the Israelites did not fulfil the conditions laid down in Deu 19:9"] },
+  { r: '11', k: 'kd', p: 'يرى كايل وديليتش أن مدن الملجأ لم تكن ملاذاً للمجرمين المستحقين الموت.', basis: ["the cities of refuge were not to be asyla for criminals who were deserving of death"] },
+  { r: '12', k: 'mhc', p: 'يرى ماثيو هنري أن الذين يهربون إلى المسيح من خطاياهم آمنون فيه، لا الذين يتوقعون أن يحميهم وهم في خطاياهم.', basis: ["Those that flee to Christ from their sins shall be safe in him, but not those that expect to be sheltered by him in their sins."] },
+  { r: '14', k: 'kd', p: 'ينقل كايل وديليتش أن الملك الذي تُسند به الحياة يشارك في قداسة الحياة نفسها.', basis: ["because property by which life is supported participates in the sacredness of life itself"] },
+  { r: '14', k: 'calvin', p: 'يرى كالفن أن اللصوص ليسوا فقط من يأخذون مال قريبهم، بل أيضاً من يستولون ظلماً على أرضه.', basis: ["but also those who unjustly possess themselves of his land."] },
+  { r: '14', k: 'mhc', p: 'يرى ماثيو هنري أنه لو قنع كل إنسان بنصيبه وكان عادلاً مع جيرانه، لما نُقل تخم.', basis: ["Let every man be content with his own lot, and just to his neighbours, and then we shall have no land-marks removed."] },
+  { r: '19', k: 'calvin', p: 'يرى كالفن أن شهود الزور والقتلة في الموضع نفسه أمام الله.', basis: ["Whence it appears that false-witnesses and murderers stand in the same light before God."] },
+  { r: '21', k: 'mhc', p: 'يرى ماثيو هنري أنه لا أحد يحتاج أن يكون أرحم من الله.', basis: ["No man needs to be more merciful than God."] }
+];

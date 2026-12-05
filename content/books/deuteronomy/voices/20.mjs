@@ -1,0 +1,18 @@
+export default [
+  { r: '1', k: 'kd', p: 'يرى كايل وديليتش أن الشريعة توصي شعب الله أن يحافظ قدر الإمكان على حياة جنوده وحياة أعدائه أيضاً.', basis: ["enjoin it as a duty upon the people of God to spare as much as possible the lives of their own soldiers and also of their enemies."] },
+  { r: '1', k: 'mhc', p: 'يرى ماثيو هنري أن نظام الحرب هنا ليس فيه قسوة كقوانين الحرب المعتادة، بل غرضه كله تشجيع الجنود.', basis: ["the discipline of war here prescribed is so far from having any thing in it harsh or severe, as is usual in martial law, that the intent of the whole is, on the contrary, to encourage the soldiers"] },
+  { r: '1', k: 'calvin', p: 'يستنتج كالفن أن عبادة الله لا يجب أن تُهمل أبداً في الحكم المدني والأرضي.', basis: ["Whence we gather that the worship of God should be by no means passed over in civil and earthly government"] },
+  { r: '2', k: 'mhc', p: 'يرى ماثيو هنري أن أفضل التشجيع يأتي من الوعود الثمينة لصلاة الإيمان.', basis: ["For the best encouragements arise from the precious promises made to the prayer of faith."] },
+  { r: '4', k: 'mhc', p: 'يرى ماثيو هنري أن من معهم الله لا سبب لهم ليخافوا.', basis: ["Those have no reason to fear that have God with them."] },
+  { r: '6', k: 'mhc', p: 'يرى ماثيو هنري كم الله متساهل مع شعبه في الأمور البريئة، وكم هو بعيد عن أن يكون سيداً قاسياً.', basis: ["See how indulgent God is to his people in innocent things, and how far from being a hard Master."] },
+  { r: '7', k: 'kd', p: 'يرى كايل وديليتش أن غرض الإعفاءات ألا يُحرم أحد من شعب العهد من التمتع بخيرات الحياة التي أعطاها الرب.', basis: ["but rather to avoid depriving any member of the covenant nation of his enjoyment of the good things of this life bestowed upon him by the Lord."] },
+  { r: '8', k: 'mhc', p: 'يرى ماثيو هنري أن الخوف معدٍ، وفي الجيش له عواقب مهلكة.', basis: ["Fear is catching, and in an army is of most pernicious consequence."] },
+  { r: '10', k: 'calvin', p: 'يرى كالفن أن الله يعلّم هنا أنه حتى في الحروب الشرعية يجب كبح القسوة والامتناع عن سفك الدم قدر الإمكان، ومن هنا نعرف كم يكره سفك دم الإنسان.', basis: ["He now teaches that, even in lawful wars, cruelty is to be repressed, and bloodshed to be abstained from as much as possible.", "we may hence infer how greatly displeasing to Him is human bloodshed."] },
+  { r: '10', k: 'mhc', p: 'يرى ماثيو هنري أنه حتى في التعامل مع أسوأ الأعداء يجب حفظ قوانين العدل والشرف.', basis: ["In dealing with the worst of enemies, the laws of justice and honour must be observed"] },
+  { r: '11', k: 'kd', p: 'يرى كايل وديليتش أن المسلحين في المدينة المسالمة لا يُقتلون، لأن إسرائيل لا يسفك الدم دون ضرورة.', basis: ["for Israel was not to shed blood unnecessarily."] },
+  { r: '11', k: 'mhc', p: 'يرى ماثيو هنري أنه يجب أن نكون للسلام، مهما كان غيرنا للحرب.', basis: ["We must be for peace, whoever are for war."] },
+  { r: '16', k: 'calvin', p: 'يرى كالفن أن الله لم يسلّح اليهود فقط لمحاربة الكنعانيين، بل جعلهم خدام انتقامه ومنفذيه.', basis: ["but had appointed them to be the ministers and executioners of His vengeance."] },
+  { r: '18', k: 'mhc', p: 'يرى ماثيو هنري أن العبادات الغريبة تفتح الباب لآلهة غريبة.', basis: ["Strange worships open the door to strange deities."] },
+  { r: '19', k: 'mhc', p: 'يرى ماثيو هنري أن الله صديق للإنسان أفضل من الإنسان لنفسه، وأن غضب الحرب يجب أن يُضبط دائماً بالعقل.', basis: ["God is a better friend to man than man is to himself", "Military rage must always be checked and ruled with reason."] },
+  { r: '19', k: 'kd', p: 'يرى كايل وديليتش أن المعنى: تستطيع أن تقهر الناس، لكن لا الأشجار التي تعطيك الطعام.', basis: ["thou mayest suppress and destroy the men, but not the trees which supply thee with food."] }
+];

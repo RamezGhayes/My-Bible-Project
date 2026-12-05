@@ -1,0 +1,17 @@
+export default [
+  { r: '1', k: 'kd', p: 'يرى كايل وديليتش أن النعمة لا تهدم الطبيعة بل تقدسها وتحولها، وأن هذه الشريعة كانت من شرائع فترة الطفولة.', basis: ["Nature is not destroyed by grace, but sanctified and transformed.", "This law, however, was one of the ordinances intended for the period of infancy"] },
+  { r: '3', k: 'kd', p: 'يرى كايل وديليتش أن العموني والموآبي مُنعوا بسبب العداوة التي أظهروها لتأسيس ملكوت الله.', basis: ["but on account of the hostility they had manifested to the establishment of the kingdom of God."] },
+  { r: '3', k: 'calvin', p: 'يرى كالفن أنها كانت وحشية لا تُغتفر أن يهاجموا من عرضوا عليهم السلام طوعاً.', basis: ["It was, then, inexcusable barbarity in them to make a violent attack upon those who had voluntarily offered them peace"] },
+  { r: '4', k: 'mhc', p: 'يرى ماثيو هنري أن الله سيحاسب لا من يقاومون شعبه فقط، بل من لا يساعدونه حين يقدرون.', basis: ["God will certainly reckon, not only with those that oppose his people, but with those that do not help and further them, when it is in the power of their hand to do it."] },
+  { r: '7', k: 'mhc', p: 'يرى ماثيو هنري أن قسوة الأقرباء يجب أن تُغفر أولاً بسبب القرابة نفسها.', basis: ["The unkindness of near relations, though by many worst taken, yet should with us, for that reason, because of the relation, be first forgiven."] },
+  { r: '9', k: 'mhc', p: 'يرى ماثيو هنري أن الخطية تُضعف الشجاعة والذنب يجعل الناس جبناء، وأن أوقات الحرب يجب أن تكون أوقات إصلاح.', basis: ["sin takes off the edge of valour; guilt makes men cowards.", "Times of war should be times of reformation"] },
+  { r: '14', k: 'kd', p: 'يرى كايل وديليتش أن عدم الوقار في إهمال النظافة يسيء إلى الرب ويطرده من المحلة.', basis: ["the want of reverence, which the people would display through not removing it, would offend the Lord and drive Him out of the camp of Israel."] },
+  { r: '14', k: 'mhc', p: 'يرى ماثيو هنري أنه إن كان يجب هذا الحرص على نظافة الجسد، فكم بالحري على نظافة الذهن.', basis: ["if there must be this care taken to preserve the body clean and sweet, much more should we be solicitous to keep the mind so."] },
+  { r: '15', k: 'calvin', p: 'يرى كالفن أن شريعة العبد الهارب تميل إلى الإنسانية واللطف، لكنها لا تبدو له عادلة تماماً.', basis: ["Although this Law has a tendency to humanity and kindness, it still does not appear to be altogether just."] },
+  { r: '16', k: 'mhc', p: 'يرى ماثيو هنري أن المهتدين إلى الحق يجب أن يُعاملوا برقة خاصة لئلا يُجربوا بالرجوع.', basis: ["Proselytes and converts to the truth should be treated with particular tenderness, that they may have no temptation to return."] },
+  { r: '18', k: 'mhc', p: 'يرى ماثيو هنري أننا لا نقدر أن نكرم الله بأموالنا إلا إن اكتسبناها بأمانة وشرف.', basis: ["we cannot honour God with our substance unless it be honestly and honourably come by."] },
+  { r: '19', k: 'calvin', p: 'يرى كالفن أن السخاء جزء من البر.', basis: ["for liberality is a part of righteousness"] },
+  { r: '21', k: 'calvin', p: 'يرى كالفن أن الوعد لله نوع من القسم.', basis: ["to promise anything to God is a kind of swearing."] },
+  { r: '22', k: 'mhc', p: 'ينقل ماثيو هنري أن الله يريد الناس أن يكونوا مرتاحين في خدمته، وتقدماتهم كلها حرة فرحة.', basis: ["God would have men to be easy in his service, and all their offerings to be free and cheerful."] },
+  { r: '25', k: 'mhc', p: 'يرى ماثيو هنري أن الشريعة تمنعنا من إساءة استعمال لطف أصدقائنا، فلا نأخذ ذراعاً ممن يعطينا شبراً.', basis: ["we must not draw an ell from those that give but an inch."] }
+];
