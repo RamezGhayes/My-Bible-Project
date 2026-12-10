@@ -147,3 +147,23 @@ body.home .h3f{display:none}
 .dh .dh1{font-family:var(--nas);font-weight:700;font-size:29px;line-height:1.4;margin:6px 0 4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .v.sel3,.v.sel1,.v.sel2{animation:b13glow 1.2s ease-out}
+/* v13 tabernacle: to-scale plan, walking marker, elevations */
+.b13-tab{margin:0 0 24px;background:#EFE7D4;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tplan.b13t{width:100% !important;max-width:none !important;height:auto !important;max-height:none !important;display:block;border-radius:14px}
+.b13-tab figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:13px;color:#5E5A50}.b13-tab .b13-btn{min-height:44px;padding:0 20px;font-size:15px}
+.b13-dim{stroke:#9C8C6E;fill:#6E604F;font:12px var(--ui);text-anchor:middle}.b13-dim text{stroke:none}
+.b13-zl{font:12px var(--ui);fill:#4A463D;text-anchor:middle}.b13-zl.s{text-anchor:end}.b13-zl path,.b13-zl rect{fill:#15171F;stroke:#4A463D}.b13-zl rect.w{fill:#FFFDF8;stroke:#15171F}
+.b13t .it{cursor:pointer}.b13-pin{fill:#FFFDF8;stroke:#15171F;stroke-width:1.2}.b13-pn{font:700 12px var(--ui);text-anchor:middle;fill:#15171F}
+.b13t .it.on .b13-pin{fill:#15171F}.b13t .it.on .b13-pn{fill:#FFFDF8}.b13t .it:focus-visible .b13-pin{stroke:#A9823A;stroke-width:3}
+.b13-walk{transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+.b13-vt,.b13-vb{transition:transform 1.4s cubic-bezier(.4,.1,.2,1)}.b13-tab.torn .b13-vt{transform:translateY(-40px)}.b13-tab.torn .b13-vb{transform:translateY(40px)}
+.b13-el{display:block;width:100%;height:auto;border-radius:14px;margin:12px 0}
+@keyframes b13fl{0%{transform:scaleY(.82) skewX(-3deg)}100%{transform:scaleY(1.12) skewX(3deg)}}@keyframes b13sm{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(-46px);opacity:0}}
+@keyframes b13tr{from{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes b13pl{to{transform:translateX(-16px)}}@keyframes b13pr{to{transform:translateX(16px)}}@keyframes b13sh{0%,100%{opacity:.5}50%{opacity:1}}
+.b13-fl{transform-box:fill-box;transform-origin:50% 100%;animation:b13fl .7s ease-in-out infinite alternate}.b13-sm{animation:b13sm 3.2s ease-out infinite}
+.b13-tear{transform-box:fill-box;transform-origin:50% 0;animation:b13tr 1.4s .4s ease-in both}.b13-hl{animation:b13pl 1.2s 1.8s ease-out forwards}.b13-hr{animation:b13pr 1.2s 1.8s ease-out forwards}
+.b13-glo{animation:b13sh 3s ease-in-out infinite}.b13-wat{animation:b13sh 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.b13-walk,.b13-vt,.b13-vb{transition:none}.b13-fl,.b13-sm,.b13-glo,.b13-wat{animation:none}}
+.tst3:has(.b13t){display:block !important}.tst3:has(.b13t) .tlay{position:static;grid-column:auto;grid-row:auto}.tst3:has(.b13t) .tmap{display:block;padding:0;border:0;background:none}
+.tst3:has(.b13t) .tpanels{max-width:760px;margin:0 auto;width:100%}
+

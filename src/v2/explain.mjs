@@ -2,6 +2,7 @@
 // with diagrams rather than text alone. Data lives in content/explain/*.mjs.
 import { esc, md, ar, refLabel, refHref, verseText, bookById, chapterHref } from '../lib.mjs';
 import { IC, header } from './ui.mjs';
+import { tabPlan, elevation } from './tabplan.mjs';
 import plagues from '../../content/explain/plagues.mjs';
 import tabernacle from '../../content/explain/tabernacle.mjs';
 import offerings from '../../content/explain/offerings.mjs';
@@ -242,19 +243,10 @@ function tabernaclePage(x, depth) {
     ? `<circle cx="${s.x}" cy="${s.y}" r="${s.w / 2 + 0.6}" fill="${s.color}"/>`
     : `<rect x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" rx=".3" fill="${s.color}"/>`;
   const num = (s, i) => { const cx = s.round ? s.x : s.x + s.w / 2, cy = s.round ? s.y : s.y + s.h / 2; const off = s.id === 'veil' ? [8, 0] : s.id === 'gate' ? [0, -4] : s.id === 'table' ? [4, 0] : s.id === 'lamp' ? [-4, 0] : s.id === 'incense' ? [3.2, 0] : s.id === 'ark' ? [0, 3.6] : [s.w / 2 + 3.2, 0]; return `<g class="pn"><circle cx="${cx + off[0]}" cy="${cy + off[1]}" r="2.1"/><text x="${cx + off[0]}" y="${cy + off[1] + 0.75}">${ar(i + 1)}</text></g>`; };
-  const plan = `<svg class="tplan" viewBox="-6 -8 62 116" role="img" aria-label="مخطط المسكن من أعلى">
-<defs><pattern id="sand" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".25" fill="#D9CDB5"/></pattern></defs>
-<rect x="0" y="0" width="50" height="100" fill="#F6F1E6"/><rect x="0" y="0" width="50" height="100" fill="url(#sand)"/>
-<rect x="0" y="0" width="50" height="100" fill="none" stroke="#C9BFAE" stroke-width=".7" stroke-dasharray="1.6 .8"/>
-<path d="M25 96 V44" stroke="#B39459" stroke-width=".55" stroke-dasharray="1.2 1" fill="none"/><path d="M25 40 V22" stroke="#B39459" stroke-width=".55" stroke-dasharray="1.2 1" fill="none" opacity=".6"/>
-<rect x="20" y="10" width="10" height="30" fill="#EADFC6" stroke="#B39459" stroke-width=".4"/>
-<rect x="20" y="10" width="10" height="10" fill="#D9C79A"/>
-<text class="zl" x="25" y="8.4">قدس الأقداس</text><text class="zl" x="25" y="38.3">القدس</text><text class="zl" x="9" y="86">الدار</text>
-<text class="dir" x="25" y="-3.5">الغرب</text><text class="dir" x="25" y="106">الشرق</text>
-${S.map((s, i) => `<g class="it" data-it="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">${shape(s, i)}<rect x="${(s.round ? s.x - 4 : s.x - 2)}" y="${(s.round ? s.y - 4 : s.y - 2)}" width="${(s.round ? 8 : s.w + 4)}" height="${(s.round ? 8 : s.h + 4)}" fill="transparent"/>${num(s, i)}</g>`).join('')}
-</svg>`;
+  const plan = tabPlan(S);
   const panel = (s, i) => `<article class="tpanel" id="it-${s.id}" data-panel="${s.id}" style="--c:${s.color};--k:${s.ink}"${i ? ' hidden' : ''}>
 <div class="tp-h"><span class="tp-ic">${glyph(s.icon, 44)}</span><span><small>الخطوة ${ar(i + 1)} من ${ar(S.length)} · ${esc(x.zones[s.zone].t)}</small><b>${esc(s.name)}</b><em>${esc(s.mat)} · ${r(s.ref)}</em></span></div>
+${elevation(s)}
 <blockquote>${vq(s.key)}<small>${refLabel(s.key)}</small></blockquote>
 <div class="xc-sec"><small>ما هو؟</small><p>${md(s.what)}</p></div>
 <div class="xc-sec"><small>ماذا علّم إسرائيل؟</small><p>${md(s.teach)}</p></div>
