@@ -146,3 +146,4 @@ body.home .h3f{display:none}
 .sh h1.t{margin:0;font-family:var(--ui);font-weight:600;font-size:16px}
 .dh .dh1{font-family:var(--nas);font-weight:700;font-size:29px;line-height:1.4;margin:6px 0 4px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.v.sel3,.v.sel1,.v.sel2{animation:b13glow 1.2s ease-out}
