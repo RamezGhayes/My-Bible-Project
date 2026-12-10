@@ -42,7 +42,7 @@ for (const p of P) {
   if (/^ال/.test(name) && !/^الإسكندر$/.test(name)) { const bare = name.replace(/^ال/, ''); if (own.some((r) => inVerse(bare, r))) { name = bare; hit = own.filter((r) => inVerse(bare, r)).length || hit; } else { dropped.push([p.id, `only «${name}» (a clan or a description) in its verses`]); continue; } }
   if (!FIX[p.id] && own.length && hit / own.length < 0.5) { dropped.push([p.id, `«${name}» in ${hit}/${own.length} of its verses`]); continue; }
   const alt = [...new Set(forms.slice(1).filter((x) => x.a.sim >= 0.6 && (x.f.refs.length >= 2 || forms.length === 1)).map((x) => x.a.surface))].filter((s) => norm(s) !== norm(name));
-  out.push({ id: p.id, n: name, alt, g: p.type.startsWith('F') ? 'f' : 'm', fa: p.father, mo: p.mother, sib: p.sib, part: p.part, kids: p.kids, refs: p.refs.filter((r) => V.has(r)) });
+  out.push({ id: p.id, n: name, alt, g: p.type.startsWith('F') ? 'f' : 'm', d: String(p.desc || '').trim(), tr: String(p.tribe || '').replace(/^>/, '').trim(), fa: p.father, mo: p.mother, sib: p.sib, part: p.part, kids: p.kids, refs: p.refs.filter((r) => V.has(r)) });
 }
 const ids = new Set(out.map((x) => x.id));
 for (const x of out) for (const k of ['fa', 'mo']) if (x[k] && !ids.has(x[k])) x[k] = '';

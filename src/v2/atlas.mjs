@@ -7,6 +7,7 @@
 //   together  two people named in the same verse (verses that name six people or fewer)
 // Nothing here is typed from memory: names, roles and events come from the studies, the profiles and the two files above.
 import { ar } from '../lib.mjs';
+import { bioOf } from './atlas-bio.mjs';
 
 export const ERAS = [
   ['البدايات', 'تك 1–10'], ['الآباء', 'تك 11–50، أيوب'], ['مصر والخروج', 'خر – تث'], ['الأرض والقضاة', 'يش – را'],
@@ -150,7 +151,7 @@ export function atlasData({ names, list, hasPage, imgOf, hrefOf, treeLinks, rela
 export function atlasLayout(D) {
   const cols = ERAS.map(() => []);
   for (const n of D.N.values()) cols[n.era].push(n);
-  const SP = 34; // room per person
+  const SP = 44; // room per person (more room, fewer names on top of each other)
   const R = cols.map((c) => Math.max(260, Math.sqrt(c.length) * SP * 0.62 + 80));
   // centres: right to left, alternating above and below a middle line, close enough to read as one sky
   const cx = [], cy = []; let x = 0;
@@ -165,7 +166,7 @@ export function atlasLayout(D) {
     const e = eras[ci];
     c.sort((a, b) => (a.tier - b.tier) || (b.c - a.c) || (a.ord - b.ord));
     c.forEach((n, i) => { const rr = Math.sqrt((i + 0.5) / c.length) * (e.r - 40), t = i * GA; n.x = n.christ ? e.cx : e.cx + Math.cos(t) * rr; n.y = n.christ ? e.cy : e.cy + Math.sin(t) * rr; });
-    const minD = n2 => (n2.tier <= 1 ? 46 : n2.tier === 2 ? 30 : 22);
+    const minD = n2 => (n2.tier <= 1 ? 62 : n2.tier === 2 ? 40 : 28);
     for (let it = 0, t = 18; it < 160; it++, t *= 0.982) {
       const cell = 60, grid = new Map(), key = (a, b) => a + ':' + b;
       for (const n of c) { n.dx = 0; n.dy = 0; const g = key(Math.floor(n.x / cell), Math.floor(n.y / cell)); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(n); }
@@ -189,7 +190,7 @@ export function atlasFiles(D, Lay, { verseText, refLabel, refHref, books }) {
   const chHref = (r) => { const [b, c, v] = r.split('.'); return `book/${bk.get(b).slug}/${c}.html${v ? '#v' + v : ''}`; };
   const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s);
   const short = (s, n = 160) => clip(String(s || '').split(/(?<=[.؟!])\s/)[0], n);
-  const nodes = ids.map((id) => { const n = D.N.get(id); return [id, n.label, n.era, n.tier, Math.round(n.x), Math.round(n.y), n.img || '', n.h || '', n.prof ? n.prof.role : '', n.c || (n.apps || []).length, n.g === 'f' ? 1 : 0]; });
+  const nodes = ids.map((id) => { const n = D.N.get(id); return [id, n.label, n.era, n.tier, Math.round(n.x), Math.round(n.y), n.img || '', n.h || '', n.prof ? n.prof.role : n.fam ? bioOf(n.fam).split('، ')[0] : '', n.c || (n.apps || []).length, n.g === 'f' ? 1 : 0, n.refs[0] ? refLabel(n.refs[0]) : '']; });
   const links = D.L.map((o) => [ix.get(o.a), ix.get(o.b), o.k, o.s, o.ref ? refLabel(o.ref) : '', o.ref ? refHref(o.ref, 0) : '']);
   const data = { n: nodes, l: links, eras: Lay.eras.map((e) => [e.name, e.books, e.cx, e.cy, e.r, e.count]), W: Lay.W, H: Lay.H, al: Object.fromEntries(D.alias) };
   const per = new Map();
@@ -213,7 +214,12 @@ export function atlasFiles(D, Lay, { verseText, refLabel, refHref, books }) {
     if (!n.refs.length && n.apps) for (const a of n.apps) chs.set(a.b.id + '.' + a.n, 1);
     const read = [...chs].sort((a, b) => b[1] - a[1]).slice(0, 12).sort((a, b) => ids.indexOf(a) - ids.indexOf(b)).map(([c]) => [chLabel(c), chHref(c)]);
     const tog = [...(D.tog.get(id) || new Map())].sort((a, b) => b[1].length - a[1].length).slice(0, 40).map(([o, rs]) => [ix.get(o), rs.slice(0, 6).map((r) => [refLabel(r), refHref(r, 0)]), rs.length]);
-    per.set(id, { sum, fam: fam.join('. ') + (fam.length ? '.' : ''), count, ev, read, tog });
+    // where the person appears: each book, how many verses, a link to the first chapter there
+    const byBook = new Map(); for (const r of n.refs) { const b = r.split('.')[0]; if (!byBook.has(b)) byBook.set(b, [0, r]); byBook.get(b)[0]++; }
+    const where = [...byBook].map(([b, [k, r]]) => [bk.get(b).name.replace(/^(سفر|إنجيل|رسالة) /, ''), k, chHref(r)]);
+    if (!where.length && n.apps) for (const a of n.apps) if (!where.find((w) => w[0] === a.b.name.replace(/^(سفر|إنجيل|رسالة) /, ''))) where.push([a.b.name.replace(/^(سفر|إنجيل|رسالة) /, ''), 0, `book/${a.b.slug}/${a.n}.html`]);
+    const first = n.refs[0] ? [refLabel(n.refs[0]), chHref(n.refs[0]), clip(verseText(n.refs[0]).replace(/[«»]/g, ''), 260)] : null;
+    per.set(id, { sum, bio: F ? bioOf(F) : '', fam: fam.join('. ') + (fam.length ? '.' : ''), count, first, where, ev, read, tog });
   }
   return { data, per };
 }
@@ -223,6 +229,7 @@ export function atlasBody(D, u = '') {
   return `<div class="at" id="at" data-u="${u}">
 <header class="at-top"><div class="at-tt"><h1>أطلس الشخصيات</h1><small>${ar(people)} شخصية مسمّاة في الكتاب · ${ar(fam)} صلة بآياتها</small></div>
 <label class="at-q"><span class="vh">ابحث عن شخص</span><input type="search" placeholder="ابحث: داود، راعوث، بطرس…" autocomplete="off" aria-controls="at-hits"><div class="at-hits" id="at-hits" role="listbox" hidden></div></label>
+<div class="at-tools" role="group" aria-label="العرض"><button type="button" data-ts="-1" aria-label="تصغير الخط">أ−</button><button type="button" data-ts="1" aria-label="تكبير الخط">أ+</button><button type="button" data-all aria-pressed="false">كل الأسماء</button></div>
 <div class="at-kinds" role="group" aria-label="نوع الصلة">${[['f', 'العائلة'], ['m', 'زواج'], ['t', 'معلّم وتلميذ'], ['c', 'مواجهة'], ['e', 'حدث جمعهما'], ['v', 'في آية واحدة']].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="true"><i class="k-${k}"></i>${t}</button>`).join('')}</div></header>
 <div class="at-stage" tabindex="0" aria-label="الخريطة: اسحب للتحرك، واستخدم + و − للتكبير">
 <div class="at-pills"></div>
