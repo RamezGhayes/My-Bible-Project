@@ -4,6 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { ROOT, books, bookById, bible, ar, esc, parseRef, refLabel, refHref, verseText, normalize, shortName, chapterHref } from '../lib.mjs';
 import { IC } from './ui.mjs';
+import { overviewStrip } from './v13pages.mjs';
 import { buildEpisodes, EPISODES, EP_PARTS, TOTAL, seriesStrip } from './episodes.mjs';
 import { buildBooksAtlas, GROUP_COLOR, prophetsChart, roadMap } from './booksatlas.mjs';
 
@@ -99,11 +100,12 @@ export async function buildOverview({ write, page, people = [], mapPlate = null 
   buildEpisodes({ write, page, related: relFor, people, mapPlate });
   const epCard = (E) => `<a class="ovx-ep" href="overview/ep-${E.n}.html" data-ep="${E.n}"><em>${ar(E.n)}</em><span><b>${esc(E.title)}</b><small>${ar(E.mins)} دقيقة</small></span><span class="ok" aria-hidden="true">${IC.check}</span></a>`;
   write('overview.html', page({ title: 'نظرة عامة على الكتاب المقدس', depth: 0, nav: 'overview', cls: 'v3 v5hub ovx', head: '<link rel="stylesheet" href="assets/episodes.css">', body: `<section class="ovx-hero"><div class="in">
-<a class="back5" href="bible.html"><span aria-hidden="true">→</span> الكتاب المقدس</a>
+<a class="back5" href="explore.html"><span aria-hidden="true">→</span> استكشف</a>
 <span class="ey">سلسلة دراسية · ${ar(TOTAL)} درساً</span>
 <h1>نظرة عامة على الكتاب المقدس</h1><p>الكتاب كله في ${ar(TOTAL)} درساً متتابعاً، في ${ar(EP_PARTS.length)} أجزاء: من معنى النظرة العامة، إلى العصور والشخصيات والخرائط والأنبياء، ثم حياة المسيح والكنيسة الأولى.</p>
 <div class="ovx-go"><a class="ovx-cta" href="overview/ep-1.html" data-ep-next><span data-ep-next-l>ابدأ من الدرس الأول</span>${IC.chev}</a><span class="ovx-prog" hidden><i><i></i></i><small data-ep-prog></small></span></div>
 </div></section>
+${overviewStrip(EP_PARTS, EPISODES)}
 <div class="ovx-w">
 <nav class="ovx-toc" aria-label="الأجزاء">${EP_PARTS.map((P, k) => `<a href="#part-${P[0]}" style="--c:${P[4]}"><em>${ar(k + 1)}</em>${esc(P[2])}</a>`).join('')}</nav>
 <div class="ovx-parts">

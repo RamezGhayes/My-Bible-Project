@@ -159,3 +159,20 @@ ${ids.map(one).join('')}
 <script>(function(){var s=document.currentScript.parentNode;[].forEach.call(s.querySelectorAll('[data-thread-tab]'),function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-thread-tab');[].forEach.call(s.querySelectorAll('[data-thread-tab]'),function(o){o.setAttribute('aria-selected',o===b?'true':'false')});[].forEach.call(s.querySelectorAll('[data-thread]'),function(w){var on=w.getAttribute('data-thread')===id;w.hidden=!on;if(on){var p=w.querySelector('.b13-thp');p.style.animation='none';void p.getBoundingClientRect();p.style.animation=''}})})})})();</script>
 </section>`;
 }
+
+// Overview: the 74 lessons as one strip (a bar per lesson, coloured by part); pick a part to open its lessons.
+export function overviewStrip(PARTS, EPISODES) {
+  let k = 0;
+  const groups = PARTS.map(([a, b, t, sub, c], i) => {
+    const ticks = [];
+    for (let n = a; n <= b; n++, k++) ticks.push(`<i style="height:${46 + ((k * 37) % 50)}%;animation-delay:${k * 18}ms" data-ep="${n}"></i>`);
+    return `<button type="button" class="b13-ovg" style="--c:${c};flex:${b - a + 1}" data-ovp="${i}" aria-pressed="${i ? 'false' : 'true'}" aria-label="الجزء ${ar(i + 1)}: ${esc(t)}">${ticks.join('')}</button>`;
+  }).join('');
+  const details = PARTS.map(([a, b, t, sub, c], i) => {
+    const eps = EPISODES.filter((e) => e.n >= a && e.n <= b);
+    return `<div class="b13-ovd" data-ovd="${i}"${i ? ' hidden' : ''}><div class="b13-ovc" style="--c:${c}"><span class="n">${ar(i + 1)}</span><small>الجزء ${ar(i + 1)} من ${ar(PARTS.length)} · الدروس ${ar(a)}${b > a ? '–' + ar(b) : ''}</small><b>${esc(t)}</b><span>${esc(sub)}</span><a class="b13-btn" href="overview/ep-${a}.html">ابدأ هذا الجزء</a></div>
+<ol class="b13-ovl">${eps.map((e) => `<li><a href="overview/ep-${e.n}.html" data-ep="${e.n}"><em>${ar(e.n)}</em><b>${esc(e.title)}</b><small>${ar(e.mins)} دقيقة</small></a></li>`).join('')}</ol></div>`;
+  }).join('');
+  return `<section class="b13-ov" aria-labelledby="b13O"><div class="b13-ovs"><p id="b13O"><b>خط السلسلة</b> · كل خط درس، واللون جزؤه. اضغط جزءاً لتفتحه.</p><div class="b13-ovr">${groups}</div></div>${details}
+<script>(function(){var s=document.currentScript.parentNode;[].forEach.call(s.querySelectorAll('[data-ovp]'),function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-ovp');[].forEach.call(s.querySelectorAll('[data-ovp]'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});[].forEach.call(s.querySelectorAll('[data-ovd]'),function(d){d.hidden=d.getAttribute('data-ovd')!==i})})})})();</script></section>`;
+}
