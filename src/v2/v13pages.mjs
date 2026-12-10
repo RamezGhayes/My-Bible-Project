@@ -66,32 +66,89 @@ export function homeSections({ books, EPT, people }) {
 const F = () => Object.assign({ name: '[اسمك]', line: '[جملة واحدة عنك ولماذا بدأت هذا العمل.]', role: '[دورك: مؤسس ومحرر]', city: '[مدينتك]', church: '[كنيستك أو خلفيتك]', photo: '', story: ['[الفقرة الأولى: اللحظة أو الحاجة التي جعلتك تبدأ.]', '[الفقرة الثانية: ما الذي ينقص المحتوى العربي، وكيف يحاول الموقع أن يسدّه.]', '[الفقرة الثالثة: ما الذي تتمنى أن يحدث في حياة من يقرأ هنا.]'], motive: '[جملة واحدة تلخّص دافعك]', verseRef: '', contact: '', social: '' }, config.founder || {});
 const founderPic = (s) => { const f = F(); return f.photo ? `<img class="b13-pic" src="assets/${esc(f.photo)}" alt="${esc(f.name)}" width="${s}" height="${s}">` : `<span class="b13-pic" aria-hidden="true">${BRAND}</span>`; };
 
-export function visionBody() {
+export function visionBody(S) {
+  // Every figure on this page is counted from the content at build time (src/build.mjs), so it is always current.
+  const A = ar, pc = (x, y) => (y ? Math.round((x / y) * 100) : 0);
+  const [otC, otDv, otDp, otV] = S.T.ot, [ntC, ntDv, ntDp, ntV] = S.T.nt;
+  const allC = otC + ntC, allDv = otDv + ntDv, allDp = otDp + ntDp, allV = otV + ntV;
   const values = [
-    ['الكلمة أولاً', 'نبدأ دائماً بالنص كما هو، ونربطه بشواهده. المنهج: اقرأ، لاحظ، افهم، طبّق.'],
-    ['المسيح في المركز', 'نقرأ كل أصحاح في ضوء القصة كلها، ونسأل: كيف يشير هذا النص إلى المسيح؟'],
-    ['الوضوح قبل كل شيء', 'عربية بسيطة، وكلمات صعبة مشروحة، وخطوة صغيرة كل يوم. لا تحتاج أن تعرف كل شيء لتبدأ.'],
-    ['الأمانة للمصادر', 'نعرض أقوال المفسرين عبر العصور بأمانة، مع اسم صاحب كل رأي ومصدره، ونميّز بين الثابت والمختلف فيه.'],
+    ['الكلمة أولاً', 'نبدأ دائماً بالنص كما هو، ونربطه بشواهده. المنهج في كل أصحاح: اقرأ، لاحظ، افهم، طبّق.'],
+    ['المسيح في المركز', 'نقرأ كل أصحاح في ضوء القصة كلها، ونسأل: كيف يشير هذا النص إلى المسيح وعمله؟'],
+    ['الوضوح قبل كل شيء', 'فصحى مبسّطة دافئة، وكلمات فاندايك الصعبة مشروحة في القاموس، وخطوة صغيرة كل يوم.'],
+    ['الأمانة للمصادر', 'لا ننسب لأحد رأياً ليس في نص كلامه، ونعرض الرأي المخالف بحجته، مع اسم صاحبه ومصدره.'],
     ['مجاناً للجميع', 'لا إعلانات، ولا محتوى مدفوع، ولا بيع لبياناتك. الكلمة عطية، ونقدّمها كذلك.']
   ];
-  const promises = [['بلا إعلانات', 'لن ترى إعلاناً واحداً، الآن أو لاحقاً.'], ['كل رأي بمصدره', 'تعرف دائماً من قال ماذا، وأين.'], ['خصوصيتك محفوظة', 'ملاحظاتك لك وحدك، والحساب اختياري.'], ['نص عام ومفتوح', `${esc(config.bibleVersion)}.`]];
-  return `<section class="b13-sec b13-c"><div class="b13-w">
+  const bar = (lab, x, y, note) => `<div class="b13-pg"><div class="t"><b>${lab}</b><span>${A(x)} من ${A(y)}${note ? ` · ${note}` : ''}</span></div><div class="b" role="img" aria-label="${A(pc(x, y))}٪"><i style="--w:${pc(x, y)}%"></i></div></div>`;
+  const steps = [
+    ['النص', `ترجمة فاندايك (${A(1865)})، محفوظة كاملة داخل الموقع. كل آية تظهر في الموقع تُقرأ من هذا النص نفسه، ولا تُكتب باليد.`],
+    ['المفسرون', 'نقرأ ما كتبه كالفن، وماثيو هنري، وجون جيل، وكايل وديلتش على الأصحاح نفسه، من نصوصهم الأصلية المتاحة ملكيةً عامة.'],
+    ['الكتابة', 'خلوة يومية لكل أصحاح، ودراسة معمّقة تغطي كل آية: الكلمات العبرية واليونانية، واستخدام العهد الجديد، والعقيدة، ومسائل الخلاف.'],
+    ['الفحص الآلي', 'قبل نشر أي صفحة يُفحص كل اقتباس كتابي حرفاً بحرف مقابل نص فاندايك، وكل عبارة منسوبة لمفسر مقابل نص كلامه الأصلي. لا يُنشر شيء لا يجتاز الفحص.']
+  ];
+  const sources = [
+    ['جون كالفن', 'تفاسيره على أسفار الكتاب', 'مُصلَح'],
+    ['ماثيو هنري', 'التفسير الكامل للكتاب المقدس', 'مُصلَح'],
+    ['جون جيل', 'شرح الكتاب المقدس', 'مُصلَح'],
+    ['كايل وديلتش', 'تفسير العهد القديم', 'لوثري'],
+    ['إقرار إيمان وستمنستر', 'المرجع العقائدي لترتيب الموضوعات', 'مُصلَح']
+  ];
+  const faq = [
+    ['هل الموقع مجاني حقاً؟', 'نعم، بالكامل. لا اشتراك ولا إعلانات ولا محتوى مخفي خلف حساب. الحساب اختياري، وملاحظاتك تُحفظ في متصفحك.'],
+    ['ما معنى «من منظور مُصلَح»؟', 'نقرأ الكتاب في خط الإصلاح البروتستانتي: الكتاب وحده سلطة نهائية، والخلاص بالنعمة وحدها بالإيمان وحده، في المسيح وحده، لمجد الله وحده. ونرجع في ترتيب العقائد إلى إقرار وستمنستر.'],
+    ['وماذا عن الآراء الأخرى؟', 'نعرضها بأمانة وبحجة أصحابها. حين يخالف مفسرٌ القراءة المُصلَحة ننقل رأيه كما قاله، ثم نضع ملحوظة هادئة توضح الفرق.'],
+    ['لماذا ترجمة فاندايك؟', 'لأنها الترجمة العربية الأوسع انتشاراً بين الكنائس الإنجيلية، ونصها ملكية عامة يمكن عرضه كاملاً بلا قيود.'],
+    ['لماذا لا توجد صور للمسيح؟', 'اختيار مقصود: لا نصوّر المسيح في الكلام أو الصور، ونترك النص يقدّمه كما قدّم نفسه.'],
+    ['وجدت خطأ، ماذا أفعل؟', 'نرحب بكل تصحيح. راسلنا من صفحة «من وراء الموقع»، ونراجع الملحوظة على النص والمصادر.']
+  ];
+  return `<section class="b13-vh"><div class="b13-w">
 <p class="b13-lat" dir="ltr">Soli Deo Gloria</p>
 <h1>كل شيء لمجد الله وحده</h1>
-<p class="b13-lead">من هذه العبارة جاء اسمنا، وبها نقيس كل صفحة نكتبها: هل تقود القارئ إلى الكلمة، وإلى المسيح فيها؟</p>
+<p class="b13-lead">من هذه العبارة جاء اسمنا، وبها نقيس كل صفحة: هل تقود القارئ إلى الكلمة، وإلى المسيح فيها؟</p>
+<figure class="b13-vq"><blockquote>«${esc(S.verse)}»</blockquote><figcaption>${esc(S.verseRef)}</figcaption></figure>
 </div></section>
 <section class="b13-sec"><div class="b13-w b13-g2">
 <article class="b13-vm dk"><small>الرؤية</small><h2>أن يقرأ كل ناطق بالعربية الكتاب المقدس كله، ويفهمه، ويرى المسيح في كل صفحة منه.</h2></article>
 <article class="b13-vm"><small>الرسالة</small><h2>نقدّم دراسة أمينة وواضحة لكل سفر وكل أصحاح، مجاناً وبلا إعلانات، بعربية بسيطة ومن منظور مُصلَح، مع ذكر مصدر كل رأي.</h2></article>
 </div></section>
 <section class="b13-sec b13-alt"><div class="b13-w">
-<header class="b13-hd"><p class="b13-k">ما نلتزم به</p><h2>خمسة مبادئ</h2></header>
-<ol class="b13-vals">${values.map(([t, d], i) => `<li><span class="n">${ar(i + 1)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
+<header class="b13-hd"><p class="b13-k">الموقع اليوم</p><h2>ما أُنجز حتى الآن</h2><p>أرقام تُحسب تلقائياً من محتوى الموقع عند كل نشر.</p></header>
+<div class="b13-nums">
+<div><span class="b13-count" style="--to:66" role="img" aria-label="${A(66)}"></span><small>سفراً</small></div>
+<div><span class="b13-count" style="--to:${allDv}" role="img" aria-label="${A(allDv)}"></span><small>خلوة يومية، لكل أصحاح خلوة</small></div>
+<div><span class="b13-count" style="--to:${allDp}" role="img" aria-label="${A(allDp)}"></span><small>أصحاحاً بدراسة معمّقة آية بآية</small></div>
+<div><span class="b13-count" style="--to:${S.people}" role="img" aria-label="${A(S.people)}"></span><small>شخصية ببطاقة تعريف</small></div>
+<div><span class="b13-count" style="--to:${S.lessons}" role="img" aria-label="${A(S.lessons)}"></span><small>درساً في النظرة العامة</small></div>
+<div><span class="b13-count" style="--to:${S.topics}" role="img" aria-label="${A(S.topics)}"></span><small>موضوعاً عقائدياً</small></div>
+</div>
+<div class="b13-pgs">
+<h3>التقدم في الدراسة المعمّقة</h3>
+${bar('العهد الجديد', ntDp, ntC)}
+${bar('العهد القديم', otDp, otC)}
+${bar('الخلوة اليومية', allDv, allC)}
+${bar('أصوات المفسرين', allV, allC, 'آراء المفسرين على الأصحاح بنصوصهم')}
+</div>
+<div class="b13-next"><b>ما نعمل عليه الآن</b><p>استكمال الدراسة المعمّقة لأسفار العهد القديم: التكوين من الأصحاح 28، ثم أستير والجامعة ونشيد الأنشاد، ثم باقي الأسفار بترتيبها. ومعها أصوات المفسرين للتكوين والرؤيا.</p></div>
 </div></section>
 <section class="b13-sec"><div class="b13-w">
-<header class="b13-hd"><p class="b13-k">وعدنا لك</p><h2>ما تستطيع أن تتوقعه منا</h2></header>
-<div class="b13-g4 b13-prom">${promises.map(([t, d]) => `<div>${IC.check}<b>${t}</b><span>${d}</span></div>`).join('')}</div>
-<div class="b13-cta"><div><b>تريد أن تعرف كيف نكتب؟</b><span>مصادرنا، وطريقة عرض الآراء، وما نلتزم به في كل صفحة.</span></div><div class="b13-go"><a class="b13-btn pri" href="about.html">اقرأ منهجنا</a><a class="b13-btn" href="who.html">من وراء الموقع</a></div></div>
+<header class="b13-hd"><p class="b13-k">المنهج</p><h2>كيف تُكتب كل صفحة؟</h2></header>
+<ol class="b13-steps">${steps.map(([t, d], i) => `<li data-rv style="--d:${(i * 0.08).toFixed(2)}s"><span class="n">${A(i + 1)}</span><b>${t}</b><p>${d}</p></li>`).join('')}</ol>
+<div class="b13-tags"><b>حين يختلف المفسرون</b><p>لا نخفي الخلاف. كل مسألة في الدراسة المعمّقة تحمل وسماً واضحاً، ونعرض حجة كل رأي.</p>
+<div><span class="dtag agreed">متفق عليه</span><span class="dtag likely">راجح</span><span class="dtag debated">مختلف عليه</span></div></div>
+</div></section>
+<section class="b13-sec b13-alt"><div class="b13-w">
+<header class="b13-hd"><p class="b13-k">المصادر</p><h2>على من نعتمد؟</h2><p>مصادر ملكية عامة فقط، تُقرأ من نصوصها الأصلية داخل الموقع.</p></header>
+<div class="b13-srcs">${sources.map(([n, w, t]) => `<div data-rv><b>${n}</b><span>${w}</span><em class="${t === 'لوثري' ? 'lu' : ''}">${t}</em></div>`).join('')}</div>
+</div></section>
+<section class="b13-sec"><div class="b13-w">
+<header class="b13-hd"><p class="b13-k">ما نلتزم به</p><h2>خمسة مبادئ</h2></header>
+<ol class="b13-vals">${values.map(([t, d], i) => `<li><span class="n">${A(i + 1)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
+</div></section>
+<section class="b13-sec b13-alt"><div class="b13-w b13-faqw">
+<header class="b13-hd"><p class="b13-k">أسئلة شائعة</p><h2>قبل أن تبدأ</h2></header>
+<div class="b13-faq">${faq.map(([q, a2]) => `<details><summary>${q}</summary><p>${a2}</p></details>`).join('')}</div>
+</div></section>
+<section class="b13-sec"><div class="b13-w">
+<div class="b13-cta"><div><b>ابدأ اليوم</b><span>خلوة قصيرة لأصحاح واحد، أو خطة قراءة تمشي معك يوماً بيوم.</span></div><div class="b13-go"><a class="b13-btn pri" href="bible.html">افتح الكتاب المقدس</a><a class="b13-btn" href="plans.html">خطط القراءة</a><a class="b13-btn" href="who.html">من وراء الموقع</a></div></div>
 </div></section>`;
 }
 
@@ -189,6 +246,7 @@ const EXI = {
   people: `<svg viewBox="0 0 240 120" aria-hidden="true">${[[60, 60, 22], [120, 52, 28], [180, 60, 22], [90, 92, 14], [150, 92, 14]].map(([x, y, r], i) => `<circle class="ring" cx="${x}" cy="${y}" r="${r}" style="--i:${i}"/>`).join('')}</svg>`,
   topics: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln draw" d="M16 90C46 20 80 100 120 50S190 20 224 70"/>${[[16, 90], [70, 62], [120, 50], [172, 34], [224, 70]].map(([x, y], i) => `<circle class="dot" cx="${x}" cy="${y}" r="5" style="--i:${i}"/>`).join('')}</svg>`,
   glossary: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln" d="M120 28C100 18 64 16 40 22V100C64 94 100 96 120 106 140 96 176 94 200 100V22C176 16 140 18 120 28ZM120 28V106"/><path class="ln draw" d="M56 44h46M56 58h40M138 44h46M138 58h34M138 72h40"/></svg>`,
+  network: `<svg viewBox="0 0 240 120" aria-hidden="true">${[[120, 60, 140, 26], [120, 60, 70, 30], [120, 60, 186, 74], [120, 60, 58, 90], [120, 60, 160, 102], [70, 30, 40, 20], [186, 74, 214, 50], [140, 26, 186, 74], [58, 90, 30, 104]].map(([a, b, c, d]) => `<path class="ln" d="M${a} ${b}L${c} ${d}"/>`).join('')}${[[120, 60, 10], [140, 26, 5], [70, 30, 6], [186, 74, 6], [58, 90, 5], [160, 102, 5], [40, 20, 4], [214, 50, 4], [30, 104, 4]].map(([x, y, r], i) => `<circle class="dot" cx="${x}" cy="${y}" r="${r}" style="--i:${i}"/>`).join('')}</svg>`,
   library: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="base" d="M20 104H220"/>${[[30, 50, 18], [52, 36, 14], [70, 58, 20], [94, 30, 16], [114, 46, 14], [132, 40, 22], [158, 56, 16], [178, 34, 18], [200, 52, 12]].map(([x, h, w], i) => `<rect class="bk" x="${x}" y="${104 - h - 30}" width="${w}" height="${h + 30}" rx="2" style="--i:${i}"/>`).join('')}</svg>`
 };
 export function exploreBody({ people = 0, topics = 0, gloss = 0, episodes = 0 } = {}) {
@@ -203,16 +261,17 @@ export function exploreBody({ people = 0, topics = 0, gloss = 0, episodes = 0 } 
     people: ['people.html', 'الشخصيات', 'بطاقة لكل شخص في الأصحاحات المدروسة، وأين يظهر.', people ? `${A(people)} شخصية` : ''],
     topics: ['topics.html', 'الموضوعات', 'العقائد الكتابية بترتيب إقرار وستمنستر، وخيط كل عقيدة عبر الكتاب.', topics ? `${A(topics)} موضوعاً` : ''],
     glossary: ['glossary.html', 'القاموس', 'كلمات فاندايك الصعبة، بمعناها ومصدرها.', gloss ? `${A(gloss)} كلمة` : ''],
+    network: ['network.html', 'شبكة الشخصيات', 'كل شخص ومع من ارتبط: بالعائلة أو بحدث جمعهما. اضغط على أي صلة لترى ماذا حدث.', ''],
     library: ['library.html', 'المكتبة', 'كتب ومراجع مُصلَحة لمن يريد أن يتوسع.', '']
   };
   const card = (k, big) => { const [h, t, d, n] = T[k]; return `<a class="b13-xc${big ? ' big' : ''}" href="${h}" data-rv><span class="art">${EXI[k]}</span><span class="tx"><b>${t}</b><span>${d}</span><span class="ft">${n ? `<em>${n}</em>` : '<em></em>'}<i aria-hidden="true">←</i></span></span></a>`; };
   const G = [
     ['story', 'القصة', 'الكتاب كله في خط واحد، من الخلق إلى المسيح.', ['overview', 'journey', 'tree']],
     ['places', 'الأماكن', 'خرائط وشروح مصوّرة تضع كل حدث في مكانه.', ['maps', 'paul', 'harmony']],
-    ['refs', 'المراجع', 'أشخاص، وكلمات، وعقائد، ومكتبة مُصلَحة.', ['people', 'topics', 'glossary', 'library']]
+    ['refs', 'المراجع', 'أشخاص، وكلمات، وعقائد، ومكتبة مُصلَحة.', ['network', 'people', 'topics', 'glossary', 'library']]
   ];
-  return `<section class="b13-xh"><div class="b13-w"><p class="b13-k">عشر أدوات حول النص</p><h1>استكشف</h1><p class="b13-lead">أدوات تساعدك على رؤية الكتاب كله: قصته، وأماكنه، وأشخاصه، وعقائده.</p>
+  return `<section class="b13-xh"><div class="b13-w"><p class="b13-k">إحدى عشرة أداة حول النص</p><h1>استكشف</h1><p class="b13-lead">أدوات تساعدك على رؤية الكتاب كله: قصته، وأماكنه، وأشخاصه، وعقائده.</p>
 <nav class="b13-gl" aria-label="الأقسام">${G.map(([id, g]) => `<a href="#x-${id}"><i></i>${g}</a>`).join('')}</nav></div></section>
 ${G.map(([id, g, gd, ks], gi) => `<section class="b13-xg" id="x-${id}"><div class="b13-w"><header><span class="n">${A(gi + 1)}</span><div><h2>${g}</h2><p>${gd}</p></div></header>
-<div class="b13-xgrid${ks.length === 4 ? ' four' : ''}">${ks.map((k, i) => card(k, gi === 0 && i === 0)).join('')}</div></div></section>`).join('')}`;
+<div class="b13-xgrid${ks.length === 5 ? ' five' : ''}">${ks.map((k, i) => card(k, i === 0 && (gi === 0 || k === 'network'))).join('')}</div></div></section>`).join('')}`;
 }

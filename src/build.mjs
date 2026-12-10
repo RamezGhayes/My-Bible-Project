@@ -6,6 +6,7 @@ import { blocks } from './render.mjs';
 import { page, header, IC, plain, clip, firstSentences, chWord, bkWord, vWord, secWord, countWord, BRAND } from './v2/ui.mjs';
 import { homeHero, homeSections, visionBody, whoBody, notFoundBody, loginBody, exploreBody } from './v2/v13pages.mjs';
 import { TOTAL as EP_TOTAL } from './v2/episodes.mjs';
+import { networkData, layout as networkLayout, networkBody } from './v2/network.mjs';
 import { buildPeople, cardTemplate, cleanName } from './v2/people.mjs';
 import { paulMapPage } from './v2/paulmap.mjs';
 import { studyRefs } from './v2/studyrefs.mjs';
@@ -14,7 +15,7 @@ import { buildOverview } from './v2/overview.mjs';
 import { booksStrip } from './v2/booksatlas.mjs';
 import { MAPS, mapForChapter, thumb, mapHref, viewer } from './v2/maps.mjs';
 import { TOPICS, topicLinks, chapterTopicsBlock, topicsIndex, topicPage, topicsHomeSection } from './v2/topics.mjs';
-import { treePage } from './v2/tree.mjs';
+import { treePage, treeLinks } from './v2/tree.mjs';
 import { harmonyPage } from './v2/harmony.mjs';
 import { glossChapter, glossaryPage } from './v2/glossary.mjs';
 import { GLOSSARY } from '../content/glossary.mjs';
@@ -788,6 +789,12 @@ function treeHtml() {
     pages[tid] = { href: personHref(p, 0), img: PIMG.has(pid) ? `assets/${PIMG.get(pid)}` : '' };
   }
   write('tree.html', page({ title: 'شجرة العائلة', depth: 0, nav: 'explore', body: treePage({ profiles, pages }), cls: 'v3' }));
+  // v13: people connections map (family links from the tree + people who appear together in a chapter study)
+  const ND = networkData({ list: PEOPLE.list, hasPage, imgOf: (id) => (PIMG.has(id) ? `assets/${PIMG.get(id)}` : ''), hrefOf: (p) => personHref(p, 0), links: treeLinks(), treeToPerson: (t) => (profiles[t] ? t : TREE_PEOPLE[t] || '') });
+  const NL = networkLayout(ND);
+  for (const [id, m] of ND.apps) if (ND.idx.has(id)) { const f = path.join(DIST, 'assets/net', id + '.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(m)); }
+  write('network.html', page({ title: 'شبكة الشخصيات', depth: 0, nav: 'explore', body: networkBody(ND, NL), cls: 'v3 b13p nwpage' }));
+  console.log(`network: ${ND.nodes.length} people, ${ND.edges.length} links`);
 }
 treeHtml();
 write('glossary.html', page({ title: 'القاموس: كلمات الكتاب الصعبة', depth: 0, nav: 'explore', body: glossaryPage(0), cls: 'v3' }));
@@ -952,7 +959,7 @@ ${H13.why}
 await home6();
 hubs();
 await buildOverview({ write, page,
-  people: PEOPLE.list.filter((p) => hasPage(p) && /\.webp$/.test(PIMG.get(p.id) || '') && (p.prof || p.chapters >= 8)).map((p) => ({ ...p, nm: String(p.prof ? p.prof.n : p.label).trim() })).filter((p) => p.nm.length > 2 && !/\s|عالي/.test(p.nm)).map((p) => ({ n: p.nm, href: `people/${p.id}.html`, img: `assets/${PIMG.get(p.id)}` })),
+  people: PEOPLE.list.filter((p) => hasPage(p) && /\.webp$/.test(PIMG.get(p.id) || '') && (p.prof || p.chapters >= 8)).map((p) => ({ ...p, nm: String(p.prof ? p.prof.n : p.label).trim() })).filter((p) => p.nm.length > 2 && !/\s|عالي/.test(p.nm)).map((p) => ({ n: p.nm, id: p.id, person: p, href: `people/${p.id}.html`, img: `assets/${PIMG.get(p.id)}` })),
   mapPlate: (id, j) => { const m = MAPS.find((x) => x.id === id); if (!m || !m.journeys[j]) return ''; return `<a class="ep-mapa" href="${mapHref(m, 1)}">${thumb({ m, j, idx: [] })}<span>${esc(m.journeys[j].t || m.t || '')} · افتح الخريطة</span></a>`; } });
 // ---------- sign in (works once site.config.json auth keys are set; see docs/login-setup.md) ----------
 write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'login', cls: 'v3 loginpage', body: loginBody(`<section class="lg" data-login>
@@ -971,7 +978,18 @@ write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'log
 </div>
 <div class="lgin"><span class="lgk">${BRAND}</span><h1>أنت مسجّل الدخول</h1><p class="lgs" data-who></p><p class="lgs">تقدّمك في خطط القراءة محفوظ ومتزامن على أجهزتك.</p><a class="lgbtn" href="plans.html">خطط القراءة ${IC.chev}</a><button type="button" class="lgsignout" data-signout>تسجيل الخروج</button></div>
 </div></section>`) }));
-write('vision.html', page({ title: 'رؤيتنا ورسالتنا', depth: 0, nav: 'vision', cls: 'v3 b13p', body: visionBody() }));
+{
+  // real figures for the vision page, counted from the content at build time
+  const T = { ot: [0, 0, 0, 0], nt: [0, 0, 0, 0] }; // chapters, devotions, deep, voices
+  for (const b of books) {
+    const vdir = path.join(ROOT, 'content/books', b.slug, 'voices');
+    const vs = fs.existsSync(vdir) ? fs.readdirSync(vdir).filter((f) => /^\d+\.mjs$/.test(f)).length : 0;
+    let dv = 0, dp = 0; for (let n = 1; n <= b.chapters; n++) { if (content[b.id]?.chapters?.[n]) dv++; if (deepOf(b, n)) dp++; }
+    const t = T[b.testament]; t[0] += b.chapters; t[1] += dv; t[2] += dp; t[3] += vs;
+  }
+  const VS = { T, people: PEOPLE.list.filter((p) => hasPage(p)).length, topics: TOPICS.length, gloss: GLOSSARY.length, lessons: EP_TOTAL, verse: verseText('Rom.11.36'), verseRef: refLabel('Rom.11.36') };
+  write('vision.html', page({ title: 'رؤيتنا ورسالتنا', depth: 0, nav: 'vision', cls: 'v3 b13p', body: visionBody(VS) }));
+}
 write('who.html', page({ title: 'من وراء الموقع', depth: 0, nav: 'who', cls: 'v3 b13p', body: whoBody() }));
 write('404.html', page({ title: 'الصفحة غير موجودة', depth: 0, nav: 'home', cls: 'v3 b13p', body: notFoundBody() }).replace(/(href|src)="(assets\/|manifest)/g, '$1="/$2'));
 testament('ot');

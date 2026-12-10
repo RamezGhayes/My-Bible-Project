@@ -123,7 +123,10 @@ export function treePage({ profiles, pages = {}, depth = 0 }) {
 
   let gen = 0;
   const rel = {};
-  const btn = (p, cls, r = '') => { rel[p.id] = r; return `<button type="button" class="tq ${cls}${profiles[p.id] || pages[p.id] ? ' pf' : ''}" data-node="${p.id}" aria-pressed="false">${r ? `<small>${esc(r)}</small>` : ''}<b>${esc(p.n)}</b></button>`; };
+  const imgOf = (p) => (profiles[p.id] && profiles[p.id].img) || (pages[p.id] && pages[p.id].img) || '';
+  const btn = (p, cls, r = '') => { rel[p.id] = r; const im = p.id === 'mary' || p.id === 'jesus' ? '' : imgOf(p); return `<button type="button" class="tq ${cls}${profiles[p.id] || pages[p.id] ? ' pf' : ''}${im ? ' t13av' : ''}" data-node="${p.id}" aria-pressed="false">${im ? `<img src="${im}" alt="" loading="lazy">` : ''}<span class="tqt">${r ? `<small>${esc(r)}</small>` : ''}<b>${esc(p.n)}</b></span></button>`; };
+  const netId = (p) => (profiles[p.id] ? p.id : ((pages[p.id] && pages[p.id].href.match(/people\/([^/]+)\.html/)) || [])[1] || 't:' + p.id);
+  const netLink = (p) => `<a class="tpl tnet" href="network.html#${encodeURIComponent(netId(p))}">دائرته في شبكة الشخصيات ‹</a>`;
   const row = (r) => {
     gen += 1;
     const side = (xs) => (xs || []).map(([rl, p]) => btn(p, 'sd', rl)).join('');
@@ -143,15 +146,16 @@ export function treePage({ profiles, pages = {}, depth = 0 }) {
     const head = `<small>${r ? `${esc(r)} · ` : ''}<a class="r" href="${refHref(p.ref, depth)}">${refLabel(p.ref)}</a></small>`;
     const vs = `<blockquote class="tvq">«${esc(verseText(p.ref))}»</blockquote>`;
     const pg = pages[p.id];
-    if (!pr && pg) return `<div class="tcd">${head}${pg.img ? `<a class="tpi" href="${pg.href}"><img src="${pg.img}" alt="" loading="lazy"></a>` : ''}<b>${esc(p.n)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ''}${vs}<a class="tpl" href="${pg.href}">صفحة الشخصية ‹</a></div>`;
-    if (!pr) return `<div class="tcd">${head}<b>${esc(p.n)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ''}${vs}</div>`;
+    if (!pr && pg) return `<div class="tcd">${head}${pg.img ? `<a class="tpi" href="${pg.href}"><img src="${pg.img}" alt="" loading="lazy"></a>` : ''}<b>${esc(p.n)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ''}${vs}<a class="tpl" href="${pg.href}">صفحة الشخصية ‹</a>${netLink(p)}</div>`;
+    if (!pr) return `<div class="tcd">${head}<b>${esc(p.n)}</b>${p.note ? `<p>${esc(p.note)}</p>` : ''}${vs}${netLink(p)}</div>`;
     const Q = pr.prof;
-    return `<div class="tcd">${head}<div class="h3p"><span class="hd"><b>${esc(Q.n)}</b>${Q.he ? `<span lang="he">${esc(Q.he)}</span>` : ''}</span><span class="im${pr.img ? ' pic' : ''}" style="--bg:#2A3328">${pr.img ? `<img src="${pr.img}" alt="" loading="lazy">` : `<span>${esc([...Q.n][0])}</span>`}<em>${esc(Q.era || '')}</em></span><span class="rl">${esc(Q.role)}</span><span class="ln">${esc(Q.line)}</span><span class="cl">${(Q.cells || []).slice(0, 3).map(([k, v]) => `<span><small>${esc(k)}</small>${esc(v)}</span>`).join('')}</span></div>${p.note ? `<p>${esc(p.note)}</p>` : ''}${vs}<a class="full" href="${pr.href}">الملف الكامل للشخصية</a></div>`;
+    return `<div class="tcd">${head}<div class="h3p"><span class="hd"><b>${esc(Q.n)}</b>${Q.he ? `<span lang="he">${esc(Q.he)}</span>` : ''}</span><span class="im${pr.img ? ' pic' : ''}" style="--bg:#2A3328">${pr.img ? `<img src="${pr.img}" alt="" loading="lazy">` : `<span>${esc([...Q.n][0])}</span>`}<em>${esc(Q.era || '')}</em></span><span class="rl">${esc(Q.role)}</span><span class="ln">${esc(Q.line)}</span><span class="cl">${(Q.cells || []).slice(0, 3).map(([k, v]) => `<span><small>${esc(k)}</small>${esc(v)}</span>`).join('')}</span></div>${p.note ? `<p>${esc(p.note)}</p>` : ''}${vs}<a class="full" href="${pr.href}">الملف الكامل للشخصية</a>${netLink(p)}</div>`;
   };
   const start = all.find((p) => p.id === 'abraham');
   return `${header({ back: 'index.html', title: 'شجرة العائلة' })}
 <div class="tr3 tr4">
 <aside class="tr3a"><div class="tahd"><span class="ey">شجرة العائلة · من آدم إلى المسيح</span><h1>نسل الوعد</h1>
+<a class="tnetcta" href="network.html">شبكة الشخصيات: كل الصلات، لا العائلة وحدها ‹</a>
 <nav class="tjump" aria-label="المراحل">${ERAS.map((e) => `<a href="#${e.id}">${esc(e.t)}</a>`).join('')}</nav></div>
 <div class="tsheet"><button type="button" class="tclose" aria-label="إغلاق">${'×'}</button><div class="slot" aria-live="polite">${card(start)}</div></div>
 <details class="tabout"><summary>كيف تقرأ الشجرة؟</summary><p>الخط الأحمر في الوسط هو نسب المسيح جيلاً بعد جيل، مرقّماً بالترتيب: من آدم إلى إبراهيم كما في التكوين ٥ و١١، ومن إبراهيم إلى المسيح كما في متى ١. وحوله الزوجات والإخوة وأهم الأقارب. اضغط أي اسم لترى الآية التي تذكره.</p><p class="tnum">الأرقام ترتيب الأسماء في هذه القائمة، لا العدد الفعلي للأجيال: الأنساب في الكتاب تختصر أحياناً، ومتى نفسه يحذف بعض الأسماء.</p>
@@ -163,4 +167,21 @@ export function treePage({ profiles, pages = {}, depth = 0 }) {
 </div>
 </div>
 <script src="${'../'.repeat(depth)}assets/tree13.js" defer></script>`;
+}
+
+// v13: the family links of the tree, for the people connections map. Same data, same verse for each person.
+// line: two people next to each other on the line of promise; side: a wife, mother, brother, son... named by the tree's own label.
+export function treeLinks() {
+  const out = [];
+  for (const e of ERAS) {
+    let prev = null;
+    for (const r of e.rows) {
+      if (prev) out.push({ a: prev.id, b: r.s.id, an: prev.n, bn: r.s.n, kind: 'line', ref: r.s.ref });
+      for (const [rel, p] of [...(r.w || []), ...(r.k || [])]) out.push({ a: r.s.id, b: p.id, an: r.s.n, bn: p.n, kind: 'side', rel, ref: p.ref });
+      prev = r.s;
+    }
+  }
+  // the eras continue one another: last of an era, first of the next
+  for (let i = 1; i < ERAS.length; i++) { const a = ERAS[i - 1].rows.at(-1).s, b = ERAS[i].rows[0].s; if (a.id !== b.id) out.push({ a: a.id, b: b.id, an: a.n, bn: b.n, kind: 'line', ref: b.ref }); }
+  return out;
 }

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { ROOT, ar, esc, books, chapterHref, verseText } from '../lib.mjs';
 import { GROUP_COLOR } from './booksatlas.mjs';
 import { IC, chWord } from './ui.mjs';
+import { sheetHtml, sheetTemplates } from './psheet.mjs';
 const SECT = (await import(path.join(ROOT, 'content/episode-sections.mjs'))).default;
 
 const ORD = { 'الأولى': 1, 'الثانية': 2, 'الثالثة': 3, 'الرابعة': 4, 'الخامسة': 5, 'السادسة': 6, 'السابعة': 7, 'الثامنة': 8, 'التاسعة': 9, 'العاشرة': 10, 'الحادية عشرة': 11, 'الثانية عشرة': 12, 'الثالثة عشرة': 13, 'الرابعة عشرة': 14, 'الخامسة عشرة': 15, 'السادسة عشرة': 16 };
@@ -50,6 +51,8 @@ function refsIn(t) {
 }
 const linkRefs = (h, d) => h.replace(REF_RE, (all, pre, a, c, v) => { const b = bookOf(a), ch = num(c); if (!b || ch < 1 || ch > b.chapters) return all; let vt = ''; if (v) { try { vt = verseText(`${b.id}.${ch}.${num(v)}`) || ''; } catch (e) { vt = ''; } } return `${pre}<a class="ep-ref" href="${chapterHref(b, ch, d)}${v ? '#v' + num(v) : ''}"${vt ? ` data-vt="${esc(vt)}"` : ''}>${a} ${c}${v ? ': ' + v : ''}</a>`; });
 let PPL = [];
+let SHOWN = new Map();
+const shown = (p) => { if (p && p.person) SHOWN.set(p.id, p); return p; };
 const YEAR = /([0-9٠-٩]{2,4})\s*(ق\.?\s?م|قبل الميلاد|ميلادية|م)(?=$|[\s.،؛:)])/;
 
 // ---------- parsing ----------
@@ -198,8 +201,8 @@ function secHtml(s, i) {
   const refs = [...new Map(s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p])).flatMap(refsIn).map((r) => [r.b.id + r.ch, r])).values()].slice(0, 10);
   const txt = s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p])).join(' ');
   const mins = Math.max(1, Math.round(txt.split(/\s+/).length / 160));
-  const who = PPL.filter((p) => new RegExp(`(^|[\\s«"(،.؛:])${p.n}(?=$|[\\s»")،.؛:؟!])`).test(txt)).slice(0, 5);
-  const glance = `<div class="ep-glance"><span class="t">${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتان' : ar(mins) + (mins < 11 ? ' دقائق' : ' دقيقة')}</span>${who.length ? `<span class="f">${who.map((p) => `<a href="../${p.href}" title="${esc(p.n)}"><img src="../${p.img}" alt="${esc(p.n)}" loading="lazy"></a>`).join('')}</span>` : ''}${refs.length ? `<span class="r">${chWord(refs.length)}</span>` : ''}</div>`;
+  const who = PPL.filter((p) => new RegExp(`(^|[\\s«"(،.؛:])${p.n}(?=$|[\\s»")،.؛:؟!])`).test(txt)).slice(0, 5).map(shown);
+  const glance = `<div class="ep-glance"><span class="t">${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتان' : ar(mins) + (mins < 11 ? ' دقائق' : ' دقيقة')}</span>${who.length ? `<span class="f">${who.map((p) => `<a href="../${p.href}" title="${esc(p.n)}" data-psheet="${p.id}"><img src="../${p.img}" alt="${esc(p.n)}" loading="lazy"></a>`).join('')}</span>` : ''}${refs.length ? `<span class="r">${chWord(refs.length)}</span>` : ''}</div>`;
   return `<section class="ep-s" id="s${i + 1}" data-mins="${mins}"><header><em>${ar(i + 1)}</em><div>${s.kicker ? `<small>${esc(s.kicker)}</small>` : ''}<h2>${esc(s.h)}</h2>${glance}</div></header>
 <div class="ep-sb">${open.join('\n')}${more.length ? `<details class="ep-more"><summary>اقرأ باقي الشرح <small>(${ar(more.length)} فقرات)</small></summary>${more.join('\n')}</details>` : ''}</div>
 ${refs.length ? `<div class="ep-sr"><small>افتح في الكتاب</small>${refs.map((r) => `<a href="${chapterHref(r.b, r.ch, 1)}">${esc(r.b.name.replace(/^إنجيل /, ''))} ${ar(r.ch)}</a>`).join('')}</div>` : ''}</section>`;
@@ -214,8 +217,8 @@ function infographics(E, mapPlate) {
   const top = [...byBook.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
   const mx = top.length ? top[0][1] : 1;
   const bars = top.length >= 2 ? `<div class="ep-ig"><h3>أين نقرأ هذا الدرس؟</h3><div class="ep-bars">${top.map(([b, c]) => `<a href="../book/${b.slug}.html"><span class="t">${esc(b.name.replace(/^إنجيل /, ''))}</span><span class="b"><i style="width:${Math.max(8, (c / mx) * 100).toFixed(0)}%;background:${GROUP_COLOR[b.group] || 'var(--gold)'}"></i></span><em>${ar(c)}</em></a>`).join('')}</div><small>عدد المرات التي يُذكر فيها كل سفر في الدرس</small></div>` : '';
-  const ppl = PPL.filter((p) => new RegExp(`(^|[\\s«"(،.؛:])${p.n}(?=$|[\\s»")،.؛:؟!])`).test(text)).map((p) => [p, (text.match(new RegExp(p.n, 'g')) || []).length]).sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => x[0]);
-  const faces = ppl.length ? `<div class="ep-ig"><h3>شخصيات في هذا الدرس</h3><div class="ep-faces">${ppl.map((p) => `<a href="../${p.href}"><img src="../${p.img}" alt="" loading="lazy"><span>${esc(p.n)}</span></a>`).join('')}</div></div>` : '';
+  const ppl = PPL.filter((p) => new RegExp(`(^|[\\s«"(،.؛:])${p.n}(?=$|[\\s»")،.؛:؟!])`).test(text)).map((p) => [p, (text.match(new RegExp(p.n, 'g')) || []).length]).sort((a, b) => b[1] - a[1]).slice(0, 8).map((x) => shown(x[0]));
+  const faces = ppl.length ? `<div class="ep-ig"><h3>شخصيات في هذا الدرس</h3><div class="ep-faces">${ppl.map((p) => `<a href="../${p.href}" data-psheet="${p.id}"><img src="../${p.img}" alt="" loading="lazy"><span>${esc(p.n)}</span></a>`).join('')}</div></div>` : '';
   const M = MAPS_FOR[E.n] && mapPlate ? mapPlate(...MAPS_FOR[E.n]) : '';
   const map = M ? `<div class="ep-ig ep-mapig"><h3>على الخريطة</h3>${M}</div>` : '';
   return { html: bars || faces || map ? `<div class="ep-igs">${map}${faces || bars ? `<div class="ep-igr">${faces}${bars}</div>` : ''}</div>` : '', hero: ppl[0] && new RegExp(ppl[0].n).test(E.title) ? ppl[0] : null };
@@ -227,6 +230,7 @@ export function buildEpisodes({ write, page, related = () => [], people = [], ma
   const BACK = '<span class="arw" aria-hidden="true">→</span>', FWD = '<span class="arw" aria-hidden="true">←</span>';
   for (let n = 1; n <= TOTAL; n++) {
     const E = EPISODES.find((e) => e.n === n);
+    SHOWN = new Map();
     const P = partOf(n);
     const prev = n > 1 ? n - 1 : 0, next = n < TOTAL ? n + 1 : 0;
     const navA = (k, cls, lab) => (k ? `<a class="${cls}" href="ep-${k}.html"><small>${lab}</small><b>${ar(k)}. ${esc(epTitle(k) || 'درس غير متاح')}</b></a>` : '<span></span>');
@@ -256,7 +260,8 @@ ${IG.html}
 ${relHtml}
 <div class="ep-done" data-ep-done="${n}"><button type="button" class="ep-mark">${IC.check}<span>أنهيت هذا الدرس</span></button></div>
 <nav class="ep-nav">${navA(prev, 'pv', BACK + ' السابق')}${navA(next, 'nx', 'التالي ' + FWD)}</nav>
-</div></div>`;
+</div></div>
+${SHOWN.size ? sheetHtml('../') + sheetTemplates([...SHOWN.values()].map((x) => ({ p: x.person, img: '../' + x.img }))) : ''}`;
     write(`overview/ep-${n}.html`, page({ title: `${E ? E.title : 'الدرس ' + n} · الدرس ${ar(n)}`, depth: 1, nav: 'overview', body: html, cls: 'v3 v5hub eph', head: '<link rel="stylesheet" href="../assets/episodes.css">', after: '<script src="../assets/episodes.js" defer></script>' }));
   }
   return { have };
