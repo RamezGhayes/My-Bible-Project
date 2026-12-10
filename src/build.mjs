@@ -127,13 +127,33 @@ ${[['القصة', 'الكتاب كله في خط واحد، من الخلق إل
 
 // ---------- testaments: books carousel ----------
 function testament(t) {
+  // v13 redesign: a dark hero with the testament's shelf (one bar per book, height = chapters, colour = group),
+  // then each group with a line about it and cards that show the book's message and how much deep study it has.
   const list = books.filter((b) => b.testament === t);
-  const groups = [...new Set(list.map((b) => b.groupName))];
-  const chs = list.reduce((a, b) => a + b.chapters, 0);
-  const card = (b) => { const st = isFull(b) ? '<i class="s5 f" title="دراسة كاملة"></i>' : studiedCount(b) ? '<i class="s5 p" title="دراسة جارية"></i>' : ''; return `<a class="bk5" href="book/${b.slug}.html" id="b-${b.slug}"><b>${esc(shortName(b))}</b><small>${chWord(b.chapters)}</small>${st}</a>`; };
-  const body = `<section class="bk3h hd5"><svg class="rings" viewBox="0 0 760 760" aria-hidden="true"><circle cx="380" cy="380" r="370"/><circle cx="380" cy="380" r="290" stroke-dasharray="2 10"/></svg><div class="in"><a class="back5 lt" href="bible.html">${BACK} العودة إلى الكتاب المقدس</a><span class="ey">${bkWord(list.length)} · ${chWord(chs)}</span><h1>${T_NAME[t]}</h1><p class="lg5"><span><i class="s5 f"></i>دراسة كاملة</span><span><i class="s5 p"></i>دراسة جارية</span><span><i class="s5"></i>النص متاح</span></p></div></section>
-<div class="z5 bkl5">${groups.map((g) => `<section class="grp5"><h2>${esc(g)}</h2><div class="bkg5">${list.filter((b) => b.groupName === g).map(card).join('')}</div></section>`).join('')}</div>`;
-  write(`${t}.html`, page({ title: T_NAME[t], depth: 0, nav: t, body, cls: 'v3 v5hub' }));
+  const groups = [...new Set(list.map((b) => b.group))];
+  const GC = { torah: '#8C2F1E', history: '#9A5A24', poetry: '#B39459', major: '#4E5D32', minor: '#6B7A4A', gospels: '#2F4A7A', acts: '#34496B', paul: '#5A4570', general: '#5A6B8C', prophecy: '#7A6232' };
+  const GD = { torah: 'أسفار موسى الخمسة: الخلق، والوعد، والفداء، والشريعة.', history: 'من دخول الأرض إلى الرجوع من السبي.', poetry: 'صلاة الشعب وحكمته في الألم والفرح والحياة اليومية.', major: 'إشعياء وإرميا والمراثي وحزقيال ودانيال.', minor: 'اثنا عشر نبياً، ورسالة كل واحد في زمنه.', gospels: 'حياة يسوع وموته وقيامته في أربع شهادات.', acts: 'الكنيسة الأولى من أورشليم إلى روما.', paul: 'ثلاث عشرة رسالة إلى كنائس وأفراد.', general: 'العبرانيين، ورسائل يعقوب وبطرس ويوحنا ويهوذا.', prophecy: 'الرجاء الأخير: الحمل على العرش، وكل شيء جديد.' };
+  const LEAD = { ot: 'من الخلق إلى الأنبياء: قصة الوعد والانتظار، والمسيح في ظلالها.', nt: 'المسيح الموعود قد جاء: حياته، وكنيسته، والرجاء الأخير.' };
+  const deepN = (b) => { let k = 0; for (let n = 1; n <= b.chapters; n++) if (deepOf(b, n)) k++; return k; };
+  const chs = list.reduce((a, b) => a + b.chapters, 0), deepAll = list.reduce((a, b) => a + deepN(b), 0);
+  const gname = (g) => list.find((b) => b.group === g).groupName;
+  const sum = (b) => { const s = content[b.id]?.intro?.summary; return s ? clip(s, 120) : ''; };
+  const status = (b) => { const d = deepN(b); return d === b.chapters ? ['f', 'دراسة معمّقة كاملة'] : d ? ['p', `دراسة معمّقة: ${ar(d)} من ${ar(b.chapters)}`] : ['q', 'خلوة لكل أصحاح']; };
+  const card = (b, i) => { const [k, lab] = status(b), d = deepN(b); return `<a class="b13-bk" href="book/${b.slug}.html" id="b-${b.slug}" style="--c:${GC[b.group]};--d:${(i * 0.04).toFixed(2)}s" data-rv>
+<small>السفر ${ar(b.order)}</small><b>${esc(shortName(b))}</b>${sum(b) ? `<span class="s">${esc(sum(b))}</span>` : ''}
+<span class="m"><span>${chWord(b.chapters)}</span><span class="st ${k}">${lab}</span></span><span class="bar" aria-hidden="true"><i style="width:${Math.round((d / b.chapters) * 100)}%"></i></span></a>`; };
+  const shelf = `<div class="b13-shelf" role="list" aria-label="أسفار ${T_NAME[t]}">${list.map((b) => `<a role="listitem" href="book/${b.slug}.html" style="--c:${GC[b.group]};--h:${Math.round(18 + Math.sqrt(b.chapters) * 9)}px" title="${esc(shortName(b))} · ${chWord(b.chapters)}" aria-label="${esc(shortName(b))}"></a>`).join('')}</div>`;
+  const body = `<section class="b13-tsh"><div class="b13-w">
+<a class="b13-back" href="bible.html">${BACK} الكتاب المقدس</a>
+<p class="b13-k">${bkWord(list.length)} · ${chWord(chs)}</p>
+<h1>${T_NAME[t]}</h1><p class="b13-lead">${LEAD[t]}</p>
+<div class="b13-tst"><div><b>${ar(list.length)}</b><span>سفراً</span></div><div><b>${ar(chs)}</b><span>أصحاحاً، لكل منها خلوة</span></div><div><b>${ar(deepAll)}</b><span>أصحاحاً بدراسة معمّقة آية بآية</span></div></div>
+${shelf}
+<nav class="b13-gl" aria-label="الأقسام">${groups.map((g) => `<a href="#g-${g}" style="--c:${GC[g]}"><i></i>${esc(gname(g))}</a>`).join('')}</nav>
+</div></section>
+${groups.map((g) => `<section class="b13-tg" id="g-${g}" style="--c:${GC[g]}"><div class="b13-w"><header><h2>${esc(gname(g))}</h2><p>${GD[g] || ''}</p><span>${bkWord(list.filter((b) => b.group === g).length)}</span></header>
+<div class="b13-bkg">${list.filter((b) => b.group === g).map(card).join('')}</div></div></section>`).join('')}`;
+  write(`${t}.html`, page({ title: T_NAME[t], depth: 0, nav: t, body, cls: 'v3 b13p' }));
 }
 
 // ---------- book: chapters carousel ----------

@@ -103,6 +103,7 @@ ${after}
 <script src="${u}assets/v3.js"></script>
 <script src="${u}assets/v5.js"></script>
 <script src="${u}assets/sola.js"></script>
+<script src="${u}assets/motion.js" defer></script>
 <script type="module" src="${u}assets/account.js"></script>
 </body>
 </html>`;
