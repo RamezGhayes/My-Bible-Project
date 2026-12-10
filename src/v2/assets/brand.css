@@ -207,3 +207,11 @@ body.home .h3f{display:none}
 .b13-tlp a{display:flex;flex-direction:column;align-items:center;gap:6px;width:72px;text-decoration:none;color:#15171F;font-size:13px;text-align:center;transition:transform .3s var(--b-ease)}
 .b13-tlp a:hover{transform:translateY(-4px)}.b13-tlp img,.b13-tlp i{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #FFFDF8;box-shadow:0 0 0 1px #CFC5AE;background:#EFE7D4;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-family:'Amiri',serif;font-size:22px}
 .b13-tlp b{font-weight:600}
+/* v13 chapter page: mode switch as one dark pill, softer daily banner */
+.pill5{background:#EFE7D4;border-radius:999px;padding:4px;border:0}
+.pill5 button{border-radius:999px;min-height:40px;padding:0 16px;font-weight:600;color:#4A463D;background:transparent}
+.pill5 button[aria-checked="true"]{background:#15171F;color:#F7F3EA;box-shadow:none}
+.s-qtb{background:#EFE7D4;border:0;border-radius:16px}.s-qtb button{background:#15171F;color:#F7F3EA;border-radius:999px}
+/* Paul's journeys: identity colours on the controls */
+.pmpage .pm-play,.pmpage [data-play]{background:#15171F;color:#F7F3EA;border-radius:999px}
+html[data-mode="qt"] .s-bc .pill5 [data-mode-pick="qt"],html[data-mode="ds"] .s-bc .pill5 [data-mode-pick="ds"],html .s-bc .pill5 button[aria-checked="true"]{background:#15171F !important;color:#F7F3EA !important}
