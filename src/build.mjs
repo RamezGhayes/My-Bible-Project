@@ -674,11 +674,15 @@ function peoplePages() {
 <span class="fc h3p"><span class="hd"><b>${esc(P.n)}</b>${P.he ? `<span lang="${p.testament === 'ot' ? 'he' : 'el'}">${esc(P.he)}</span>` : ''}</span><span class="im${PIMG.has(P.id) ? ' pic' : ''}" style="--bg:${PBG[i % 6]}">${PIMG.has(P.id) ? `<img src="assets/${PIMG.get(P.id)}" alt="" loading="lazy">` : `<span>${esc([...P.n][0])}</span>`}<em>${esc(P.era || '')}</em></span><span class="rl">${esc(P.role)}</span><span class="ln">${esc(P.line)}</span><span class="cl">${(P.cells || []).slice(0, 3).map(([k, v]) => `<span><small>${esc(k)}</small>${esc(v)}</span>`).join('')}</span><span class="tip">اضغط لتقلب البطاقة</span></span>
 <span class="bc"><b>${esc(P.full)}</b>${(P.facts || []).slice(0, 3).map(([k, v]) => `<span class="f"><small>${esc(k)}</small>${esc(v)}</span>`).join('')}${P.strong ? `<span class="f"><small>القوة</small>${esc(P.strong)}</span>` : ''}${P.weak ? `<span class="f"><small>الضعف</small>${esc(P.weak)}</span>` : ''}</span>
 </button><a class="go3" href="${personHref(p, 0)}">الملف الكامل ${IC.chev}</a></div>`; };
+  // v13: the curated people on one line of eras (oldest on the right); each face opens the person's page.
+  const tline = `<section class="b13-tl" aria-labelledby="b13TL"><p class="b13-k" id="b13TL">الخط الزمني</p><h2>أبطال القصة عبر العصور</h2>
+<ol class="b13-tle">${eras.map((e, k) => `<li style="--i:${k}"><span class="b13-tln">${esc(e)}</span><div class="b13-tlp">${curated.filter((p) => eraOf(p) === e).map((p) => `<a href="${personHref(p, 0)}" title="${esc(p.prof.n)}">${PIMG.has(p.id) ? `<img src="assets/${PIMG.get(p.id)}" alt="" loading="lazy" width="56" height="56">` : `<i>${esc(p.mono || p.prof.n[0])}</i>`}<b>${esc(p.prof.n)}</b></a>`).join('')}</div></li>`).join('')}</ol></section>`;
   const deck = `<section class="pp3"><div class="top"><div><span class="ey">مجموعة بطاقات</span><h1>الشخصيات</h1><p>${ar(curated.length)} بطاقة منسّقة: الاسم، والمعنى، والدور. اقلب البطاقة لترى الحقائق، ونقاط القوة والضعف.</p></div>
 <div class="h3g" role="tablist" aria-label="العصور"><button type="button" role="tab" aria-selected="true" data-era-tab="all">الكل</button>${eras.map((e) => `<button type="button" role="tab" aria-selected="false" data-era-tab="${esc(e)}">${esc(e)}</button>`).join('')}</div></div>
 <div class="fl3g">${curated.map(flip).join('')}</div></section>
 <h2 class="pp3all">كل الشخصيات في الأصحاحات المدروسة</h2>`;
-  const body = `${deck}
+  const body = `${tline}
+${deck}
 <div class="pad" style="padding-top:8px"><p class="lead" style="font-size:15.5px">بطاقة تعريف لكل شخص في الأصحاحات المدروسة. اقلب البطاقة لتعرف من هو، وأين يظهر، وكيف ترتبط قصته بالمسيح.</p></div>
 <label class="search">${IC.search}<input type="search" id="pq" placeholder="ابحث باسم الشخصية" aria-label="ابحث باسم الشخصية"></label>
 <div class="chips" id="pchips"><button type="button" data-t="all" aria-pressed="true">الكل · ${ar(list.length)}</button><button type="button" data-t="ot" aria-pressed="false">العهد القديم</button><button type="button" data-t="nt" aria-pressed="false">العهد الجديد</button></div>
