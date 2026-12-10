@@ -8,3 +8,6 @@ proto/
 # local tool caches (not part of the site)
 graphify-out/
 .gk/
+
+# STEPBible TIPNR, fetched by tools/names/fetch.mjs (not re-posted, per its licence)
+data/names/

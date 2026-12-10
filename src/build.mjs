@@ -790,14 +790,17 @@ function treeHtml() {
     pages[tid] = { href: personHref(p, 0), img: PIMG.has(pid) ? `assets/${PIMG.get(pid)}` : '' };
   }
   write('tree.html', page({ title: 'شجرة العائلة', depth: 0, nav: 'explore', body: treePage({ profiles, pages }), cls: 'v3' }));
-  // v13: «أطلس الشخصيات»: every person in the studies on one zoomable map (src/v2/atlas.mjs)
-  const AD = atlasData({ list: PEOPLE.list, hasPage, imgOf: (id) => (PIMG.has(id) ? `assets/${PIMG.get(id)}` : ''), hrefOf: (p) => personHref(p, 0), treeLinks: treeLinks(), treeToPerson: (t) => (profiles[t] ? t : TREE_PEOPLE[t] || ''), relations: RELATIONS, extra: REL_EXTRA, books });
-  const AF = atlasFiles(AD, atlasLayout(AD));
-  for (const [id, m] of AF.per) { const f = path.join(DIST, 'assets/atlas', id.replace(/:/g, '_') + '.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(m)); }
-  write('atlas.html', page({ title: 'أطلس الشخصيات', depth: 0, nav: 'explore', body: atlasBody(AF.page), cls: 'v3 atpage' }));
+  // v13: «أطلس الشخصيات»: every named person of the Bible on one zoomable map (src/v2/atlas.mjs, tools/names/)
+  const NAMES = JSON.parse(fs.readFileSync(path.join(ROOT, 'content/people/names.json'), 'utf8'));
+  const AD = atlasData({ names: NAMES, list: PEOPLE.list, hasPage, imgOf: (id) => (PIMG.has(id) ? `assets/${PIMG.get(id)}` : ''), hrefOf: (p) => personHref(p, 0), treeLinks: treeLinks(), relations: RELATIONS, extra: REL_EXTRA, books, verseText, refLabel });
+  const AF = atlasFiles(AD, atlasLayout(AD), { verseText, refLabel, refHref, books });
+  fs.mkdirSync(path.join(DIST, 'assets/atlas'), { recursive: true });
+  fs.writeFileSync(path.join(DIST, 'assets/atlas/data.json'), JSON.stringify(AF.data));
+  for (const [id, m] of AF.per) fs.writeFileSync(path.join(DIST, 'assets/atlas', id + '.json'), JSON.stringify(m));
+  write('atlas.html', page({ title: 'أطلس الشخصيات', depth: 0, nav: 'explore', body: atlasBody(AF.data), cls: 'v3 atpage' }));
+  console.log(`atlas: ${AF.data.n.length} people, ${AF.data.l.length} links (family kept ${AD.stats.famKept}, no verse naming both ${AD.stats.famNoVerse})`);
   // the earlier connections page now opens the atlas at the same person
   write('network.html', `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أطلس الشخصيات</title><meta name="robots" content="noindex"><script>location.replace('atlas.html'+(location.hash||''))</script></head><body><p><a href="atlas.html">أطلس الشخصيات</a></p></body></html>`);
-  console.log(`atlas: ${AF.page.n.length} people, ${AF.page.l.length} links`);
 }
 treeHtml();
 write('glossary.html', page({ title: 'القاموس: كلمات الكتاب الصعبة', depth: 0, nav: 'explore', body: glossaryPage(0), cls: 'v3' }));

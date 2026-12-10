@@ -678,3 +678,20 @@ html.pmsh-on{overflow:hidden}
 .atpage main,.atpage .main{max-width:none !important;padding:0 !important;margin:0 !important}
 .atpage .main>.at{width:100vw !important;max-width:none !important;margin:0 calc(50% - 50vw) !important}
 .at-head.sm small{display:none}.at-head.sm b{font-size:15px !important}
+/* atlas at full scale */
+.k-v{--k:#8E95A8}
+.at-lines .k-v{stroke-dasharray:1 4;opacity:.9}
+.at[data-lv="0"] .at-n.t3 .d{width:7px;height:7px;font-size:0;box-shadow:none}
+.at[data-lv="0"] .at-n.t2 .d{width:14px;height:14px;font-size:0}
+.at[data-lv="1"] .at-n.t3 .d{width:10px;height:10px;font-size:0}
+.at-load{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#D9B66A;font-size:16px}
+.at-panel .fam{margin:0;font-size:14.5px;line-height:1.9;color:#2B2A26;padding:10px 12px;border-radius:12px;background:#EFE7D4}
+.at-panel .cnt{margin:0;font-size:13px;color:#5E5A50}
+.at-panel .evs b{font-family:'Amiri',serif;font-size:16px;font-weight:400}
+.at-panel .reads.dk a{background:rgba(247,243,234,.1)}
+.at-panel .more{margin:0;color:#B9B3A5;font-size:13px;text-align:center}
+.at-src{margin:0;padding:8px 18px;font-size:12px;color:#9C978C;background:#0F1116;border-top:1px solid rgba(217,182,106,.15)}.at-src a{color:#D9B66A}
+/* atlas on a canvas */
+.at-cv{position:absolute;inset:0;display:block;touch-action:none}
+.at-pills{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.at-pills .at-pill{position:absolute;top:0;left:0;transform:none;pointer-events:auto}

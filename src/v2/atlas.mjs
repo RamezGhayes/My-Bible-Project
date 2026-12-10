@@ -1,16 +1,17 @@
-// «أطلس الشخصيات» (atlas.html): every person in the studies on one huge map you move and zoom like a map.
+// «أطلس الشخصيات» (atlas.html): every named person of the Bible on one huge map you move and zoom like a map.
+// People: content/people/names.json (STEPBible TIPNR, CC BY 4.0, with the Van Dyck Arabic names; tools/names/).
 // Right to left = the order of the story (nine eras); each person sits in the era of their first appearance, and inside
 // the era, earlier appearances sit higher. Links:
-//   family    the family tree's own links (each name checked against a verse), written as a full sentence
+//   family    parents, brothers and sisters, husbands and wives as TIPNR records them, kept only where one verse names both
 //   m/t/c/e   content/people/relations.mjs: marriage, teacher and disciple, conflict, an event (each checked against its verse)
-//   together  two people who appear in the same chapter study, with what each does there in the study's own words
+//   together  two people named in the same verse (verses that name six people or fewer)
 // Nothing here is typed from memory: names, roles and events come from the studies, the profiles and the two files above.
-import { ar, esc, refHref, refLabel, verseText } from '../lib.mjs';
+import { ar } from '../lib.mjs';
 
 export const ERAS = [
   ['البدايات', 'تك 1–10'], ['الآباء', 'تك 11–50، أيوب'], ['مصر والخروج', 'خر – تث'], ['الأرض والقضاة', 'يش – را'],
   ['المملكة', '1صم – 1مل 11، أخ'], ['الأنبياء والسبي', '1مل 12 – 2مل، الأنبياء'], ['العودة', 'عز – أس، حج – ملا'],
-  ['حياة المسيح', 'الأناجيل'], ['الكنيسة الأولى', 'أع – رؤ']
+  ['سلاسل الأنساب', 'أسماء لا تأتي إلا في 1أخ 1–9'], ['حياة المسيح', 'الأناجيل'], ['الكنيسة الأولى', 'أع – رؤ']
 ];
 const eraOf = (id, n) => {
   if (id === 'Gen') return n <= 10 ? 0 : 1;
@@ -21,10 +22,12 @@ const eraOf = (id, n) => {
   if (id === '1Kgs') return n <= 11 ? 4 : 5;
   if (id === '2Chr') return n <= 9 ? 4 : 5;
   if (['Ezra', 'Neh', 'Esth', 'Hag', 'Zech', 'Mal'].includes(id)) return 6;
-  if (['Matt', 'Mark', 'Luke', 'John'].includes(id)) return 7;
+  if (['Matt', 'Mark', 'Luke', 'John'].includes(id)) return 8;
   if (['2Kgs', 'Isa', 'Jer', 'Lam', 'Ezek', 'Dan', 'Hos', 'Joel', 'Amos', 'Obad', 'Jonah', 'Mic', 'Nah', 'Hab', 'Zeph'].includes(id)) return 5;
-  return 8;
+  return 9;
 };
+// genealogies name people long before or after their own story: place a person by the first verse outside them
+const GENEALOGY = (r) => /^(1Chr\.[1-9]\.|Ruth\.4\.(1[7-9]|2[0-2])$|Matt\.1\.|Luke\.3\.(2[3-9]|3\d)$)/.test(r);
 // entries of the studies' people lists that are not one person: groups, places, nations, idols and figures of speech
 const NOT_PERSON = /^(جميع|جماعة|بيت |بنو |بني |سبط|سبي |شعوب|عائلة|عائلات|رؤوس|رعاة|نصف|حكماء|من |مدبرو|أقطاب|أنبياء|بقية|مشايخ|سكان|ساكنة|خدام|حلفاء|قوي |جبابرة|قديسو|زمرة|بائسو|فقراء|محبو|جيش|أمة|أسباط|جبال|مجد |بنت |عذراء|غصن|إسرائيل|يهوذا الخائنة|يشورون|ولي الدم|شاهد الزور|أخوك|أخو الزوج|صاحب البيت|صاحب الدين|مثل ابن إنسان|داود عبدي|عبدي داود|داود ملكهم|يعقوب عبدي)/;
 const NOT_PERSON_EXACT = new Set(['أورشليم', 'سدوم', 'صور', 'صيدون', 'أشور', 'موآب', 'أدوم', 'دمشق', 'عيلام', 'بيل', 'كموش', 'تموز', 'عماليق', 'سعير الحوري', 'أهولة', 'أهوليبة', 'جوج', 'غلام شاول', 'عم شاول', 'جميع السامعين', 'من يلاقيه']);
@@ -41,168 +44,191 @@ const SAME = {
   'ot:يونان': 'ot:يونان بن أمتاي', 'ot:ياهو': 'ot:ياهو بن نمشي', 'ot:نبوزرادان رئيس الشرط': 'ot:نبوزرادان', 'ot:جدليا بن أخيقام بن شافان': 'ot:جدليا بن أخيقام',
   'ot:يوناداب بن ركاب': 'ot:يهوناداب بن ركاب', 'ot:دانيآل': 'ot:دانيال', 'ot:باروخ بن زباي': 'ot:باروخ بن زباي', 'ot:يربعل': 'ot:جدعون', 'ot:فلطيئيل بن لايش': 'ot:فلطي بن لايش'
 };
-// family-tree people who are the same person as a study's people card (checked by hand: same name, same verse, same story)
-export const TREE_SAME = {
-  noah: 'ot:نوح', lot: 'ot:لوط', isaac: 'ot:إسحاق', jacob: 'ot:يعقوب', abraham: 'ot:إبراهيم', sarah: 'ot:سارة', adam: 'ot:آدم', ruth: 'ot:راعوث', boaz: 'ot:بوعز',
-  obed: 'ot:عوبيد', jesse: 'ot:يسى', saul: 'ot:شاول بن قيس', solomon: 'ot:سليمان', absalom: 'ot:أبشالوم', bathsheba: 'ot:بثشبع', michal: 'ot:ميكال', abigail: 'ot:أبيجايل',
-  rehoboam: 'ot:رحبعام بن سليمان', jeroboam: 'ot:يربعام بن ناباط', abijah: 'ot:أبيام', asa: 'ot:آسا', jehoshaphat: 'ot:يهوشافاط بن آسا', joram: 'ot:يهورام بن يهوشافاط',
-  uzziah: 'ot:عزيا', jotham: 'ot:يوثام بن عزيا', ahaz: 'ot:آحاز', hezekiah: 'ot:حزقيا', amon: 'ot:آمون بن منسى', josiah: 'ot:يوشيا بن آمون', jehoahaz: 'ot:يهوآحاز بن يوشيا',
-  jehoiakim: 'ot:يهوياقيم بن يوشيا', zedekiah: 'ot:صدقيا بن يوشيا', jeconiah: 'ot:يهوياكين بن يهوياقيم', zerubbabel: 'ot:زربابل', judah: 'ot:يهوذا'
-};
 const norm = (s) => String(s).replace(/[ً-ْٰـ]/g, '').replace(/[ٱأإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
-// "زوجته" said of the man on the line of the tree -> "سارة زوجة إبراهيم": the word with "his" loses it and the name follows
-export function famSentence(x, rel, spine) {
-  const [head, ...rest] = rel.split('، ');
-  const w = head.split(' ');
-  const i = w.findIndex((t) => /(ه|ته|يه)$/.test(t) && t.length > 2);
-  if (i < 0) return `${x}، ${rel}، في بيت ${spine}`;
-  const base = w[i].endsWith('ته') ? w[i].slice(0, -2) + 'ة' : w[i].endsWith('يه') ? w[i].slice(0, -1) : w[i].slice(0, -1);
-  w.splice(i, 1, base, spine);
-  return [x + ' ' + w.join(' '), ...rest].join('، ');
-}
-
-export function atlasData({ list, hasPage, imgOf, hrefOf, treeLinks, treeToPerson, relations, extra, books }) {
+// every named person of the Bible (content/people/names.json, from STEPBible TIPNR, Arabic names from Van Dyck),
+// with the studies' people cards merged in where they are the same person (same name, same chapters)
+export function atlasData({ names, list, hasPage, imgOf, hrefOf, treeLinks, relations, extra, books, verseText, refLabel }) {
   const order = new Map(books.map((b, i) => [b.id, i]));
+  const bookOf = new Map(books.map((b) => [b.id, b]));
+  const san = (id) => id.replace(/[^A-Za-z0-9.-]/g, '_');
+  const pos = (r) => { const m = /^([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)$/.exec(r); return order.get(m[1]) * 1e6 + +m[2] * 1000 + +m[3]; };
+  const chOf = (r) => r.replace(/\.\d+$/, '');
+  const N = new Map(), alias = new Map();
+  // 1. the names list
+  const tid = new Map();
+  for (const p of names.people) {
+    const refs = p.refs.slice().sort((a, b) => pos(a) - pos(b)); if (!refs.length) continue;
+    const at = refs.find((r) => !GENEALOGY(r)), only1Chr = !at && refs.every((r) => /^1Chr\./.test(r));
+    const [bk, c] = (at || refs[0]).split('.');
+    const n = { id: san(p.id), tip: p.id, name: p.n, alt: p.alt, g: p.g, refs, era: only1Chr ? 7 : eraOf(bk, +c), ord: pos(at || refs[0]) / 1e3, c: refs.length, fam: p };
+    N.set(n.id, n); tid.set(p.id, n.id);
+  }
+  const byName = new Map();
+  for (const n of N.values()) for (const nm of [n.name, ...n.alt]) { const k = norm(nm); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(n); }
+  // 2. the studies' people: the same person when the name matches and they share chapters; else a node of their own
   const people = list.filter((p) => hasPage(p) && !NOT_PERSON.test(String(p.prof ? p.prof.n : p.label).trim()) && !NOT_PERSON_EXACT.has(String(p.prof ? p.prof.n : p.label).trim()));
   const byKey = new Map(list.map((p) => [p.key, p]));
-  // one node per person; merged names keep the first card and add the other's appearances
-  const N = new Map(), keyToNode = new Map(), alias = new Map();
-  const add = (n) => { N.set(n.id, n); return n; };
+  const keyToNode = new Map(), studyNode = new Map();
+  // the full name first, the person's main name before another name they bear (Peter is also «سمعان»), and the people
+  // with the most chapters first, so a minor namesake cannot take a major card's place
+  const mainName = new Map(); for (const n of N.values()) { const k = norm(n.name); if (!mainName.has(k)) mainName.set(k, []); mainName.get(k).push(n); }
+  people.sort((a, b) => b.chapters - a.chapters);
   for (const p of people) {
-    const k = SAME[p.key];
-    if (k && byKey.has(k) && byKey.get(k) !== p) continue; // merged into its main card below
-    const first = p.apps[0];
-    add({ id: p.id, key: p.key, name: String(p.prof ? p.prof.n : p.label).trim(), era: eraOf(first.b.id, first.n), ord: order.get(first.b.id) * 200 + first.n, c: p.chapters, img: imgOf(p.id), h: hrefOf(p), prof: p.prof, apps: [...p.apps] });
-    keyToNode.set(p.key, p.id);
+    const main = SAME[p.key] && byKey.has(SAME[p.key]) ? byKey.get(SAME[p.key]) : p;
+    if (studyNode.has(main.key)) { keyToNode.set(p.key, studyNode.get(main.key)); studyNode.get(main.key) && N.get(studyNode.get(main.key)).apps.push(...p.apps); continue; }
+    const label = String(p.prof ? p.prof.n : p.label).trim(), words = label.split(' ');
+    const chs = new Set(p.apps.map((a) => a.b.id + '.' + a.n));
+    let best = null, bestN = 0;
+    for (const [k, idx] of [[label, mainName], [label, byName], [words.slice(0, 2).join(' '), mainName], [words[0], mainName], [words[0], byName]].map(([a, b]) => [norm(a), b])) {
+      for (const n of idx.get(k) || []) { if (n.study) continue; const ov = n.refs.filter((r) => chs.has(chOf(r))).length; if (ov > bestN) { best = n; bestN = ov; } }
+      if (best) break;
+    }
+    // a second card of a person already merged (the studies list «زكريا» and «زكريا بن عدو»): same node, more chapters
+    if (!best) {
+      let twin = null, tn = 0;
+      for (const [k, idx] of [[label, byName], [words[0], byName]].map(([a, b]) => [norm(a), b])) for (const m of idx.get(k) || []) { if (!m.study) continue; const ov = m.refs.filter((r) => chs.has(chOf(r))).length; if (ov > tn) { twin = m; tn = ov; } }
+      if (twin) { twin.apps.push(...p.apps); keyToNode.set(p.key, twin.id); studyNode.set(main.key, twin.id); alias.set(p.id, twin.id); continue; }
+    }
+    let n = best;
+    if (!n) { const f = p.apps[0]; n = { id: p.id, name: label, alt: [], g: 'm', refs: [], era: eraOf(f.b.id, f.n), ord: order.get(f.b.id) * 1e3 + f.n, c: 0 }; N.set(n.id, n); }
+    n.study = p; n.apps = [...p.apps]; n.img = imgOf(p.id); n.h = hrefOf(p); n.prof = p.prof;
+    if (p.prof) n.name = n.name; // the Van Dyck spelling stays the node's name
+    keyToNode.set(p.key, n.id); studyNode.set(main.key, n.id); alias.set(p.id, n.id);
   }
-  for (const p of people) { const k = SAME[p.key]; if (k && keyToNode.has(k) && byKey.get(k) !== p) { const n = N.get(keyToNode.get(k)); n.apps.push(...p.apps); keyToNode.set(p.key, n.id); } }
-  for (const n of N.values()) n.c = new Set(n.apps.map((a) => a.b.id + ':' + a.n)).size;
-  // family-tree people: the same card where one exists, else a node of their own
-  const treeNode = (t, name, ref) => {
-    const viaMap = treeToPerson(t), viaSame = TREE_SAME[t] && keyToNode.get(TREE_SAME[t]);
-    const pid = (viaMap && N.has(viaMap) && viaMap) || viaSame;
-    if (pid) { alias.set('t:' + t, pid); return pid; }
-    const id = 't:' + t;
-    if (!N.has(id)) { const m = /^([1-3]?[A-Za-z]+)\.(\d+)/.exec(ref); const b = books.find((x) => x.id === m[1]); add({ id, name, era: t === 'jesus' ? 7 : eraOf(m[1], +m[2]), ord: order.get(m[1]) * 200 + +m[2], c: 0, img: '', h: 'tree.html', tree: 1, ref }); }
-    return id;
-  };
-  const L = [], seen = new Map();
-  // one link per pair and kind: a pair can be family and also a conflict (Saul and David), each with its own sentence and verse
-  const link = (a, b, k, s, ref) => { if (a === b) return; const pk = a < b ? a + '|' + b : b + '|' + a; if (seen.has(pk + '|' + k)) return; const o = { a, b, k, s, ref }; L.push(o); seen.set(pk + '|' + k, o); if (!seen.has(pk)) seen.set(pk, o); };
-  // 1. family tree
-  for (const l of treeLinks) {
-    const a = treeNode(l.a, l.an, l.ref), b = treeNode(l.b, l.bn, l.ref);
-    const s = l.kind === 'line' ? `${l.an} وَلَدَ ${l.bn}، في سلسلة نسب المسيح` : famSentence(l.bn, l.rel, l.an);
-    const kin = l.kind === 'line' || /^(ابن|ابنة|بنت|أخ|أخت|أم|أب|أبو|جد|حم|كنت|نسيب|عم|خال|زوج|خطيب|أرملة|سرية)/.test(l.rel);
-    link(a, b, l.kind === 'side' && /^(زوج|خطيب|سرية)/.test(l.rel) ? 'm' : kin ? 'f' : 'e', s, l.ref);
+  // 3. family-tree people and the extra people of the relations file: found by name and verse
+  const findBy = (name, ref) => { const k = norm(name), cand = byName.get(k) || byName.get(norm(name.split(' ')[0])) || []; const ch = chOf(ref); return cand.find((n) => n.refs.includes(ref)) || cand.find((n) => n.refs.some((r) => chOf(r) === ch)) || null; };
+  const treeName = new Map(); for (const l of treeLinks) { treeName.set(l.a, [l.an, l.ref]); treeName.set(l.b, [l.bn, l.ref]); }
+  const treeRef = new Map(); for (const l of treeLinks) treeRef.set(l.b, l.ref);
+  for (const [t, [nm]] of treeName) { const ref = treeRef.get(t) || treeName.get(t)[1]; const n = findBy(t === 'jesus' ? 'يسوع' : nm, ref); if (n) alias.set('t:' + t, n.id); }
+  for (const [x, nm, ref] of extra) { const n = findBy(nm.split(' ')[0], ref); if (!n) throw new Error(`atlas: extra person ${nm} not found in the names list at ${ref}`); alias.set('x:' + x, n.id); }
+  const jesus = alias.get('t:jesus'); if (jesus) { const n = N.get(jesus); n.name = 'يسوع المسيح'; n.christ = 1; n.era = 8; }
+  // names that more than one person bears: add "بن <father>", or where the person is first named
+  const groups = new Map(); for (const n of N.values()) { const k = norm(n.name); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(n); }
+  for (const g of groups.values()) if (g.length > 1) for (const n of g) {
+    if (n.christ) continue;
+    const fa = n.fam && n.fam.fa && N.get(tid.get(n.fam.fa));
+    n.label = fa ? `${n.name} ${n.g === 'f' ? 'بنت' : 'بن'} ${fa.name}` : n.refs[0] ? `${n.name} (${refLabel(n.refs[0])})` : n.name;
   }
-  // 2. extra people and the relations file, every name checked against its verse
-  const extraIds = new Map();
-  for (const [id, name, ref, role, match] of extra) {
-    if (!norm(verseText(ref)).includes(norm(match))) throw new Error(`atlas: ${name} not in ${ref}`);
-    const m = /^([1-3]?[A-Za-z]+)\.(\d+)/.exec(ref);
-    add({ id: 'x:' + id, name, era: eraOf(m[1], +m[2]), ord: order.get(m[1]) * 200 + +m[2], c: 0, img: '', h: refHref(ref, 0), role, ref, extra: 1 });
-    extraIds.set('x:' + id, 'x:' + id);
+  for (const n of N.values()) if (!n.label) n.label = n.name;
+  // 4. links. family: only where one verse names both people, and that verse is the link's reference
+  const L = [], seen = new Set();
+  const nameIn = (n, ref) => { const t = norm(verseText(ref)); return [n.name, ...n.alt].some((x) => t.includes(norm(x))) || (n.christ && t.includes(norm('يسوع'))); };
+  const shared = (a, b) => { const s = new Set(b.refs); return a.refs.filter((r) => s.has(r)).find((r) => nameIn(a, r) && nameIn(b, r)); };
+  let famKept = 0, famNoVerse = 0;
+  const add = (a, b, k, s, ref) => { const key = [a.id, b.id].sort().join('|') + '|' + k; if (seen.has(key)) return; seen.add(key); L.push({ a: a.id, b: b.id, k, s, ref }); };
+  for (const n of N.values()) {
+    const F = n.fam; if (!F) continue;
+    const rel = (ids, fn) => { for (const t of ids) { const o = N.get(tid.get(t)); if (!o) continue; const r = shared(n, o); if (!r) { famNoVerse++; if (process.env.ATLAS_DEBUG && famNoVerse % 120 === 1) console.log('no verse:', n.tip, n.name, '<->', o.tip, o.name, 'shared refs:', n.refs.filter((x) => o.refs.includes(x)).slice(0, 3).join(' ')); continue; } famKept++; fn(o, r); } };
+    rel([F.fa, F.mo].filter(Boolean), (o, r) => add(o, n, 'f', `${n.name} ${n.g === 'f' ? 'ابنة' : 'ابن'} ${o.label}`, r));
+    rel(F.part, (o, r) => { if (n.g === 'm') add(n, o, 'm', `${o.name} ${o.g === 'f' ? 'زوجة' : 'زوج'} ${n.label}`, r); else if (o.g !== 'm') add(n, o, 'm', `${o.name} و${n.name} زوجان`, r); });
+    rel(F.sib, (o, r) => { if (n.id < o.id) add(n, o, 'f', `${o.name} ${o.g === 'f' ? 'أخت' : 'أخو'} ${n.label}`, r); });
   }
-  const resolve = (k) => {
-    if (k.startsWith('tree:')) { const t = k.slice(5); const l = treeLinks.find((x) => x.a === t || x.b === t); if (!l) throw new Error(`atlas: no tree person ${t}`); return treeNode(t, l.a === t ? l.an : l.bn, l.a === t ? treeLinks.find((x) => x.b === t)?.ref || l.ref : l.ref); }
-    if (k.startsWith('x:')) { if (!extraIds.has(k)) throw new Error(`atlas: no extra person ${k}`); return k; }
-    const id = keyToNode.get(k); if (!id) throw new Error(`atlas: no person with key ${k}`); return id;
-  };
+  // the relations file: marriage, teacher and disciple, conflict, events; both names checked in the verse
   const bad = [];
+  const resolve = (k) => { if (k.startsWith('tree:')) { const id = alias.get('t:' + k.slice(5)); if (id) return id; throw new Error(`atlas: tree person ${k} not in the names list`); } if (k.startsWith('x:')) return alias.get(k); const id = keyToNode.get(k); if (!id) throw new Error(`atlas: no person with key ${k}`); return id; };
   for (const [ka, kb, k, s, ref, ma, mb] of relations) {
-    let a, b;
-    try { a = resolve(ka); b = resolve(kb); } catch (e) { bad.push(e.message); continue; }
-    const A = N.get(a), B = N.get(b), vt = norm(verseText(ref));
-    let ok = true;
-    for (const [who, m] of [[A, ma], [B, mb]]) { const w = norm(m || who.name.split(' ')[0]); if (!vt.includes(w)) { bad.push(`"${m || who.name}" not in ${ref}: ${verseText(ref).slice(0, 160)}`); ok = false; } }
+    let A, B; try { A = N.get(resolve(ka)); B = N.get(resolve(kb)); } catch (e) { bad.push(e.message); continue; }
+    const vt = norm(verseText(ref)); let ok = true;
+    for (const [who, m] of [[A, ma], [B, mb]]) { const ws = m ? [m] : [who.name, ...who.alt, who.name.split(' ')[0]]; if (!ws.some((w) => vt.includes(norm(w)))) { bad.push(`"${m || who.name}" not in ${ref}`); ok = false; } }
     if (/—/.test(s)) bad.push(`em dash in ${s}`);
-    if (ok) link(a, b, k, s, ref);
+    if (ok) add(A, B, k, s, ref);
   }
   if (bad.length) throw new Error('atlas relations:\n' + bad.join('\n'));
-  // 3. together in a chapter study
-  const chapters = [], chIdx = new Map();
-  const chKey = (a) => { const k = a.b.id + ':' + a.n; if (!chIdx.has(k)) { chIdx.set(k, chapters.length); chapters.push([a.b.slug, a.n, a.b.name.replace(/^(سفر|إنجيل|رسالة) /, '')]); } return chIdx.get(k); };
-  const inCh = new Map();
-  for (const n of N.values()) for (const a of n.apps || []) { const k = chKey(a); if (!inCh.has(k)) inCh.set(k, new Set()); inCh.get(k).add(n.id); }
+  // 5. named together in one verse (verses that name six people or fewer: lists and genealogies left out)
+  const inVerse = new Map();
+  for (const n of N.values()) for (const r of n.refs) { if (!inVerse.has(r)) inVerse.set(r, []); inVerse.get(r).push(n.id); }
   const tog = new Map();
-  for (const [k, set] of inCh) { const ids = [...set]; if (ids.length > 40) continue; for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { const key = ids[i] < ids[j] ? ids[i] + '|' + ids[j] : ids[j] + '|' + ids[i]; if (!tog.has(key)) tog.set(key, []); tog.get(key).push(k); } }
-  for (const [key, ch] of tog) { const [a, b] = key.split('|'); const prev = seen.get(key); if (prev) { prev.ch = ch; continue; } const o = { a, b, k: 'g', s: '', ch }; L.push(o); seen.set(key, o); }
-  for (const o of L) if (o.k === 'g') { const A = N.get(o.a), B = N.get(o.b); o.s = `${A.name} و${B.name} يظهران معاً في ${o.ch.length === 1 ? 'أصحاح واحد' : o.ch.length === 2 ? 'أصحاحين' : ar(o.ch.length) + (o.ch.length <= 10 ? ' أصحاحات' : ' أصحاحاً')}`; }
-  // tiers: Christ, then by how much of the story each person carries
-  for (const n of N.values()) n.tier = n.id === 't:jesus' ? 0 : n.prof || n.c >= 8 ? 1 : n.c >= 3 ? 2 : 3;
-  const deg = new Map(); for (const o of L) { deg.set(o.a, (deg.get(o.a) || 0) + 1); deg.set(o.b, (deg.get(o.b) || 0) + 1); }
-  for (const n of N.values()) if (n.tier === 3 && (deg.get(n.id) || 0) >= 6) n.tier = 2;
-  return { N, L, chapters, alias };
+  for (const [r, ids] of inVerse) { if (ids.length < 2 || ids.length > 6) continue; for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { for (const [x, y] of [[ids[i], ids[j]], [ids[j], ids[i]]]) { if (!tog.has(x)) tog.set(x, new Map()); const m = tog.get(x); if (!m.has(y)) m.set(y, []); m.get(y).push(r); } } }
+  // 6. tiers: how much of the story each person carries
+  for (const n of N.values()) { const k = Math.max(n.c, (n.apps || []).length * 6); n.tier = n.christ ? 0 : n.prof || k >= 60 ? 1 : k >= 12 ? 2 : 3; }
+  return { N, L, alias, tog, stats: { famKept, famNoVerse } };
 }
 
 // layout at build time: era columns right to left, width by how many people they hold; inside a column, order of first
 // appearance from top to bottom, then a short force pass so linked people sit near each other without overlapping
 export function atlasLayout(D) {
-  const H = 3400, cols = ERAS.map(() => []);
+  const cols = ERAS.map(() => []);
   for (const n of D.N.values()) cols[n.era].push(n);
-  const widths = cols.map((c) => Math.max(300, Math.round(Math.sqrt(c.length) * 115)));
+  const widths = cols.map((c) => Math.max(300, Math.round(Math.sqrt(c.length) * 78)));
+  const H = Math.round(widths.reduce((a, b) => a + b, 0) * 0.62);
   const W = widths.reduce((a, b) => a + b, 0);
   let right = W; const eras = ERAS.map((e, i) => { const x2 = right; right -= widths[i]; return { name: e[0], books: e[1], x1: right, x2, w: widths[i], count: cols[i].length }; });
   let s = 11; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const adj = new Map(); for (const o of D.L) { if (!adj.has(o.a)) adj.set(o.a, []); if (!adj.has(o.b)) adj.set(o.b, []); const w = o.k === 'g' ? Math.min(3, o.ch.length) * 0.2 : 1; adj.get(o.a).push([o.b, w]); adj.get(o.b).push([o.a, w]); }
+  const adj = new Map(); for (const o of D.L) { if (!adj.has(o.a)) adj.set(o.a, []); if (!adj.has(o.b)) adj.set(o.b, []); adj.get(o.a).push(o.b); adj.get(o.b).push(o.a); }
+  cols.forEach((c, ci) => { const e = eras[ci]; c.sort((a, b) => a.ord - b.ord || b.c - a.c); c.forEach((n, i) => { n.y0 = 140 + ((i + 0.5) / c.length) * (H - 240); n.x = n.christ ? (e.x1 + e.x2) / 2 : e.x1 + 40 + rnd() * (e.w - 80); n.y = n.y0; }); });
   cols.forEach((c, ci) => {
-    const e = eras[ci]; c.sort((a, b) => a.ord - b.ord || b.c - a.c);
-    c.forEach((n, i) => { n.y0 = 130 + ((i + 0.5) / c.length) * (H - 230); n.x = e.x1 + 40 + rnd() * (e.w - 80); n.y = n.y0; if (n.tier === 0) { n.x = (e.x1 + e.x2) / 2; } });
-  });
-  cols.forEach((c, ci) => {
-    const e = eras[ci];
-    const k = Math.sqrt(((e.w - 60) * (H - 200)) / Math.max(1, c.length)) * 0.55;
-    for (let it = 0, t = 40; it < 260; it++, t *= 0.985) {
-      for (const n of c) { n.dx = 0; n.dy = 0; }
-      for (let i = 0; i < c.length; i++) for (let j = i + 1; j < c.length; j++) { const a = c[i], b = c[j]; let dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 0.01; if (d > k * 3) continue; const f = (k * k) / d; dx /= d; dy /= d; a.dx += dx * f; a.dy += dy * f; b.dx -= dx * f; b.dy -= dy * f; }
+    const e = eras[ci], k = Math.sqrt(((e.w - 60) * (H - 200)) / Math.max(1, c.length)) * 0.5;
+    // a grid of buckets keeps the repulsion pass fast with a thousand people in one era
+    for (let it = 0, t = 40; it < 220; it++, t *= 0.985) {
+      const cell = k * 2.5, grid = new Map(), key = (x, y) => Math.floor(x / cell) + ':' + Math.floor(y / cell);
+      for (const n of c) { n.dx = 0; n.dy = 0; const g = key(n.x, n.y); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(n); }
+      for (const a of c) { const gx = Math.floor(a.x / cell), gy = Math.floor(a.y / cell); for (let ix = -1; ix <= 1; ix++) for (let iy = -1; iy <= 1; iy++) for (const b of grid.get((gx + ix) + ':' + (gy + iy)) || []) { if (b === a) continue; let dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 0.01; const f = (k * k) / d / 2; a.dx += (dx / d) * f; a.dy += (dy / d) * f; } }
       for (const n of c) {
-        for (const [o, w] of adj.get(n.id) || []) { const m = D.N.get(o); if (!m) continue; const dx = m.x - n.x, dy = m.y - n.y, d = Math.hypot(dx, dy) || 1; const f = Math.min(d, 400) * 0.02 * w; n.dx += (dx / d) * f * 6; n.dy += (dy / d) * f * 6; }
-        n.dy += (n.y0 - n.y) * 0.35;
-        if (n.tier === 0) { n.dx = 0; n.dy = 0; }
+        for (const o of adj.get(n.id) || []) { const m = D.N.get(o); if (!m) continue; const dx = m.x - n.x, dy = m.y - n.y, d = Math.hypot(dx, dy) || 1; const f = Math.min(d, 500) * 0.1; n.dx += (dx / d) * f; n.dy += (dy / d) * f; }
+        n.dy += (n.y0 - n.y) * 0.4;
+        if (n.christ) { n.dx = 0; n.dy = 0; }
         const d = Math.hypot(n.dx, n.dy) || 1; n.x += (n.dx / d) * Math.min(d, t); n.y += (n.dy / d) * Math.min(d, t);
-        n.x = Math.max(e.x1 + 34, Math.min(e.x2 - 34, n.x)); n.y = Math.max(110, Math.min(H - 50, n.y));
+        n.x = Math.max(e.x1 + 30, Math.min(e.x2 - 30, n.x)); n.y = Math.max(120, Math.min(H - 50, n.y));
       }
     }
   });
   return { W, H, eras };
 }
 
-// the page data (compact) and the per-person panel files
-export function atlasFiles(D, Lay) {
+// the page data (fetched by the page) and the per-person panel files
+export function atlasFiles(D, Lay, { verseText, refLabel, refHref, books }) {
   const ids = [...D.N.keys()], ix = new Map(ids.map((id, i) => [id, i]));
-  const short = (s, n = 120) => { const t = String(s || '').split(/(?<=[.؟!])\s/)[0]; return t.length > n ? t.slice(0, n).replace(/\s\S*$/, '') + '…' : t; };
-  const nodes = ids.map((id) => { const n = D.N.get(id); return [id, n.name, n.era, n.tier, Math.round(n.x), Math.round(n.y), n.img || '', n.h, n.prof ? n.prof.role : n.role || '', n.c]; });
-  const links = D.L.map((o) => [ix.get(o.a), ix.get(o.b), o.k, o.s, o.ref ? refLabel(o.ref) : '', o.ref ? refHref(o.ref, 0) : '', o.ch || 0]);
-  const page = { n: nodes, l: links, c: D.chapters, eras: Lay.eras.map((e) => [e.name, e.books, e.x1, e.w, e.count]), W: Lay.W, H: Lay.H, al: Object.fromEntries(D.alias) };
+  const bk = new Map(books.map((b) => [b.id, b]));
+  const chLabel = (r) => { const [b, c] = r.split('.'); return ar(`${bk.get(b).name.replace(/^(سفر|إنجيل|رسالة) /, '')} ${c}`); };
+  const chHref = (r) => { const [b, c, v] = r.split('.'); return `book/${bk.get(b).slug}/${c}.html${v ? '#v' + v : ''}`; };
+  const clip = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s\S*$/, '') + '…' : s);
+  const short = (s, n = 160) => clip(String(s || '').split(/(?<=[.؟!])\s/)[0], n);
+  const nodes = ids.map((id) => { const n = D.N.get(id); return [id, n.label, n.era, n.tier, Math.round(n.x), Math.round(n.y), n.img || '', n.h || '', n.prof ? n.prof.role : '', n.c || (n.apps || []).length, n.g === 'f' ? 1 : 0]; });
+  const links = D.L.map((o) => [ix.get(o.a), ix.get(o.b), o.k, o.s, o.ref ? refLabel(o.ref) : '', o.ref ? refHref(o.ref, 0) : '']);
+  const data = { n: nodes, l: links, eras: Lay.eras.map((e) => [e.name, e.books, e.x1, e.w, e.count]), W: Lay.W, H: Lay.H, al: Object.fromEntries(D.alias) };
   const per = new Map();
   for (const id of ids) {
-    const n = D.N.get(id), apps = {};
-    for (const a of n.apps || []) { const k = D.chapters.findIndex((c) => c[0] === a.b.slug && c[1] === a.n); if (k >= 0 && a.d) apps[k] = apps[k] ? apps[k] + ' ' + a.d : a.d; }
-    const evs = n.prof ? n.prof.life.map(([k, v]) => [v, k, '']) : (n.apps || []).slice(0, 8).map((a) => [short(a.d, 160), ar(`${a.b.name.replace(/^(سفر|إنجيل|رسالة) /, '')} ${a.n}`), `book/${a.b.slug}/${a.n}.html`]);
-    const read = [...new Map((n.apps || []).map((a) => [a.b.id + a.n, [ar(`${a.b.name.replace(/^(سفر|إنجيل|رسالة) /, '')} ${a.n}`), `book/${a.b.slug}/${a.n}.html`]])).values()].slice(0, 12);
-    if (n.ref && !read.length) read.push([refLabel(n.ref), refHref(n.ref, 0)]);
-    per.set(id, { sum: n.prof ? n.prof.line : n.tree ? 'من شجرة العائلة: اسم في سلسلة النسب.' : n.extra ? n.role : short(n.apps[0].d, 220), role: n.prof ? n.prof.role : n.role || '', ev: evs, read, apps });
+    const n = D.N.get(id), F = n.fam;
+    const nm = (t) => { const o = D.N.get(t && t.replace(/[^A-Za-z0-9.-]/g, '_')); return o ? o.name : ''; }; // plain names read better in a sentence
+    const list = (a) => { a = a.filter(Boolean); return a.length <= 1 ? a.join('') : a.slice(0, -1).join('، ') + ' و' + a.at(-1); };
+    const fam = [];
+    if (F) {
+      const par = [nm(F.fa), nm(F.mo)].filter(Boolean); if (par.length) fam.push(`${n.g === 'f' ? 'ابنة' : 'ابن'} ${par.join(' و')}`);
+      const sib = F.sib.map(nm).filter(Boolean); if (sib.length) fam.push(`${n.g === 'f' ? 'أخت' : 'أخو'} ${list(sib)}`);
+      const part = F.part.map(nm).filter(Boolean); if (part.length) fam.push(`${n.g === 'f' ? 'زوجة' : 'زوج'} ${list(part)}`);
+      const kids = F.kids.map(nm).filter(Boolean); if (kids.length) fam.push(`${n.g === 'f' ? 'أم' : 'أبو'} ${list(kids.slice(0, 12))}${kids.length > 12 ? ' وغيرهم' : ''}`);
+    }
+    const count = n.refs.length ? `يُذكر اسمه في ${n.refs.length === 1 ? 'آية واحدة' : n.refs.length === 2 ? 'آيتين' : ar(n.refs.length) + (n.refs.length <= 10 ? ' آيات' : ' آية')}، أولها ${refLabel(n.refs[0])}.` : '';
+    const sum = n.prof ? n.prof.line : n.study ? short(n.study.apps[0].d, 240) : '';
+    // main events: the study's own (profile or chapter notes) where there is a study, else the first verses that name them
+    const ev = n.prof ? n.prof.life.map(([k, v]) => [v, k, '']) : n.study ? n.apps.slice(0, 8).map((a) => [short(a.d), ar(`${a.b.name.replace(/^(سفر|إنجيل|رسالة) /, '')} ${a.n}`), `book/${a.b.slug}/${a.n}.html`])
+      : n.refs.slice(0, 8).map((r) => ['«' + clip(verseText(r).replace(/[«»]/g, ''), 200) + '»', refLabel(r), chHref(r)]);
+    const chs = new Map(); for (const r of n.refs) { const c = r.replace(/\.\d+$/, ''); chs.set(c, (chs.get(c) || 0) + 1); }
+    if (!n.refs.length && n.apps) for (const a of n.apps) chs.set(a.b.id + '.' + a.n, 1);
+    const read = [...chs].sort((a, b) => b[1] - a[1]).slice(0, 12).sort((a, b) => ids.indexOf(a) - ids.indexOf(b)).map(([c]) => [chLabel(c), chHref(c)]);
+    const tog = [...(D.tog.get(id) || new Map())].sort((a, b) => b[1].length - a[1].length).slice(0, 40).map(([o, rs]) => [ix.get(o), rs.slice(0, 6).map((r) => [refLabel(r), refHref(r, 0)]), rs.length]);
+    per.set(id, { sum, fam: fam.join('. ') + (fam.length ? '.' : ''), count, ev, read, tog });
   }
-  return { page, per };
+  return { data, per };
 }
 
-export function atlasBody(P, u = '') {
-  const people = P.n.length, fam = P.l.filter((l) => l[2] !== 'g').length, tog = P.l.length - fam;
+export function atlasBody(D, u = '') {
+  const people = D.n.length, fam = D.l.length;
   return `<div class="at" id="at" data-u="${u}">
-<header class="at-top"><div class="at-tt"><h1>أطلس الشخصيات</h1><small>${ar(people)} شخصية · ${ar(fam)} صلة مكتوبة · ${ar(tog)} لقاء في أصحاح</small></div>
+<header class="at-top"><div class="at-tt"><h1>أطلس الشخصيات</h1><small>${ar(people)} شخصية مسمّاة في الكتاب · ${ar(fam)} صلة بآياتها</small></div>
 <label class="at-q"><span class="vh">ابحث عن شخص</span><input type="search" placeholder="ابحث: داود، راعوث، بطرس…" autocomplete="off" aria-controls="at-hits"><div class="at-hits" id="at-hits" role="listbox" hidden></div></label>
-<div class="at-kinds" role="group" aria-label="نوع الصلة">${[['f', 'العائلة'], ['m', 'زواج'], ['t', 'معلّم وتلميذ'], ['c', 'مواجهة'], ['e', 'حدث جمعهما'], ['g', 'في أصحاح واحد']].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="${k === 'g' ? 'false' : 'true'}"><i class="k-${k}"></i>${t}</button>`).join('')}</div></header>
+<div class="at-kinds" role="group" aria-label="نوع الصلة">${[['f', 'العائلة'], ['m', 'زواج'], ['t', 'معلّم وتلميذ'], ['c', 'مواجهة'], ['e', 'حدث جمعهما'], ['v', 'في آية واحدة']].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="true"><i class="k-${k}"></i>${t}</button>`).join('')}</div></header>
 <div class="at-stage" tabindex="0" aria-label="الخريطة: اسحب للتحرك، واستخدم + و − للتكبير">
-<div class="at-world"><svg class="at-lines" aria-hidden="true"></svg><div class="at-bands" aria-hidden="true"></div><div class="at-pills"></div><div class="at-nodes"></div></div>
+<div class="at-pills"></div>
 <div class="at-heads" aria-hidden="true"></div>
+<p class="at-load">يُحمّل الأطلس…</p>
 <div class="at-zoom"><button type="button" data-z="in" aria-label="تكبير">+</button><button type="button" data-z="out" aria-label="تصغير">−</button><button type="button" data-z="fit" aria-label="الخريطة كاملة">⤢</button><span class="at-zl"></span></div>
-<div class="at-leg"><b class="at-lv"></b><span>اسحب لتتحرك، واقرص أو استخدم + و − للتكبير</span><span>حجم الدائرة = مكانة الشخص في القصة</span></div>
+<div class="at-leg"><b class="at-lv"></b><span>اسحب لتتحرك، واقرص أو استخدم + و − للتكبير</span><span>حجم الدائرة = كم مرة يُذكر الشخص</span></div>
 <div class="at-mini"><small>أين أنت في القصة</small><svg viewBox="0 0 240 76" aria-hidden="true"></svg></div>
 </div>
 <aside class="at-panel" hidden aria-live="polite"></aside>
+<p class="at-src">الأسماء ومراجعها وصلات العائلة من قائمة أسماء العلم في <a href="https://github.com/STEPBible/STEPBible-Data" rel="noopener">STEPBible</a> (تندل هاوس، كامبريدج، رخصة CC BY 4.0)، والأسماء العربية كما يكتبها نص فاندايك. لا تظهر صلة إلا إذا ذكرت آية واحدة الشخصين معاً.</p>
 <noscript><p class="at-ns">الأطلس يحتاج إلى JavaScript. يمكنك تصفح <a href="${u}people.html">صفحة الشخصيات</a>.</p></noscript>
 </div>
-<script type="application/json" id="atdata">${JSON.stringify(P).replace(/</g, '\\u003c')}</script>
 <script src="${u}assets/atlas.js" defer></script>`;
 }
