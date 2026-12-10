@@ -695,3 +695,28 @@ html.pmsh-on{overflow:hidden}
 .at-cv{position:absolute;inset:0;display:block;touch-action:none}
 .at-pills{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .at-pills .at-pill{position:absolute;top:0;left:0;transform:none;pointer-events:auto}
+/* atlas v3: a sky. Full height, deep background, era colours, light layer on top */
+.at{height:calc(100vh - 64px);background:#07080D}
+.at.is-full{height:100vh}
+.at-stage{background:radial-gradient(ellipse at 50% 45%,#141826 0%,#0A0C13 55%,#06070B 100%)}
+.at-stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 72% 34%,#fff6,transparent),radial-gradient(1px 1px at 38% 76%,#fff5,transparent),radial-gradient(1px 1px at 88% 82%,#fff6,transparent),radial-gradient(1px 1px at 55% 12%,#fff5,transparent),radial-gradient(1px 1px at 22% 58%,#fff4,transparent)}
+.at-cv.fx{pointer-events:auto}
+.at-top{background:rgba(7,8,13,.92)}
+.at-head{position:absolute;top:0;left:0;width:220px;transition:opacity .4s}
+.at-head b{color:var(--ec,#D9B66A);text-shadow:0 0 18px color-mix(in srgb,var(--ec,#D9B66A) 60%,transparent),0 2px 6px #000}
+.at-head.sm small{display:none}
+.at-pills .at-pill{opacity:0;animation:atPill .35s ease-out forwards;backdrop-filter:blur(6px);background:rgba(10,11,16,.82);box-shadow:0 0 14px color-mix(in srgb,var(--k) 45%,transparent)}
+@keyframes atPill{from{opacity:0;transform:scale(.8)}to{opacity:1}}
+.pd{background:#0F1116;color:var(--ec,#F7F3EA);box-shadow:0 0 0 2px var(--ec,#D9B66A),0 0 18px color-mix(in srgb,var(--ec,#D9B66A) 50%,transparent)}
+.pd.big{box-shadow:0 0 0 3px var(--ec,#D9B66A),0 0 26px color-mix(in srgb,var(--ec,#D9B66A) 55%,transparent)}
+.at-mini svg{height:auto}
+.at-zoom button[data-z="full"]{font-size:18px}
+.at-zoom button[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.at-pills .at-pill{animation:none;opacity:1}}
+.at-pills .at-pill{max-width:240px;font-size:12px;padding:3px 10px;border-width:1.5px}
+@media (max-width:760px){
+  .at-mini{display:none}
+  .at-zoom{bottom:12px;right:12px;gap:4px}.at-zoom button{width:40px;height:40px;font-size:19px;border-radius:12px}
+  .at-panel{max-height:56%}
+  .at-tt h1{font-size:22px}
+}

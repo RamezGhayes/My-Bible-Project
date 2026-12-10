@@ -144,31 +144,37 @@ export function atlasData({ names, list, hasPage, imgOf, hrefOf, treeLinks, rela
   return { N, L, alias, tog, stats: { famKept, famNoVerse } };
 }
 
-// layout at build time: era columns right to left, width by how many people they hold; inside a column, order of first
-// appearance from top to bottom, then a short force pass so linked people sit near each other without overlapping
+// layout at build time, a "galaxy": each era is a round cluster, placed right to left in the order of the story and
+// staggered up and down so the map stays wide but not endless. Inside a cluster the people most named sit near the
+// middle (a sunflower spiral), then a force pass pulls family and companions together and keeps everyone apart.
 export function atlasLayout(D) {
   const cols = ERAS.map(() => []);
   for (const n of D.N.values()) cols[n.era].push(n);
-  const widths = cols.map((c) => Math.max(300, Math.round(Math.sqrt(c.length) * 78)));
-  const H = Math.round(widths.reduce((a, b) => a + b, 0) * 0.62);
-  const W = widths.reduce((a, b) => a + b, 0);
-  let right = W; const eras = ERAS.map((e, i) => { const x2 = right; right -= widths[i]; return { name: e[0], books: e[1], x1: right, x2, w: widths[i], count: cols[i].length }; });
-  let s = 11; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const SP = 34; // room per person
+  const R = cols.map((c) => Math.max(260, Math.sqrt(c.length) * SP * 0.62 + 80));
+  // centres: right to left, alternating above and below a middle line, close enough to read as one sky
+  const cx = [], cy = []; let x = 0;
+  R.forEach((r, i) => { x = i === 0 ? r : x + (R[i - 1] + r) * 0.62 + 40; cx.push(x); cy.push((i % 2 ? 1 : -1) * (R[i - 1] || r) * 0.95); });
+  const pad = 220, minY = Math.min(...cy.map((y, i) => y - R[i])) - pad, maxY = Math.max(...cy.map((y, i) => y + R[i])) + pad;
+  const W = Math.round(x + R.at(-1) + pad * 2), H = Math.round(maxY - minY);
+  // right to left: the first era sits at the right edge
+  const eras = ERAS.map((e, i) => ({ name: e[0], books: e[1], cx: Math.round(W - pad - cx[i]), cy: Math.round(cy[i] - minY), r: Math.round(R[i]), count: cols[i].length }));
   const adj = new Map(); for (const o of D.L) { if (!adj.has(o.a)) adj.set(o.a, []); if (!adj.has(o.b)) adj.set(o.b, []); adj.get(o.a).push(o.b); adj.get(o.b).push(o.a); }
-  cols.forEach((c, ci) => { const e = eras[ci]; c.sort((a, b) => a.ord - b.ord || b.c - a.c); c.forEach((n, i) => { n.y0 = 140 + ((i + 0.5) / c.length) * (H - 240); n.x = n.christ ? (e.x1 + e.x2) / 2 : e.x1 + 40 + rnd() * (e.w - 80); n.y = n.y0; }); });
+  const GA = Math.PI * (3 - Math.sqrt(5));
   cols.forEach((c, ci) => {
-    const e = eras[ci], k = Math.sqrt(((e.w - 60) * (H - 200)) / Math.max(1, c.length)) * 0.5;
-    // a grid of buckets keeps the repulsion pass fast with a thousand people in one era
-    for (let it = 0, t = 40; it < 220; it++, t *= 0.985) {
-      const cell = k * 2.5, grid = new Map(), key = (x, y) => Math.floor(x / cell) + ':' + Math.floor(y / cell);
-      for (const n of c) { n.dx = 0; n.dy = 0; const g = key(n.x, n.y); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(n); }
-      for (const a of c) { const gx = Math.floor(a.x / cell), gy = Math.floor(a.y / cell); for (let ix = -1; ix <= 1; ix++) for (let iy = -1; iy <= 1; iy++) for (const b of grid.get((gx + ix) + ':' + (gy + iy)) || []) { if (b === a) continue; let dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 0.01; const f = (k * k) / d / 2; a.dx += (dx / d) * f; a.dy += (dy / d) * f; } }
+    const e = eras[ci];
+    c.sort((a, b) => (a.tier - b.tier) || (b.c - a.c) || (a.ord - b.ord));
+    c.forEach((n, i) => { const rr = Math.sqrt((i + 0.5) / c.length) * (e.r - 40), t = i * GA; n.x = n.christ ? e.cx : e.cx + Math.cos(t) * rr; n.y = n.christ ? e.cy : e.cy + Math.sin(t) * rr; });
+    const minD = n2 => (n2.tier <= 1 ? 46 : n2.tier === 2 ? 30 : 22);
+    for (let it = 0, t = 18; it < 160; it++, t *= 0.982) {
+      const cell = 60, grid = new Map(), key = (a, b) => a + ':' + b;
+      for (const n of c) { n.dx = 0; n.dy = 0; const g = key(Math.floor(n.x / cell), Math.floor(n.y / cell)); if (!grid.has(g)) grid.set(g, []); grid.get(g).push(n); }
+      for (const a of c) { const gx = Math.floor(a.x / cell), gy = Math.floor(a.y / cell); for (let ix = -1; ix <= 1; ix++) for (let iy = -1; iy <= 1; iy++) for (const b of grid.get(key(gx + ix, gy + iy)) || []) { if (b === a) continue; const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy) || 0.01, m = (minD(a) + minD(b)) / 2; if (d < m) { const f = (m - d) * 0.5; a.dx += (dx / d) * f; a.dy += (dy / d) * f; } } }
       for (const n of c) {
-        for (const o of adj.get(n.id) || []) { const m = D.N.get(o); if (!m) continue; const dx = m.x - n.x, dy = m.y - n.y, d = Math.hypot(dx, dy) || 1; const f = Math.min(d, 500) * 0.1; n.dx += (dx / d) * f; n.dy += (dy / d) * f; }
-        n.dy += (n.y0 - n.y) * 0.4;
+        for (const o of adj.get(n.id) || []) { const m = D.N.get(o); if (!m || m.era !== n.era) continue; const dx = m.x - n.x, dy = m.y - n.y, d = Math.hypot(dx, dy) || 1; if (d > 40) { n.dx += (dx / d) * Math.min(6, d * 0.02); n.dy += (dy / d) * Math.min(6, d * 0.02); } }
+        const ox = n.x - e.cx, oy = n.y - e.cy, od = Math.hypot(ox, oy) || 1; if (od > e.r - 30) { n.dx -= (ox / od) * (od - e.r + 30); n.dy -= (oy / od) * (od - e.r + 30); }
         if (n.christ) { n.dx = 0; n.dy = 0; }
-        const d = Math.hypot(n.dx, n.dy) || 1; n.x += (n.dx / d) * Math.min(d, t); n.y += (n.dy / d) * Math.min(d, t);
-        n.x = Math.max(e.x1 + 30, Math.min(e.x2 - 30, n.x)); n.y = Math.max(120, Math.min(H - 50, n.y));
+        const d = Math.hypot(n.dx, n.dy); if (d > 0) { n.x += (n.dx / d) * Math.min(d, t); n.y += (n.dy / d) * Math.min(d, t); }
       }
     }
   });
@@ -185,7 +191,7 @@ export function atlasFiles(D, Lay, { verseText, refLabel, refHref, books }) {
   const short = (s, n = 160) => clip(String(s || '').split(/(?<=[.؟!])\s/)[0], n);
   const nodes = ids.map((id) => { const n = D.N.get(id); return [id, n.label, n.era, n.tier, Math.round(n.x), Math.round(n.y), n.img || '', n.h || '', n.prof ? n.prof.role : '', n.c || (n.apps || []).length, n.g === 'f' ? 1 : 0]; });
   const links = D.L.map((o) => [ix.get(o.a), ix.get(o.b), o.k, o.s, o.ref ? refLabel(o.ref) : '', o.ref ? refHref(o.ref, 0) : '']);
-  const data = { n: nodes, l: links, eras: Lay.eras.map((e) => [e.name, e.books, e.x1, e.w, e.count]), W: Lay.W, H: Lay.H, al: Object.fromEntries(D.alias) };
+  const data = { n: nodes, l: links, eras: Lay.eras.map((e) => [e.name, e.books, e.cx, e.cy, e.r, e.count]), W: Lay.W, H: Lay.H, al: Object.fromEntries(D.alias) };
   const per = new Map();
   for (const id of ids) {
     const n = D.N.get(id), F = n.fam;
@@ -222,8 +228,8 @@ export function atlasBody(D, u = '') {
 <div class="at-pills"></div>
 <div class="at-heads" aria-hidden="true"></div>
 <p class="at-load">يُحمّل الأطلس…</p>
-<div class="at-zoom"><button type="button" data-z="in" aria-label="تكبير">+</button><button type="button" data-z="out" aria-label="تصغير">−</button><button type="button" data-z="fit" aria-label="الخريطة كاملة">⤢</button><span class="at-zl"></span></div>
-<div class="at-leg"><b class="at-lv"></b><span>اسحب لتتحرك، واقرص أو استخدم + و − للتكبير</span><span>حجم الدائرة = كم مرة يُذكر الشخص</span></div>
+<div class="at-zoom"><button type="button" data-z="in" aria-label="تكبير">+</button><button type="button" data-z="out" aria-label="تصغير">−</button><button type="button" data-z="fit" aria-label="الخريطة كاملة">⌂</button><button type="button" data-z="full" aria-label="ملء الشاشة">⤢</button><span class="at-zl"></span></div>
+<div class="at-leg"><b class="at-lv"></b><span>اسحب لتتحرك، واقرص أو استخدم + و − للتكبير</span><span>لون كل نجم = عصره، وحجمه = كم مرة يُذكر</span></div>
 <div class="at-mini"><small>أين أنت في القصة</small><svg viewBox="0 0 240 76" aria-hidden="true"></svg></div>
 </div>
 <aside class="at-panel" hidden aria-live="polite"></aside>
