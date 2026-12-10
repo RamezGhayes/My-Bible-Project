@@ -137,3 +137,25 @@ export function loginBody(original) {
 <p class="lgs">هذه المزايا تأتي مع الحساب حين يُفعَّل قريباً.</p>
 <a class="b13-btn pri" href="index.html">المتابعة بدون حساب ${ARROW}</a></div></div></section>`;
 }
+
+// Topics: one topic traced as a gold thread across the 66 books, from the topic's own key texts (content/topics).
+import { books as ALLB, parseRef, refHref } from '../lib.mjs';
+export function topicThread(topicById, depth = 0) {
+  const ids = ['glory', 'covenant', 'promise', 'atonement', 'justification'].filter((id) => topicById[id]);
+  const X = (o) => 1148 - (o - 1) * 17.4; // Genesis on the right
+  const bars = ALLB.map((b) => { const h = 10 + ((b.order * 29) % 17); return `<rect x="${(X(b.order) - 6).toFixed(1)}" y="${202 - h}" width="12" height="${h}" rx="2" fill="${b.testament === 'ot' ? '#7E6A45' : '#E6DFCF'}"/>`; }).join('');
+  const one = (id, k) => {
+    const t = topicById[id];
+    const nodes = [...t.keys].map((r) => ({ r, p: parseRef(r) })).sort((a, b) => a.p.book.order - b.p.book.order || a.p.ch - b.p.ch).map(({ r, p }, i) => ({ r, i, x: X(p.book.order), y: 130 - (i % 3) * 38 }));
+    let d = `M${nodes[0].x},${nodes[0].y}`;
+    for (let i = 1; i < nodes.length; i++) { const a = nodes[i - 1], b = nodes[i], m = ((a.x + b.x) / 2).toFixed(1); d += ` C${m},${a.y} ${m},${b.y} ${b.x},${b.y}`; }
+    const svg = `<svg class="b13-th" viewBox="0 0 1160 236" role="img" aria-label="${esc(t.ar)}: ${nodes.length} نصوص مفتاحية عبر الكتاب المقدس"><g>${bars}</g><path class="b13-thp" d="${d}"/>${nodes.map((n) => `<line x1="${n.x}" y1="${n.y}" x2="${n.x}" y2="186" stroke="#D9B66A" stroke-dasharray="2 3" opacity=".5"/><circle class="b13-thn" style="animation-delay:${(n.i * 0.25).toFixed(2)}s" cx="${n.x}" cy="${n.y}" r="11"/><text x="${n.x}" y="${n.y + 4}">${ar(n.i + 1)}</text>`).join('')}<text class="e" x="1160" y="230">التكوين</text><text class="s" x="0" y="230">الرؤيا</text></svg>`;
+    const cards = nodes.map((n) => { const tx = verseText(n.r); return `<a href="${refHref(n.r, depth)}"><b>${ar(n.i + 1)} · ${refLabel(n.r)}</b><span>${esc(tx.length > 90 ? tx.slice(0, 90).replace(/\s+\S*$/, '') + '…' : tx)}</span></a>`; }).join('');
+    return `<div class="b13-thw" data-thread="${id}"${k ? ' hidden' : ''}>${svg}<div class="b13-thc">${cards}</div><a class="b13-more" href="topics/${id}.html">صفحة الموضوع: ${esc(t.ar)} ${IC.chev}</a></div>`;
+  };
+  return `<section class="b13-thread" aria-labelledby="b13T"><div class="b13-thh"><div><p class="b13-k">خيط عبر الكتاب</p><h2 id="b13T">تتبّع موضوعاً من التكوين إلى الرؤيا</h2></div>
+<div class="b13-tabs" role="tablist" aria-label="اختر موضوعاً">${ids.map((id, k) => `<button type="button" role="tab" aria-selected="${k ? 'false' : 'true'}" data-thread-tab="${id}">${esc(topicById[id].ar)}</button>`).join('')}</div></div>
+${ids.map(one).join('')}
+<script>(function(){var s=document.currentScript.parentNode;[].forEach.call(s.querySelectorAll('[data-thread-tab]'),function(b){b.addEventListener('click',function(){var id=b.getAttribute('data-thread-tab');[].forEach.call(s.querySelectorAll('[data-thread-tab]'),function(o){o.setAttribute('aria-selected',o===b?'true':'false')});[].forEach.call(s.querySelectorAll('[data-thread]'),function(w){var on=w.getAttribute('data-thread')===id;w.hidden=!on;if(on){var p=w.querySelector('.b13-thp');p.style.animation='none';void p.getBoundingClientRect();p.style.animation=''}})})})})();</script>
+</section>`;
+}

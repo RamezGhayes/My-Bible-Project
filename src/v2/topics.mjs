@@ -2,6 +2,7 @@
 // reverse links (chapter -> topics).
 import { ar, esc, md, up, parseRef, refLabel, refHref, verseText, shortName, chapterHref } from '../lib.mjs';
 import { header, IC } from './ui.mjs';
+import { topicThread } from './v13pages.mjs';
 import { workId } from './library.mjs';
 import { glyph } from './explain.mjs';
 import F from '../../content/topics/foundations.mjs';
@@ -78,6 +79,7 @@ export function topicsIndex(depth = 0) {
 <div class="lib topics">
 <p class="lead">اكتشف الموضوعات الكتابية واللاهوتية، وتتبع ارتباطها عبر أسفار الكتاب المقدس. كل موضوع يبدأ من النص، ويتتبع الفكرة من العهد القديم إلى المسيح، ويربطك بالأصحاحات التي تشرحها.</p>
 <div class="lstats"><div><b>${ar(WCF.length)}</b><span>فصلاً من الإقرار</span></div><div><b>${ar(TOPICS.length)}</b><span>موضوعاً</span></div><div><b>${ar(nLinks)}</b><span>رابطاً بالأصحاحات</span></div></div>
+${topicThread(topicById, depth)}
 <section class="wcfi" id="wcf"><h2 class="lsec tbig">على ترتيب إقرار إيمان وستمنستر</h2><p class="lnote">إقرار وستمنستر (1647) من أوضح الملخصات المُصلحة للتعليم الكتابي، وهو مرتب في ٣٣ فصلاً تبدأ بالكتاب المقدس وتنتهي بالدينونة الأخيرة. كل فصل هنا له صفحة تشرح ما يعلّمه الإقرار بلغة بسيطة، مع الشواهد، ثم تتعمق في الموضوع من الكتاب كله.</p><ol class="wcfl">${WCF.map((c) => { const t = topicById[c.id]; return `<li><a class="g${t.group}" href="${topicHref(t, depth)}"><span>${ar(c.n)}</span><b>${esc(c.ar)}</b>${t.ar !== c.ar ? `<small>${esc(t.ar)}</small>` : ''}</a></li>`; }).join('')}</ol>
 <h3 class="tsub tbig2">موضوعات مكمّلة</h3><p class="lnote">موضوعات كتابية تتقاطع مع فصول الإقرار وتعمّقها.</p><div class="wcfx">${EXTRA.map((id) => `<a class="g${topicById[id].group}" href="${topicHref(topicById[id], depth)}">${esc(topicById[id].ar)}</a>`).join('')}</div></section>
 <h2 class="lsec tbig">كل الموضوعات</h2>
