@@ -230,13 +230,13 @@ export function atlasBody(D, u = '') {
 <header class="at-top"><div class="at-tt"><h1>أطلس الشخصيات</h1><small>${ar(people)} شخصية مسمّاة في الكتاب · ${ar(fam)} صلة بآياتها</small></div>
 <label class="at-q"><span class="vh">ابحث عن شخص</span><input type="search" placeholder="ابحث: داود، راعوث، بطرس…" autocomplete="off" aria-controls="at-hits"><div class="at-hits" id="at-hits" role="listbox" hidden></div></label>
 <div class="at-tools" role="group" aria-label="العرض"><button type="button" data-ts="-1" aria-label="تصغير الخط">أ−</button><button type="button" data-ts="1" aria-label="تكبير الخط">أ+</button><button type="button" data-all aria-pressed="false">كل الأسماء</button></div>
-<div class="at-kinds" role="group" aria-label="نوع الصلة">${[['f', 'العائلة'], ['m', 'زواج'], ['t', 'معلّم وتلميذ'], ['c', 'مواجهة'], ['e', 'حدث جمعهما'], ['v', 'في آية واحدة']].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="true"><i class="k-${k}"></i>${t}</button>`).join('')}</div></header>
+<div class="at-kinds" role="group" aria-label="نوع الصلة">${[['f', 'العائلة'], ['m', 'زواج'], ['t', 'معلّم وتلميذ'], ['c', 'مواجهة'], ['e', 'حدث جمعهما'], ['v', 'في آية واحدة']].map(([k, t]) => `<button type="button" data-kind="${k}" aria-pressed="${k === 'v' ? 'false' : 'true'}"><i></i>${t}</button>`).join('')}</div></header>
 <div class="at-stage" tabindex="0" aria-label="الخريطة: اسحب للتحرك، واستخدم + و − للتكبير">
 <div class="at-pills"></div>
 <div class="at-heads" aria-hidden="true"></div>
 <p class="at-load">يُحمّل الأطلس…</p>
 <div class="at-zoom"><button type="button" data-z="in" aria-label="تكبير">+</button><button type="button" data-z="out" aria-label="تصغير">−</button><button type="button" data-z="fit" aria-label="الخريطة كاملة">⌂</button><button type="button" data-z="full" aria-label="ملء الشاشة">⤢</button><span class="at-zl"></span></div>
-<div class="at-leg"><b class="at-lv"></b><span>اسحب لتتحرك، واقرص أو استخدم + و − للتكبير</span><span>لون كل نجم = عصره، وحجمه = كم مرة يُذكر</span></div>
+<div class="at-leg"><b class="at-lv"></b><span>اختر أي شخص لترى صلاته، واضغط مرتين للتكبير</span></div>
 <div class="at-mini"><small>أين أنت في القصة</small><svg viewBox="0 0 240 76" aria-hidden="true"></svg></div>
 </div>
 <aside class="at-panel" hidden aria-live="polite"></aside>

@@ -754,3 +754,60 @@ html.pmsh-on{overflow:hidden}
   .at-panel .grip::after{content:"";position:absolute;left:50%;top:9px;width:48px;height:5px;margin-left:-24px;border-radius:3px;background:#CFC5AE}
   .at-panel .ph{padding-top:4px}
 }
+
+/* ===== v13.1 أطلس الشخصيات: أهدأ وأوضح (11 ديسمبر) =====
+   كل نوع صلة له لون واحد في الفلتر وفي الخطوط وفي أسماء الدائرة، وشريط العصور تحت يأخذك لكل عصر بضغطة. */
+.at-kinds{gap:8px}
+.at-kinds button{--k:#888;gap:8px;min-height:40px;padding:0 14px 0 12px;background:color-mix(in srgb,var(--k) 22%,#10121A);border:1.5px solid color-mix(in srgb,var(--k) 75%,transparent);color:#fff;transition:background .2s,opacity .2s,transform .15s}
+.at-kinds button:hover{background:color-mix(in srgb,var(--k) 34%,#10121A);transform:translateY(-1px)}
+.at-kinds button i{width:12px;height:12px;background:var(--k) !important;box-shadow:0 0 10px var(--k)}
+.at-kinds button small{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--k) 30%,transparent);color:color-mix(in srgb,var(--k) 55%,#fff)}
+.at-kinds button[aria-pressed=false]{background:transparent;border-style:dashed;border-color:color-mix(in srgb,var(--k) 45%,transparent);color:#8C877C}
+.at-kinds button[aria-pressed=false] i{background:transparent !important;box-shadow:inset 0 0 0 2px var(--k)}
+.at-kinds button[aria-pressed=false] small{opacity:.6}
+.at-kinds button:focus-visible{outline:2px solid var(--k);outline-offset:2px}
+.k-f{--k:#F2C14E}.k-m{--k:#FF6FA8}.k-t{--k:#5FA8FF}.k-c{--k:#FF6B4A}.k-e{--k:#3DDC97}.k-v{--k:#B79CFF}
+/* the sentence of one link: only the one you point at */
+.at-pills .at-pill{display:none}
+.at-pills .at-pill.hov{display:block;opacity:1;animation:none;z-index:4;background:color-mix(in srgb,var(--k) 88%,#000);color:#0B0C10;font-weight:700;border-color:var(--k);box-shadow:0 6px 24px rgba(0,0,0,.6),0 0 18px color-mix(in srgb,var(--k) 55%,transparent)}
+/* the era rail */
+.at-rail{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(12,14,20,.86);border:1px solid rgba(247,243,234,.12);backdrop-filter:blur(8px);max-width:calc(100% - 420px);overflow-x:auto;scrollbar-width:none}
+.at-rail::-webkit-scrollbar{display:none}
+.at-rail button{--ec:#ccc;flex:none;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:0;background:transparent;color:#D8D2C4;font:inherit;font-size:13px;cursor:pointer;transition:background .2s,color .2s}
+.at-rail button i{width:9px;height:9px;border-radius:50%;background:var(--ec);box-shadow:0 0 8px var(--ec)}
+.at-rail button small{font-size:11px;color:#8C877C}
+.at-rail button:hover{background:color-mix(in srgb,var(--ec) 18%,transparent);color:#fff}
+.at-rail button.cur{background:color-mix(in srgb,var(--ec) 28%,transparent);color:#fff;box-shadow:inset 0 0 0 1.5px var(--ec)}
+.at-rail button.cur small{color:color-mix(in srgb,var(--ec) 60%,#fff)}
+.at-rail button:focus-visible{outline:2px solid var(--ec);outline-offset:1px}
+/* the hint: one quiet line at the top instead of a box */
+.at-leg{top:12px;bottom:auto;right:50%;transform:translateX(50%);flex-direction:row;align-items:center;gap:10px;padding:6px 14px;border-radius:999px;background:rgba(12,14,20,.72);border-color:rgba(247,243,234,.1);font-size:12.5px;white-space:nowrap;pointer-events:none;transition:opacity .3s}
+.at.has-sel .at-leg{opacity:0}
+.at-lv{font-size:12.5px}
+.at-mini{bottom:16px;width:220px;padding:8px;background:rgba(12,14,20,.86)}.at-mini svg{width:204px}
+.at-zoom{bottom:16px}
+.at-panel a[target=_blank]{cursor:pointer}
+@media (max-width:1100px){.at-rail{max-width:calc(100% - 150px);left:16px;transform:none}.at-mini{display:none}}
+@media (max-width:760px){
+  .at-kinds button{min-height:36px;padding:0 10px;font-size:12.5px}.at-kinds button small{display:none}
+  .at-rail{bottom:auto;top:10px;left:10px;right:10px;max-width:none}
+  .at-rail button{min-height:34px;padding:0 10px;font-size:12.5px}.at-rail button small{display:none}
+  .at-leg{display:none}
+}
+.at-kinds{flex:1 1 100%;order:5}
+.at-top{row-gap:8px;padding-bottom:12px}
+.at-mini{display:none !important}
+.at-rail{max-width:calc(100% - 160px)}
+.at.has-sel .at-heads{opacity:0;transition:opacity .3s}
+@media (max-width:760px){.at-rail{max-width:none}}
+@media (max-width:760px){
+  .at-top{gap:6px 8px;padding:8px 10px 8px}
+  .at-tt{flex:1 1 auto;min-width:0}.at-tt h1{font-size:20px}
+  .at-tools{order:2;gap:4px}.at-tools button{min-height:34px;min-width:36px;padding:0 9px;font-size:13px}
+  .at-q{order:3;flex:1 1 100%}.at-q input{height:40px;font-size:14px}
+  .at-kinds{order:4;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-10px;padding:0 10px 2px}.at-kinds::-webkit-scrollbar{display:none}
+  .at-kinds button{flex:none;min-height:34px}
+  .at-rail{top:8px}
+  .at-zoom{bottom:auto;top:56px}.at-zoom button{width:38px;height:38px}
+}
+@media (max-width:760px){.at.has-sel .at-zoom{display:none}}
