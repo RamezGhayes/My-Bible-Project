@@ -6,7 +6,8 @@ import { blocks } from './render.mjs';
 import { page, header, IC, plain, clip, firstSentences, chWord, bkWord, vWord, secWord, countWord, BRAND } from './v2/ui.mjs';
 import { homeHero, homeSections, visionBody, whoBody, notFoundBody, loginBody, exploreBody } from './v2/v13pages.mjs';
 import { TOTAL as EP_TOTAL } from './v2/episodes.mjs';
-import { networkData, layout as networkLayout, networkBody } from './v2/network.mjs';
+import { atlasData, atlasLayout, atlasFiles, atlasBody } from './v2/atlas.mjs';
+import RELATIONS, { EXTRA as REL_EXTRA } from '../content/people/relations.mjs';
 import { buildPeople, cardTemplate, cleanName } from './v2/people.mjs';
 import { paulMapPage } from './v2/paulmap.mjs';
 import { studyRefs } from './v2/studyrefs.mjs';
@@ -789,12 +790,14 @@ function treeHtml() {
     pages[tid] = { href: personHref(p, 0), img: PIMG.has(pid) ? `assets/${PIMG.get(pid)}` : '' };
   }
   write('tree.html', page({ title: 'شجرة العائلة', depth: 0, nav: 'explore', body: treePage({ profiles, pages }), cls: 'v3' }));
-  // v13: people connections map (family links from the tree + people who appear together in a chapter study)
-  const ND = networkData({ list: PEOPLE.list, hasPage, imgOf: (id) => (PIMG.has(id) ? `assets/${PIMG.get(id)}` : ''), hrefOf: (p) => personHref(p, 0), links: treeLinks(), treeToPerson: (t) => (profiles[t] ? t : TREE_PEOPLE[t] || '') });
-  const NL = networkLayout(ND);
-  for (const [id, m] of ND.apps) if (ND.idx.has(id)) { const f = path.join(DIST, 'assets/net', id + '.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(m)); }
-  write('network.html', page({ title: 'شبكة الشخصيات', depth: 0, nav: 'explore', body: networkBody(ND, NL), cls: 'v3 b13p nwpage' }));
-  console.log(`network: ${ND.nodes.length} people, ${ND.edges.length} links`);
+  // v13: «أطلس الشخصيات»: every person in the studies on one zoomable map (src/v2/atlas.mjs)
+  const AD = atlasData({ list: PEOPLE.list, hasPage, imgOf: (id) => (PIMG.has(id) ? `assets/${PIMG.get(id)}` : ''), hrefOf: (p) => personHref(p, 0), treeLinks: treeLinks(), treeToPerson: (t) => (profiles[t] ? t : TREE_PEOPLE[t] || ''), relations: RELATIONS, extra: REL_EXTRA, books });
+  const AF = atlasFiles(AD, atlasLayout(AD));
+  for (const [id, m] of AF.per) { const f = path.join(DIST, 'assets/atlas', id.replace(/:/g, '_') + '.json'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(m)); }
+  write('atlas.html', page({ title: 'أطلس الشخصيات', depth: 0, nav: 'explore', body: atlasBody(AF.page), cls: 'v3 atpage' }));
+  // the earlier connections page now opens the atlas at the same person
+  write('network.html', `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>أطلس الشخصيات</title><meta name="robots" content="noindex"><script>location.replace('atlas.html'+(location.hash||''))</script></head><body><p><a href="atlas.html">أطلس الشخصيات</a></p></body></html>`);
+  console.log(`atlas: ${AF.page.n.length} people, ${AF.page.l.length} links`);
 }
 treeHtml();
 write('glossary.html', page({ title: 'القاموس: كلمات الكتاب الصعبة', depth: 0, nav: 'explore', body: glossaryPage(0), cls: 'v3' }));

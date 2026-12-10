@@ -126,7 +126,7 @@ export function treePage({ profiles, pages = {}, depth = 0 }) {
   const imgOf = (p) => (profiles[p.id] && profiles[p.id].img) || (pages[p.id] && pages[p.id].img) || '';
   const btn = (p, cls, r = '') => { rel[p.id] = r; const im = p.id === 'mary' || p.id === 'jesus' ? '' : imgOf(p); return `<button type="button" class="tq ${cls}${profiles[p.id] || pages[p.id] ? ' pf' : ''}${im ? ' t13av' : ''}" data-node="${p.id}" aria-pressed="false">${im ? `<img src="${im}" alt="" loading="lazy">` : ''}<span class="tqt">${r ? `<small>${esc(r)}</small>` : ''}<b>${esc(p.n)}</b></span></button>`; };
   const netId = (p) => (profiles[p.id] ? p.id : ((pages[p.id] && pages[p.id].href.match(/people\/([^/]+)\.html/)) || [])[1] || 't:' + p.id);
-  const netLink = (p) => `<a class="tpl tnet" href="network.html#${encodeURIComponent(netId(p))}">دائرته في شبكة الشخصيات ‹</a>`;
+  const netLink = (p) => `<a class="tpl tnet" href="atlas.html#${encodeURIComponent(netId(p))}">مكانه في أطلس الشخصيات ‹</a>`;
   const row = (r) => {
     gen += 1;
     const side = (xs) => (xs || []).map(([rl, p]) => btn(p, 'sd', rl)).join('');
@@ -155,7 +155,7 @@ export function treePage({ profiles, pages = {}, depth = 0 }) {
   return `${header({ back: 'index.html', title: 'شجرة العائلة' })}
 <div class="tr3 tr4">
 <aside class="tr3a"><div class="tahd"><span class="ey">شجرة العائلة · من آدم إلى المسيح</span><h1>نسل الوعد</h1>
-<a class="tnetcta" href="network.html">شبكة الشخصيات: كل الصلات، لا العائلة وحدها ‹</a>
+<a class="tnetcta" href="atlas.html">أطلس الشخصيات: كل الصلات، لا العائلة وحدها ‹</a>
 <nav class="tjump" aria-label="المراحل">${ERAS.map((e) => `<a href="#${e.id}">${esc(e.t)}</a>`).join('')}</nav></div>
 <div class="tsheet"><button type="button" class="tclose" aria-label="إغلاق">${'×'}</button><div class="slot" aria-live="polite">${card(start)}</div></div>
 <details class="tabout"><summary>كيف تقرأ الشجرة؟</summary><p>الخط الأحمر في الوسط هو نسب المسيح جيلاً بعد جيل، مرقّماً بالترتيب: من آدم إلى إبراهيم كما في التكوين ٥ و١١، ومن إبراهيم إلى المسيح كما في متى ١. وحوله الزوجات والإخوة وأهم الأقارب. اضغط أي اسم لترى الآية التي تذكره.</p><p class="tnum">الأرقام ترتيب الأسماء في هذه القائمة، لا العدد الفعلي للأجيال: الأنساب في الكتاب تختصر أحياناً، ومتى نفسه يحذف بعض الأسماء.</p>

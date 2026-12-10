@@ -261,7 +261,7 @@ export function exploreBody({ people = 0, topics = 0, gloss = 0, episodes = 0 } 
     people: ['people.html', 'الشخصيات', 'بطاقة لكل شخص في الأصحاحات المدروسة، وأين يظهر.', people ? `${A(people)} شخصية` : ''],
     topics: ['topics.html', 'الموضوعات', 'العقائد الكتابية بترتيب إقرار وستمنستر، وخيط كل عقيدة عبر الكتاب.', topics ? `${A(topics)} موضوعاً` : ''],
     glossary: ['glossary.html', 'القاموس', 'كلمات فاندايك الصعبة، بمعناها ومصدرها.', gloss ? `${A(gloss)} كلمة` : ''],
-    network: ['network.html', 'شبكة الشخصيات', 'كل شخص ومع من ارتبط: بالعائلة أو بحدث جمعهما. اضغط على أي صلة لترى ماذا حدث.', ''],
+    network: ['atlas.html', 'أطلس الشخصيات', 'خريطة كبيرة لكل الشخصيات بترتيب ظهورها، ومن ارتبط بمن: بالعائلة أو الزواج أو حدث جمعهما.', ''],
     library: ['library.html', 'المكتبة', 'كتب ومراجع مُصلَحة لمن يريد أن يتوسع.', '']
   };
   const card = (k, big) => { const [h, t, d, n] = T[k]; return `<a class="b13-xc${big ? ' big' : ''}" href="${h}" data-rv><span class="art">${EXI[k]}</span><span class="tx"><b>${t}</b><span>${d}</span><span class="ft">${n ? `<em>${n}</em>` : '<em></em>'}<i aria-hidden="true">←</i></span></span></a>`; };
