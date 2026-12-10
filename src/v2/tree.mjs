@@ -130,7 +130,13 @@ export function treePage({ profiles, pages = {}, depth = 0 }) {
     const br = (r.br || []).map((b) => `<div class="tbr"><span class="tbt">${esc(b.t)}</span><div class="tbc">${b.g.map((gr) => `<span class="tbg">${gr.map((p) => btn(p, 'sd', '')).join('')}</span>`).join('<i aria-hidden="true">←</i>')}</div></div>`).join('');
     return `<li class="trw${r.end ? ' end' : ''}"><div class="tw">${side(r.w)}</div><div class="tsp">${btn(r.s, `ln${r.end ? ' xch' : ''}`)}<span class="tg" aria-label="الجيل ${ar(gen)}">${ar(gen)}</span></div><div class="tk">${side(r.k)}${br}</div></li>`;
   };
-  const body = ERAS.map((e) => `<section class="ter" id="${e.id}"><header><span class="ey">${esc(e.r)}</span><h2>${esc(e.t)}</h2><p>${esc(e.d)}</p></header><ol class="tls">${e.rows.map(row).join('')}</ol></section>`).join('');
+  const EC = ['#8C2F1E', '#9A5A24', '#A9823A', '#4E5D32', '#2F4A7A', '#5A4570', '#7A6232', '#34496B'];
+  const genWord = (n) => (n === 1 ? 'جيل واحد' : n === 2 ? 'جيلان' : n <= 10 ? `${ar(n)} أجيال` : `${ar(n)} جيلاً`);
+  // v13 ribbon: the whole line at a glance, one mark per generation, coloured by era; tap a mark to go to that person
+  let g0 = 0;
+  const ribbon = `<div class="t13-top"><div class="t13-rib" role="group" aria-label="الخط كله من آدم إلى المسيح">${ERAS.map((e, ei) => `<div class="t13-era" style="--c:${EC[ei % EC.length]};flex:${e.rows.length}"><div class="t13-bars">${e.rows.map((r) => { g0 += 1; return `<button type="button" data-go="${r.s.id}" title="${ar(g0)}. ${esc(r.s.n)}" aria-label="${esc(r.s.n)}، الجيل ${ar(g0)}"></button>`; }).join('')}</div><a href="#${e.id}">${esc(e.t)}</a></div>`).join('')}</div>
+<label class="t13-find"><span class="vh">ابحث عن اسم في الشجرة</span><input type="search" list="t13-names" placeholder="ابحث عن اسم: راعوث، يوشيا، زربابل…" autocomplete="off"><datalist id="t13-names">${[...new Set(all.map((p) => p.n))].map((n) => `<option value="${esc(n)}">`).join('')}</datalist></label></div>`;
+  const body = ERAS.map((e, ei) => `<section class="ter" id="${e.id}" style="--c:${EC[ei % EC.length]}"><header><span class="ey"><bdi>${esc(e.r)}</bdi> <span class="t13-gc">${genWord(e.rows.length)}</span></span><h2>${esc(e.t)}</h2><p>${esc(e.d)}</p></header><ol class="tls">${e.rows.map(row).join('')}</ol></section>`).join('');
 
   const card = (p) => {
     const pr = profiles[p.id], r = rel[p.id];
@@ -152,8 +158,9 @@ export function treePage({ profiles, pages = {}, depth = 0 }) {
 <div class="leg"><span><i class="ln"></i>نسب المسيح</span><span><i class="sd"></i>زوجة أو أم</span><span><i class="kn"></i>إخوة وأقارب</span><span><i class="dot" style="background:var(--gold)"></i>له صفحة شخصية</span></div></details>
 <template data-cards>${all.map((p) => `<div data-card="${p.id}">${card(p)}</div>`).join('')}</template>
 </aside>
-<div class="tr4s">${body}
+<div class="tr4s">${ribbon}${body}
 <div class="tnote"><b>عن النسبين في متى ولوقا</b><p>متى ١ يتتبع النسب من إبراهيم عبر سليمان والملوك إلى يوسف، ويقسمه ثلاث مجموعات من أربعة عشر جيلاً (مت ١: ١٧)، مع حذف بعض الأسماء كما كانت عادة كتابة الأنساب. ولوقا ٣ يصعد من يوسف إلى آدم عبر ناثان بن داود. والمفسرون يشرحون الفرق بأكثر من طريقة، أشهرها أن لوقا يتتبع نسب مريم، أو أن أحدهما يذكر النسب الشرعي والآخر الطبيعي. في الحالتين يسوع ابن داود بحسب الوعد.</p></div>
 </div>
-</div>`;
+</div>
+<script src="${'../'.repeat(depth)}assets/tree13.js" defer></script>`;
 }

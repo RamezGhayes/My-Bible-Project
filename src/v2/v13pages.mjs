@@ -176,3 +176,43 @@ export function overviewStrip(PARTS, EPISODES) {
   return `<section class="b13-ov" aria-labelledby="b13O"><div class="b13-ovs"><p id="b13O"><b>خط السلسلة</b> · كل خط درس، واللون جزؤه. اضغط جزءاً لتفتحه.</p><div class="b13-ovr">${groups}</div></div>${details}
 <script>(function(){var s=document.currentScript.parentNode;[].forEach.call(s.querySelectorAll('[data-ovp]'),function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-ovp');[].forEach.call(s.querySelectorAll('[data-ovp]'),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});[].forEach.call(s.querySelectorAll('[data-ovd]'),function(d){d.hidden=d.getAttribute('data-ovd')!==i})})})})();</script></section>`;
 }
+
+// ---------- Explore hub (v13, Dec 10): one illustrated card per tool, grouped, with a live count where there is one ----------
+// Drawings are simple line art in the brand gold; they move a little on hover. No figures of people, no depiction of Christ.
+const EXI = {
+  overview: `<svg viewBox="0 0 240 120" aria-hidden="true"><g class="ln">${[18, 30, 22, 44, 36, 28, 52, 40, 26, 58, 34, 46, 30, 38, 62, 42, 24, 48].map((h, i) => `<rect x="${12 + i * 12.4}" y="${100 - h}" width="8" height="${h}" rx="2" style="--i:${i}"/>`).join('')}</g><path class="base" d="M8 102H232"/></svg>`,
+  journey: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln draw" d="M14 86C50 86 52 34 90 34S128 86 164 86 196 40 226 40"/>${[[14, 86], [90, 34], [164, 86], [226, 40]].map(([x, y], i) => `<circle class="dot" cx="${x}" cy="${y}" r="6" style="--i:${i}"/>`).join('')}</svg>`,
+  tree: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln draw" d="M120 14V44M120 44H60V70M120 44H180V70M60 70H34V100M60 70H86V100M180 70V100"/>${[[120, 14], [60, 70], [180, 70], [34, 100], [86, 100], [180, 100]].map(([x, y], i) => `<circle class="dot" cx="${x}" cy="${y}" r="6" style="--i:${i}"/>`).join('')}</svg>`,
+  maps: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln" d="M20 24H220V100H20Z" stroke-dasharray="3 6"/><path class="ln draw" d="M46 84L70 60 104 72 132 42 170 56 198 34"/><path class="pin" d="M198 20c-7 0-12 5-12 11 0 9 12 19 12 19s12-10 12-19c0-6-5-11-12-11z"/><circle cx="198" cy="31" r="4" class="hole"/></svg>`,
+  paul: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln wave" d="M10 96q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0"/><path class="ln draw" d="M24 70C70 30 140 30 210 60" stroke-dasharray="4 6"/><g class="ship"><path d="M100 54h34l-6 10h-22z"/><path class="ln" d="M117 54V30l14 18h-14"/></g></svg>`,
+  harmony: `<svg viewBox="0 0 240 120" aria-hidden="true">${[0, 1, 2, 3].map((i) => `<g style="--i:${i}"><rect class="col" x="${22 + i * 52}" y="16" width="40" height="88" rx="6"/><path class="ln" d="M${30 + i * 52} ${34 + i * 3}h24M${30 + i * 52} ${46 + i * 3}h18"/></g>`).join('')}<path class="ln hl" d="M14 ${62}H226"/></svg>`,
+  people: `<svg viewBox="0 0 240 120" aria-hidden="true">${[[60, 60, 22], [120, 52, 28], [180, 60, 22], [90, 92, 14], [150, 92, 14]].map(([x, y, r], i) => `<circle class="ring" cx="${x}" cy="${y}" r="${r}" style="--i:${i}"/>`).join('')}</svg>`,
+  topics: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln draw" d="M16 90C46 20 80 100 120 50S190 20 224 70"/>${[[16, 90], [70, 62], [120, 50], [172, 34], [224, 70]].map(([x, y], i) => `<circle class="dot" cx="${x}" cy="${y}" r="5" style="--i:${i}"/>`).join('')}</svg>`,
+  glossary: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="ln" d="M120 28C100 18 64 16 40 22V100C64 94 100 96 120 106 140 96 176 94 200 100V22C176 16 140 18 120 28ZM120 28V106"/><path class="ln draw" d="M56 44h46M56 58h40M138 44h46M138 58h34M138 72h40"/></svg>`,
+  library: `<svg viewBox="0 0 240 120" aria-hidden="true"><path class="base" d="M20 104H220"/>${[[30, 50, 18], [52, 36, 14], [70, 58, 20], [94, 30, 16], [114, 46, 14], [132, 40, 22], [158, 56, 16], [178, 34, 18], [200, 52, 12]].map(([x, h, w], i) => `<rect class="bk" x="${x}" y="${104 - h - 30}" width="${w}" height="${h + 30}" rx="2" style="--i:${i}"/>`).join('')}</svg>`
+};
+export function exploreBody({ people = 0, topics = 0, gloss = 0, episodes = 0 } = {}) {
+  const A = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const T = {
+    overview: ['overview.html', 'نظرة عامة على الكتاب المقدس', 'الأسفار الستة والستون في صفحة تفاعلية، ثم القصة كلها في صفحات مصوّرة.', episodes ? `${A(episodes)} صفحة` : ''],
+    journey: ['journey.html', 'القصة في مراحل', 'تاريخ الفداء على خط واحد، من الخلق إلى الخليقة الجديدة.', ''],
+    tree: ['tree.html', 'شجرة العائلة', 'نسب المسيح من آدم، جيلاً بعد جيل.', ''],
+    maps: ['maps.html', 'الخرائط والشروح', 'المسكن، والضربات، ويوم الكفارة، والخروج، مرسومة ومشروحة.', ''],
+    paul: ['maps/paul.html', 'رحلات بولس', 'خريطة تفاعلية تتبع الرسول محطة بعد محطة.', ''],
+    harmony: ['harmony.html', 'الأناجيل جنباً إلى جنب', 'الحدث الواحد كما رواه متى ومرقس ولوقا ويوحنا.', ''],
+    people: ['people.html', 'الشخصيات', 'بطاقة لكل شخص في الأصحاحات المدروسة، وأين يظهر.', people ? `${A(people)} شخصية` : ''],
+    topics: ['topics.html', 'الموضوعات', 'العقائد الكتابية بترتيب إقرار وستمنستر، وخيط كل عقيدة عبر الكتاب.', topics ? `${A(topics)} موضوعاً` : ''],
+    glossary: ['glossary.html', 'القاموس', 'كلمات فاندايك الصعبة، بمعناها ومصدرها.', gloss ? `${A(gloss)} كلمة` : ''],
+    library: ['library.html', 'المكتبة', 'كتب ومراجع مُصلَحة لمن يريد أن يتوسع.', '']
+  };
+  const card = (k, big) => { const [h, t, d, n] = T[k]; return `<a class="b13-xc${big ? ' big' : ''}" href="${h}" data-rv><span class="art">${EXI[k]}</span><span class="tx"><b>${t}</b><span>${d}</span><span class="ft">${n ? `<em>${n}</em>` : '<em></em>'}<i aria-hidden="true">←</i></span></span></a>`; };
+  const G = [
+    ['story', 'القصة', 'الكتاب كله في خط واحد، من الخلق إلى المسيح.', ['overview', 'journey', 'tree']],
+    ['places', 'الأماكن', 'خرائط وشروح مصوّرة تضع كل حدث في مكانه.', ['maps', 'paul', 'harmony']],
+    ['refs', 'المراجع', 'أشخاص، وكلمات، وعقائد، ومكتبة مُصلَحة.', ['people', 'topics', 'glossary', 'library']]
+  ];
+  return `<section class="b13-xh"><div class="b13-w"><p class="b13-k">عشر أدوات حول النص</p><h1>استكشف</h1><p class="b13-lead">أدوات تساعدك على رؤية الكتاب كله: قصته، وأماكنه، وأشخاصه، وعقائده.</p>
+<nav class="b13-gl" aria-label="الأقسام">${G.map(([id, g]) => `<a href="#x-${id}"><i></i>${g}</a>`).join('')}</nav></div></section>
+${G.map(([id, g, gd, ks], gi) => `<section class="b13-xg" id="x-${id}"><div class="b13-w"><header><span class="n">${A(gi + 1)}</span><div><h2>${g}</h2><p>${gd}</p></div></header>
+<div class="b13-xgrid${ks.length === 4 ? ' four' : ''}">${ks.map((k, i) => card(k, gi === 0 && i === 0)).join('')}</div></div></section>`).join('')}`;
+}

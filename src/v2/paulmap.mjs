@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 import { ROOT, ar, esc, bookById, verseText, up } from '../lib.mjs';
 import { IC, firstSentences } from './ui.mjs';
+import { cardTemplate } from './people.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const MED = read('data/med-map.json');
@@ -27,11 +28,13 @@ export function paulMapPage({ depth, people, imgOf, personHref }) {
   const CRED = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/place-credits.json'), 'utf8'));
   const OK = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/place-approved.json'), 'utf8')));
   const P = (id) => people.find((p) => p.id === id);
+  const used = new Set();
   const pchip = (id) => {
     const p = P(id);
     if (!p) throw new Error(`paul map: unknown person ${id}`);
     const im = imgOf(id, depth);
-    return `<a class="pmp" href="${personHref(p, depth)}">${im ? `<img src="${im}" alt="" loading="lazy">` : `<i>${esc(p.mono)}</i>`}<span>${esc(p.prof ? p.prof.n : p.label)}</span></a>`;
+    used.add(id);
+    return `<a class="pmp" href="${personHref(p, depth)}" data-pm-person="${p.id}">${im ? `<img src="${im}" alt="" loading="lazy">` : `<i>${esc(p.mono)}</i>`}<span>${esc(p.prof ? p.prof.n : p.label)}</span></a>`;
   };
   const letter = (l) => {
     const b = bookById[l.b];
@@ -116,6 +119,11 @@ ${details ? `<details class="pmd"><summary>اعرف أكثر</summary>${details}
 <button type="button" class="pmplay" data-play>${play}<span>شاهد الرحلة</span></button>
 <p class="pmsrc">الخريطة: Natural Earth. مواقع المدن تقريبية.</p></div>
 </div>
+<div class="pmsheet" id="pmsheet" hidden role="dialog" aria-modal="true" aria-labelledby="pmsheet-n"><div class="pmsh-bg" data-pm-close></div>
+<div class="pmsh-p"><div class="pmsh-top"><button type="button" class="pmsh-x" data-pm-close aria-label="رجوع إلى الخريطة">${IC.back}<span>رجوع إلى الخريطة</span></button><b id="pmsheet-n"></b></div>
+<div class="pmsh-tabs" role="tablist"></div><div class="pmsh-c pin"></div>
+<a class="pmsh-full" href="#">الملف الكامل في صفحة الشخصيات ${IC.chev}</a></div></div>
+${[...used].map((id) => cardTemplate({ ...P(id), img: imgOf(id, depth) || P(id).img }, {}).replace(/src="(\.\.\/)+assets\//g, `src="${u}assets/`)).join('\n')}
 <script type="application/json" id="pmdata">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 </div>
 <script src="${u}assets/paulmap.js" defer></script>`;

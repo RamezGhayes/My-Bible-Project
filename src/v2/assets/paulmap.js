@@ -178,3 +178,29 @@
   if (m && D[m[1] - 1]) { J = m[1] - 1; buildSteps(); go(J, m[2] ? Math.min(+m[2] - 1, D[J].stops.length - 1) : -1, 'jump'); }
   else go(0, -1, 'jump');
 })();
+// v13 (Dec 10): a person opens in a sheet over the map, not on another page. Esc, the back button or the shade closes it,
+// and you stay on the same stop. «الملف الكامل» still opens the person's page for whoever wants it.
+(function () {
+  var sh = document.getElementById('pmsheet'); if (!sh) return;
+  var nm = sh.querySelector('#pmsheet-n'), tabs = sh.querySelector('.pmsh-tabs'), box = sh.querySelector('.pmsh-c'), full = sh.querySelector('.pmsh-full');
+  var LAB = ['البطاقة', 'من هو', 'قصته والمسيح'], last = null, faces = [];
+  var show = function (i) { box.innerHTML = faces[i] || ''; [].forEach.call(tabs.children, function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); }); box.scrollTop = 0; };
+  var open = function (a) {
+    var id = a.getAttribute('data-pm-person'), tpl = document.getElementById('pc-' + id); if (!tpl) return false;
+    var tmp = document.createElement('div'); tmp.appendChild(tpl.content.cloneNode(true));
+    faces = [].map.call(tmp.querySelectorAll('.f'), function (f) { return f.innerHTML; });
+    nm.textContent = tpl.getAttribute('data-name'); full.href = a.href; last = a;
+    tabs.innerHTML = ''; tabs.hidden = faces.length < 2;
+    faces.forEach(function (_, i) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = LAB[i] || String(i + 1); b.onclick = function () { show(i); }; tabs.appendChild(b); });
+    show(0); sh.hidden = false; document.documentElement.classList.add('pmsh-on');
+    requestAnimationFrame(function () { sh.classList.add('on'); sh.querySelector('.pmsh-x').focus(); });
+    return true;
+  };
+  var close = function () { sh.classList.remove('on'); document.documentElement.classList.remove('pmsh-on'); setTimeout(function () { sh.hidden = true; }, 250); if (last) last.focus(); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-pm-person]');
+    if (a && !(e.metaKey || e.ctrlKey || e.shiftKey) && open(a)) { e.preventDefault(); return; }
+    if (e.target.closest && e.target.closest('[data-pm-close]')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sh.hidden) close(); });
+})();

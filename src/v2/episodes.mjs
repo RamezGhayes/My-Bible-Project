@@ -3,9 +3,9 @@
 // Source: data/sources/overview-episodes.txt (the episode transcripts). Parsed at build time.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, ar, esc, books, chapterHref } from '../lib.mjs';
+import { ROOT, ar, esc, books, chapterHref, verseText } from '../lib.mjs';
 import { GROUP_COLOR } from './booksatlas.mjs';
-import { IC } from './ui.mjs';
+import { IC, chWord } from './ui.mjs';
 const SECT = (await import(path.join(ROOT, 'content/episode-sections.mjs'))).default;
 
 const ORD = { 'الأولى': 1, 'الثانية': 2, 'الثالثة': 3, 'الرابعة': 4, 'الخامسة': 5, 'السادسة': 6, 'السابعة': 7, 'الثامنة': 8, 'التاسعة': 9, 'العاشرة': 10, 'الحادية عشرة': 11, 'الثانية عشرة': 12, 'الثالثة عشرة': 13, 'الرابعة عشرة': 14, 'الخامسة عشرة': 15, 'السادسة عشرة': 16 };
@@ -48,7 +48,7 @@ function refsIn(t) {
   while ((m = REF_RE.exec(t))) { const b = bookOf(m[2]), ch = num(m[3]); if (b && ch >= 1 && ch <= b.chapters) out.push({ b, ch }); }
   return out;
 }
-const linkRefs = (h, d) => h.replace(REF_RE, (all, pre, a, c, v) => { const b = bookOf(a), ch = num(c); if (!b || ch < 1 || ch > b.chapters) return all; return `${pre}<a class="ep-ref" href="${chapterHref(b, ch, d)}${v ? '#v' + num(v) : ''}">${a} ${c}${v ? ': ' + v : ''}</a>`; });
+const linkRefs = (h, d) => h.replace(REF_RE, (all, pre, a, c, v) => { const b = bookOf(a), ch = num(c); if (!b || ch < 1 || ch > b.chapters) return all; let vt = ''; if (v) { try { vt = verseText(`${b.id}.${ch}.${num(v)}`) || ''; } catch (e) { vt = ''; } } return `${pre}<a class="ep-ref" href="${chapterHref(b, ch, d)}${v ? '#v' + num(v) : ''}"${vt ? ` data-vt="${esc(vt)}"` : ''}>${a} ${c}${v ? ': ' + v : ''}</a>`; });
 let PPL = [];
 const YEAR = /([0-9٠-٩]{2,4})\s*(ق\.?\s?م|قبل الميلاد|ميلادية|م)(?=$|[\s.،؛:)])/;
 
@@ -196,7 +196,11 @@ function secHtml(s, i) {
     if (!B.list) len += B.p.length;
   }
   const refs = [...new Map(s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p])).flatMap(refsIn).map((r) => [r.b.id + r.ch, r])).values()].slice(0, 10);
-  return `<section class="ep-s" id="s${i + 1}"><header><em>${ar(i + 1)}</em><div>${s.kicker ? `<small>${esc(s.kicker)}</small>` : ''}<h2>${esc(s.h)}</h2></div></header>
+  const txt = s.blocks.flatMap((B) => (B.list ? B.list.map((x) => x.t) : [B.p])).join(' ');
+  const mins = Math.max(1, Math.round(txt.split(/\s+/).length / 160));
+  const who = PPL.filter((p) => new RegExp(`(^|[\\s«"(،.؛:])${p.n}(?=$|[\\s»")،.؛:؟!])`).test(txt)).slice(0, 5);
+  const glance = `<div class="ep-glance"><span class="t">${mins === 1 ? 'دقيقة' : mins === 2 ? 'دقيقتان' : ar(mins) + (mins < 11 ? ' دقائق' : ' دقيقة')}</span>${who.length ? `<span class="f">${who.map((p) => `<a href="../${p.href}" title="${esc(p.n)}"><img src="../${p.img}" alt="${esc(p.n)}" loading="lazy"></a>`).join('')}</span>` : ''}${refs.length ? `<span class="r">${chWord(refs.length)}</span>` : ''}</div>`;
+  return `<section class="ep-s" id="s${i + 1}" data-mins="${mins}"><header><em>${ar(i + 1)}</em><div>${s.kicker ? `<small>${esc(s.kicker)}</small>` : ''}<h2>${esc(s.h)}</h2>${glance}</div></header>
 <div class="ep-sb">${open.join('\n')}${more.length ? `<details class="ep-more"><summary>اقرأ باقي الشرح <small>(${ar(more.length)} فقرات)</small></summary>${more.join('\n')}</details>` : ''}</div>
 ${refs.length ? `<div class="ep-sr"><small>افتح في الكتاب</small>${refs.map((r) => `<a href="${chapterHref(r.b, r.ch, 1)}">${esc(r.b.name.replace(/^إنجيل /, ''))} ${ar(r.ch)}</a>`).join('')}</div>` : ''}</section>`;
 }
@@ -239,12 +243,14 @@ export function buildEpisodes({ write, page, related = () => [], people = [], ma
 <span class="ey"><i></i>${esc(P[2])}</span>
 <h1>${esc(E ? E.title : 'درس غير متاح')}</h1>
 <p class="meta"><span>الدرس ${ar(n)} من ${ar(TOTAL)}</span>${E ? `<span>${ar(E.secs.length)} أجزاء</span><span>نحو ${ar(E.mins)} دقيقة قراءة</span>${nRefs ? `<span>${ar(nRefs)} أصحاحاً مذكوراً</span>` : ''}` : ''}</p>
-<div class="ep-pr"><i style="width:${((n / TOTAL) * 100).toFixed(1)}%"></i></div></div>
+<div class="ep-series"><small>مكان هذا الدرس في السلسلة</small>${seriesStrip(n, 1)}</div></div>
 ${IG.hero ? `<img class="ph" src="../${IG.hero.img}" alt="">` : ''}
 </div></section>
 <div class="ep-w">
 <aside class="ep-side">${map}</aside>
 <div class="ep-main">
+${E ? `<nav class="ep-road" aria-label="طريق الدرس"><h2>طريق الدرس</h2><ol>${E.secs.map((s2, i) => `<li><a href="#s${i + 1}" data-road="${i + 1}"><em>${ar(i + 1)}</em><span>${esc(s2.h)}</span></a></li>`).join('')}</ol></nav>
+<div class="ep-here" aria-hidden="true"><span class="n"></span><span class="h"></span><span class="p"><i></i></span></div>` : ''}
 ${IG.html}
 <div class="ep-body">${body}</div>
 ${relHtml}

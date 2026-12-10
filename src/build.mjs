@@ -4,7 +4,8 @@ import path from 'node:path';
 import { PREVIEW, previewSkip, ROOT, config, books, bookById, bookBySlug, bible, ar, esc, md, up, parseRef, refLabel, refHref, bookHref, chapterHref, shortName, verseText, verses } from './lib.mjs';
 import { blocks } from './render.mjs';
 import { page, header, IC, plain, clip, firstSentences, chWord, bkWord, vWord, secWord, countWord, BRAND } from './v2/ui.mjs';
-import { homeHero, homeSections, visionBody, whoBody, notFoundBody, loginBody } from './v2/v13pages.mjs';
+import { homeHero, homeSections, visionBody, whoBody, notFoundBody, loginBody, exploreBody } from './v2/v13pages.mjs';
+import { TOTAL as EP_TOTAL } from './v2/episodes.mjs';
 import { buildPeople, cardTemplate, cleanName } from './v2/people.mjs';
 import { paulMapPage } from './v2/paulmap.mjs';
 import { studyRefs } from './v2/studyrefs.mjs';
@@ -121,8 +122,7 @@ function hubs() {
     ['harmony.html', IC.shelf, 'الأناجيل جنباً إلى جنب', 'حدث واحد في الأناجيل الأربعة.'],
     ['library.html', IC.col, 'المكتبة', 'كتب ومراجع مُصلَحة للتوسع.']
   ];
-  write('explore.html', page({ title: 'استكشف', depth: 0, nav: 'explore', cls: 'v3 v5hub', body: `<section class="hub5h"><a class="back5" href="index.html">${BACK} العودة إلى الرئيسية</a><h1>استكشف</h1><p>أدوات تساعدك على رؤية الكتاب كله: أشخاصه، وأماكنه، وعقائده.</p>
-${[['القصة', 'الكتاب كله في خط واحد، من الخلق إلى المسيح.', ['overview.html', 'journey.html', 'tree.html']], ['الأماكن', 'خرائط وشروح مصوّرة تضع كل حدث في مكانه.', ['maps.html', 'maps/paul.html', 'harmony.html']], ['المراجع', 'أشخاص، وكلمات، وعقائد، ومكتبة مُصلَحة.', ['people.html', 'glossary.html', 'topics.html', 'library.html']]].map(([g, gd, hs]) => `<h2 class="ex5g">${g}</h2><p class="ex5gd">${gd}</p><div class="ex5">${items.filter(([h]) => hs.includes(h)).map(([h, e, b, d]) => `<a href="${h}"><span class="e">${e}</span><span><b>${b}</b><small>${d}</small></span><span class="g5">${IC.chev}</span></a>`).join('')}</div>`).join('')}</section>` }));
+  write('explore.html', page({ title: 'استكشف', depth: 0, nav: 'explore', cls: 'v3 b13p', body: exploreBody({ episodes: EP_TOTAL, people: PEOPLE.list.filter((p) => hasPage(p)).length, topics: TOPICS.length, gloss: GLOSSARY.length }) }));
 }
 
 // ---------- testaments: books carousel ----------
