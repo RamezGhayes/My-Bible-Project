@@ -481,7 +481,7 @@
   body.chapter .handout{display:block;position:absolute;top:0;left:0;right:0;color:#000;font-size:10.5pt;line-height:1.7;direction:rtl}
   body.chapter .handout li{font-size:10.5pt}
   .handout header{display:flex;justify-content:space-between;font-family:var(--ui);font-size:9pt;color:#555;border-bottom:1.5pt solid #B39459;padding-bottom:4pt}
-  .handout h1{font-family:var(--ui);font-size:20pt;margin:10pt 0 0}
+  .handout h1,.handout .hh1{font-family:var(--ui);font-size:20pt;font-weight:700;margin:10pt 0 0}
   .handout .sec{margin:0;color:#555;font-size:10pt}
   .handout blockquote{margin:10pt 0;padding:8pt 12pt;border-inline-start:3pt solid #B39459;background:#F5F1E8;font-family:var(--nas);font-size:13pt;line-height:1.9}
   .handout blockquote small{display:block;font-family:var(--ui);font-size:9pt;color:#555}

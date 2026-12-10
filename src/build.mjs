@@ -4,6 +4,7 @@ import path from 'node:path';
 import { PREVIEW, previewSkip, ROOT, config, books, bookById, bookBySlug, bible, ar, esc, md, up, parseRef, refLabel, refHref, bookHref, chapterHref, shortName, verseText, verses } from './lib.mjs';
 import { blocks } from './render.mjs';
 import { page, header, IC, plain, clip, firstSentences, chWord, bkWord, vWord, secWord, countWord, BRAND } from './v2/ui.mjs';
+import { homeHero, homeSections, visionBody, whoBody, notFoundBody, loginBody } from './v2/v13pages.mjs';
 import { buildPeople, cardTemplate, cleanName } from './v2/people.mjs';
 import { paulMapPage } from './v2/paulmap.mjs';
 import { studyRefs } from './v2/studyrefs.mjs';
@@ -25,7 +26,7 @@ fs.rmSync(DIST, { recursive: true, force: true });
 const PAGES = [];
 // Social preview images (1200×630), made by scripts/make-og.py and kept in src/v2/assets as og-*.png.
 const ogFor = (rel) => { let m, k = 'default'; if ((m = rel.match(/^explain\/([a-z]+)(-present)?\.html$/))) k = 'explain-' + m[1]; else if ((m = rel.match(/^book\/([a-z0-9-]+)(\.html|\/)/))) k = 'book-' + m[1]; else if ((m = rel.match(/^topics\/([a-z0-9-]+)\.html$/))) k = 'topic-' + m[1]; else if (rel === 'tree.html' || rel === 'harmony.html') k = rel.slice(0, -5); return fs.existsSync(path.join(ROOT, 'src/v2/assets', `og-${k}.jpg`)) ? `og-${k}.jpg` : 'og-default.jpg'; };
-const write = (rel, html) => { if (rel.endsWith('.html')) { PAGES.push(rel); const url = config.domain + '/' + (rel === 'index.html' ? '' : rel.replace(/index\.html$/, '')); const og = ogFor(rel); html = html.replace('</head>', `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${config.domain}/assets/${og}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n</head>`).replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">'); } const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
+const write = (rel, html) => { if (rel.endsWith('.html') && !/<h1[\s>]/.test(html)) html = html.replace(/<span class="t">([\s\S]*?)<\/span>/, '<h1 class="t">$1</h1>'); if (rel.endsWith('.html')) { PAGES.push(rel); const url = config.domain + '/' + (rel === 'index.html' ? '' : rel.replace(/index\.html$/, '')); const og = ogFor(rel); html = html.replace('</head>', `<link rel="canonical" href="${url}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${config.domain}/assets/${og}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n</head>`).replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">'); } const f = path.join(DIST, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); };
 const readJSON = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 // ---------- content ----------
@@ -121,7 +122,7 @@ function hubs() {
     ['library.html', IC.col, 'المكتبة', 'كتب ومراجع مُصلَحة للتوسع.']
   ];
   write('explore.html', page({ title: 'استكشف', depth: 0, nav: 'explore', cls: 'v3 v5hub', body: `<section class="hub5h"><a class="back5" href="index.html">${BACK} العودة إلى الرئيسية</a><h1>استكشف</h1><p>أدوات تساعدك على رؤية الكتاب كله: أشخاصه، وأماكنه، وعقائده.</p>
-<div class="ex5">${items.map(([h, e, b, d]) => `<a href="${h}"><span class="e">${e}</span><span><b>${b}</b><small>${d}</small></span><span class="g5">${IC.chev}</span></a>`).join('')}</div></section>` }));
+${[['القصة', 'الكتاب كله في خط واحد، من الخلق إلى المسيح.', ['overview.html', 'journey.html', 'tree.html']], ['الأماكن', 'خرائط وشروح مصوّرة تضع كل حدث في مكانه.', ['maps.html', 'maps/paul.html', 'harmony.html']], ['المراجع', 'أشخاص، وكلمات، وعقائد، ومكتبة مُصلَحة.', ['people.html', 'glossary.html', 'topics.html', 'library.html']]].map(([g, gd, hs]) => `<h2 class="ex5g">${g}</h2><p class="ex5gd">${gd}</p><div class="ex5">${items.filter(([h]) => hs.includes(h)).map(([h, e, b, d]) => `<a href="${h}"><span class="e">${e}</span><span><b>${b}</b><small>${d}</small></span><span class="g5">${IC.chev}</span></a>`).join('')}</div>`).join('')}</section>` }));
 }
 
 // ---------- testaments: books carousel ----------
@@ -240,7 +241,7 @@ ${header({ back: `../${b.slug}.html`, title: 'عن السفر' })}
 </div>`;
   const dets = S.map((s, i) => `<div class="pg det" id="sec${i + 1}" data-det>
 <header class="sh"><a class="b" href="#">${IC.back}المقدمة</a><span class="t">${md(s.short || s.title)}</span><a class="b" href="../${b.slug}.html" aria-label="الأصحاحات">${IC.list}</a></header>
-<div class="dh"><span class="ey">الجزء ${ar(i + 1)} من ${ar(S.length)}</span><h1>${md(s.title)}</h1></div>
+<div class="dh"><span class="ey">الجزء ${ar(i + 1)} من ${ar(S.length)}</span><h2 class="dh1">${md(s.title)}</h2></div>
 <div class="dc">${blocks(s.blocks, ctx)}</div>
 ${i < S.length - 1 ? `<a class="nextsec" href="#sec${i + 2}"><span><small>الجزء التالي</small><b>${md(S[i + 1].short || S[i + 1].title)}</b></span>${IC.chev}</a>` : `<a class="nextsec" href="../${b.slug}.html"><span><small>انتهت المقدمة</small><b>ابدأ الأصحاحات</b></span>${IC.chev}</a>`}
 </div>`).join('');
@@ -416,7 +417,7 @@ ${people.map(({ p }) => `<a hidden data-pid="${p.id}" href="${personHref(p, dept
   // Printable study sheet: hidden on screen, the only thing printed from a chapter page.
   const handout = `<section class="handout" aria-hidden="true">
 <header><span>${esc(config.nameAr)} · ورقة دراسة</span><span>${esc(b.name)} · الأصحاح ${ar(n)}</span></header>
-<h1>${chTitle(b, n)}: ${md(S.title)}</h1><p class="sec">${md(S.section)}</p>
+<p class="hh1">${chTitle(b, n)}: ${md(S.title)}</p><p class="sec">${md(S.section)}</p>
 ${kvRef ? `<blockquote>${esc(quoteText(kvRef))}<small>${refLabel(kvRef)}</small></blockquote>` : ''}
 <h2>أين نحن؟</h2><p>${md(firstSentences(S.where, 160))}</p>
 ${outline.length ? `<h2>تقسيم الأصحاح</h2><ol class="hol">${outline.map((o) => `<li><b>${ar(o.r)}</b> ${esc(clip(o.t, 110))}</li>`).join('')}</ol>` : ''}
@@ -723,7 +724,7 @@ ${soon('خدمة المسيح', 'الجليل واليهودية والسامر�
   for (const x of EXPLAINERS) write(`explain/${x.id}-present.html`, page({ title: `وضع العرض · ${x.title}`, depth: 1, body: explainPresent(x, 1), cls: 'present immersive' }));
   for (const m of MAPS) {
     if (m.paul) continue;
-    write(`maps/${m.id}.html`, page({ title: m.title, depth: 1, body: '', cls: 'immersive mappage', after: viewer(m, 1, { back: '../maps.html' }) }));
+    write(`maps/${m.id}.html`, page({ title: m.title, depth: 1, body: `<h1 class="vh">${esc(m.title)}</h1>`, cls: 'immersive mappage', after: viewer(m, 1, { back: '../maps.html' }) }));
   }
   // Paul: story map (real geography + ordered cards)
   const pmArgs = (depth) => ({ depth, people: PEOPLE.list, personHref, imgOf: (id, d) => (PIMG.has(id) ? `${'../'.repeat(d)}assets/${PIMG.get(id)}` : '') });
@@ -868,13 +869,8 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
   const tile = (p) => `<a class="hp-tile" href="people/${p.id}.html"><img src="assets/${PIMG.get(p.id)}" alt="" loading="lazy" width="480" height="360"><span><b>${esc(p.prof ? p.prof.n : p.label)}</b>${p.prof?.role ? `<small>${esc(clip(p.prof.role, 40))}</small>` : ''}</span></a>`;
   const ntBooks = books.filter((b) => b.testament === 'nt').length, otBooks = books.length - ntBooks;
   const shelfMini = `<div class="hp-shelf" aria-hidden="true">${books.map((b) => `<i style="--c:${GC[b.group]};--h:${Math.round(18 + Math.sqrt(b.chapters) * 5.4)}px"></i>`).join('')}</div>`;
-  const body = `<section class="hp-hero hp-lamp" aria-labelledby="hpT"><div class="hp-bg" aria-hidden="true"><img src="assets/hero-study.webp" alt="" width="740" height="494" fetchpriority="high"></div><div class="hp-w hp-hin">
-<p class="hp-ey">${FEATURE.ey}</p>
-<h1 id="hpT">${FEATURE.t}</h1>
-<p class="hp-ref">${refLabel(FEATURE.ref)}</p>
-<p class="hp-sub">${FEATURE.d}</p>
-<div class="hp-go"><a class="hp-btn pri" href="${FEATURE.go[0]}">${FEATURE.go[1]} ${IC.chev}</a><a class="hp-btn ghost" href="${FEATURE.alt[0]}">${FEATURE.alt[1]}</a></div>
-</div></section>
+  const H13 = homeSections({ books, EPT, people: PEOPLE.list.filter((p) => hasPage(p)).length });
+  const body = `${homeHero()}
 
 <section class="hp-xmas" data-xmas hidden aria-label="أيام الميلاد"><span class="hx-sw" aria-hidden="true"></span><span class="hx-motes" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="left:${4 + (i * 67) % 92}%;animation-duration:${(9 + (i % 5) * 2.2).toFixed(1)}s;animation-delay:-${((i * 1.7) % 11).toFixed(1)}s"></i>`).join('')}</span><div class="hp-w hx-in">
 <svg class="hx-star" width="88" height="88" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="#B39459" stroke-opacity=".45"/><circle cx="50" cy="50" r="30" fill="#E6CF98" fill-opacity=".08"/><path d="M50 10l6 34 34 6-34 6-6 34-6-34-34-6 34-6z" fill="#E6CF98"/><path d="M50 30l2.5 17.5L70 50l-17.5 2.5L50 70l-2.5-17.5L30 50l17.5-2.5z" fill="#1B1E27"/></svg>
@@ -889,60 +885,29 @@ ${LM.map((g, i) => `<g class="lm" data-st="${i}" style="--i:${i}" tabindex="0" r
 <a class="h6-mine" data-last hidden href="#"><small>آخر أصحاح قرأته</small><b data-last-t></b><span>تابع القراءة</span></a>
 </div><div hidden>${PLANS_UI.PLANS.map((P) => PLANS_UI.card(P, 0)).join('')}</div></section>
 
-<section class="hp-sec hp-intro" aria-labelledby="hpI"><div class="hp-w">
-<header class="hp-h c"><h2 id="hpI">الكتاب المقدس كله، بوضوح وبساطة</h2><p>موقع عربي مجاني يساعدك أن تقرأ كلمة الله وتفهمها وتعيشها، سفراً سفراً وأصحاحاً أصحاحاً، من منظور الإيمان المُصلَح.</p></header>
-<div class="hp-doors">
-${hdoor('bible.html', 'bible', 'اقرأ وادرس', `${ar(books.length)} سفراً، مع دراسة لكل أصحاح.`, '#F6EFE0')}
-${hdoor('plans.html', 'today', 'خلوة اليوم', 'أصحاح كل يوم في نحو ٢٠ دقيقة.', '#F6E7CF')}
-${hdoor('overview.html', 'road', 'النظرة العامة', `القصة كلها في ${ar(EPT)} درساً متتابعة.`, '#E7ECF3')}
-${hdoor('explore.html', 'map', 'استكشف', 'خرائط، وشخصيات، وشروح مصوّرة.', '#E3EBE4')}
-</div></div></section>
+${H13.paths}
+
+${H13.band}
 
 <section class="hp-sec" aria-labelledby="hpP"><div class="hp-w">
 <header class="hp-h row"><div><h2 id="hpP">تعرّف على أبطال القصة</h2><p>من هو، وأين ذُكر، وماذا نتعلم منه.</p></div><a class="hp-link" href="people.html">كل الشخصيات ${IC.chev}</a></header>
 <div class="hp-tiles">${faces.map(tile).join('')}</div>
 </div></section>
 
-<section class="hp-sec hp-band" aria-labelledby="hpL"><div class="hp-w">
-<header class="hp-h"><h2 id="hpL">تشعر أنك تائه في الكتاب المقدس؟</h2><p>ابدأ بخطوة صغيرة واضحة. لا تحتاج أن تعرف كل شيء لتبدأ.</p></header>
-<div class="hp-helps">
-${helpCard('plans/start.html', 'start', 'ابدأ من هنا', 'خطة قصيرة لمن يقرأ الكتاب المقدس لأول مرة.', '#F3E6DC')}
-${helpCard('plans.html', 'daily', 'أصحاح كل يوم', 'اختر خطة قراءة، وتقدّمك يُحفظ على جهازك.', '#EFE9F3')}
-${helpCard('glossary.html', 'glossary', 'كلمات صعبة؟', 'القاموس يشرح الكلمات الكتابية ببساطة.', '#E6EEF0')}
-</div>
-<div class="hp-feat"><div class="hp-ftx"><small>سلسلة دراسية · ${ar(EPT)} درساً</small><h3>النظرة العامة على الكتاب المقدس</h3><p>افهم القصة كلها قبل التفاصيل: من الخلق والآباء، مروراً بأرض الكتاب والملوك والأنبياء، إلى حياة المسيح والكنيسة الأولى.</p>
-<a class="hp-btn pri" href="overview.html" data-ep-next><span data-ep-next-l>ابدأ السلسلة</span> ${IC.chev}</a></div>
-<ol class="hp-parts">${EPP.map((P) => `<li style="--c:${P[4]};--w:${P[1] - P[0] + 1}"><a href="overview.html#part-${P[0]}" title="${esc(P[2])}"><i></i><span>${esc(P[2])}</span></a></li>`).join('')}</ol></div>
-</div></section>
+${H13.explore}
 
-<section class="hp-sec" aria-labelledby="hpB"><div class="hp-w">
-<header class="hp-h"><h2 id="hpB">تدرس سفراً معيناً؟</h2><p>لكل سفر مقدمة تشرح كاتبه وزمنه وبنيته، ولكل أصحاح دراسة وخلوة، ولكثير منها دراسة معمّقة آية بآية.</p></header>
-<div class="hp-helps">
-${helpCard('book/genesis.html', 'genesis', 'التكوين', 'البدايات: الخلق، والسقوط، والوعد لإبراهيم.', '#17203A')}
-${helpCard('book/exodus.html', 'exodus', 'الخروج', 'الفداء من مصر، والشريعة، والمسكن.', '#F1DCC0')}
-${helpCard('book/matthew.html', 'nativity', 'إنجيل متى', 'يسوع هو الملك الموعود ابن داود.', '#1F2A44')}
-</div>
-<div class="hp-feat dk"><div class="hp-ftx"><small>${ar(books.length)} سفراً</small><h3>كل أسفار الكتاب المقدس</h3><p>طول كل خط يمثّل عدد أصحاحات السفر، ولونه يوضّح قسمه.</p>
-<div class="hp-pills"><a href="ot.html">العهد القديم <small>${ar(otBooks)} سفراً</small></a><a href="nt.html">العهد الجديد <small>${ar(ntBooks)} سفراً</small></a></div></div>${shelfMini}</div>
-</div></section>
+${H13.facts}
 
-<section class="hp-sec hp-story" aria-labelledby="hpS"><div class="hp-w">
-<div class="hp-collage" aria-hidden="true">${['place-jerusalem', 'person-abraham', 'place-ephesus', 'person-moses', 'place-rome'].map((f) => `<img src="assets/${f}.webp" alt="" loading="lazy">`).join('')}</div>
-<h2 id="hpS">لماذا «لمجد الله»؟</h2>
-<p>لأن الكلمة أولاً، والمسيح في قلب القصة كلها. نكتب بعربية واضحة، ونعرض كل رأي بأمانة مع مصدره، بلا حسابات ولا إعلانات.</p>
-<a class="hp-link" href="about.html">تعرّف على منهجنا ${IC.chev}</a>
-</div></section>
-
-<footer class="h3f full"><div><p class="s">${esc(quoteText('2Tim.3.16'))}</p><small>${refLabel('2Tim.3.16')}</small><span>${esc(config.description)} · النص: ${esc(config.bibleVersion)}</span></div></footer>
+${H13.why}
 <script>window.H6=${JSON.stringify({ st: [], bk: Object.fromEntries(books.map((b) => [b.id, [b.slug, shortName(b)]])) }).replace(/</g, '\\u003c')};</script>`;
-  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 hp', head: '<link rel="preload" as="image" href="assets/hero-study.webp"><link rel="stylesheet" href="assets/home.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
+  write('index.html', page({ title: '', depth: 0, nav: 'home', body, cls: 'home v3 hp', head: '<link rel="stylesheet" href="assets/home.css">', after: '<script src="assets/plans.js" defer></script><script src="assets/home6.js" defer></script><script src="assets/episodes.js" defer></script>' }));
   // ---- Christmas readings (Dec 2026): the nativity chapters that already have a study. Linked from the seasonal banner (25 Dec to 10 Jan); open all year as an archive.
   const XMAS = [['isaiah', 7], ['isaiah', 9], ['micah', 5], ['matthew', 1], ['matthew', 2], ['luke', 1], ['luke', 2], ['john', 1]];
   const xmasItems = XMAS.map(([slug, n]) => { const b = books.find((x) => x.slug === slug); const S = b && study(b, n); return S ? `<li><a href="book/${slug}/${n}.html"><small>${esc(b.name)} ${ar(n)}</small><b>${md(S.title)}</b>${IC.chev}</a></li>` : ''; }).join('');
   write('christmas.html', page({ title: 'نصوص الميلاد', depth: 0, cls: 'v3 v5hub', head: '<link rel="stylesheet" href="assets/home.css">', body: `<section class="hub5h"><a class="back5" href="index.html">${BACK} العودة إلى الرئيسية</a><h1>نصوص الميلاد</h1><p>من النبوات إلى بيت لحم: الأصحاحات التي تروي ميلاد المسيح، ولكل منها دراسة وخلوة.</p></section>
 <section class="hp-w xm-list"><ol>${xmasItems}</ol></section>` }));
   // our approach, linked from the home page
-  write('about.html', page({ title: 'منهجنا', depth: 0, nav: 'home', cls: 'v3 hp hp-about', head: '<link rel="stylesheet" href="assets/home.css">', body: `<section class="hp-sec"><div class="hp-w hp-narrow">
+  write('about.html', page({ title: 'منهجنا', depth: 0, nav: 'who', cls: 'v3 hp hp-about', head: '<link rel="stylesheet" href="assets/home.css">', body: `<section class="hp-sec"><div class="hp-w hp-narrow">
 <p class="hp-k">من نحن</p><h1>منهجنا</h1>
 <p class="hp-lead">«لمجد الله» موقع عربي لدراسة الكتاب المقدس سفراً سفراً وأصحاحاً أصحاحاً، بشكل واضح ومبسّط ومرئي، من منظور الإيمان المُصلَح. نكتب للقارئ العادي: عمق حقيقي بلا تعقيد أكاديمي، وبلا سطحية.</p>
 <h2>ما نلتزم به</h2>
@@ -954,8 +919,8 @@ ${helpCard('book/matthew.html', 'nativity', 'إنجيل متى', 'يسوع هو 
 <li><b>المسيح في كل أصحاح.</b> نربط كل نص بالمسيح، لأن الكتاب كله يشهد له.</li>
 <li><b>الدقة.</b> ما لا يمكن التحقق منه يُحذف أو يُكتب بتحفظ. ولا نصوّر المسيح أبداً.</li>
 </ol>
-<h2>خصوصيتك</h2>
-<p>لا حسابات ولا إعلانات. ملاحظاتك وتقدّمك محفوظة على جهازك فقط، ولا تُرسل إلى أي مكان.</p>
+<h2 id="privacy">خصوصيتك</h2>
+<p>لا إعلانات، والحساب اختياري. ملاحظاتك وتقدّمك محفوظة على جهازك، ولا تُرسل إلى أي مكان إلا إذا سجّلت الدخول لتتزامن بين أجهزتك.</p>
 <p class="hp-go"><a class="hp-btn pri" href="bible.html">ابدأ القراءة ${IC.chev}</a></p>
 </div></section>` }));
 }
@@ -966,7 +931,7 @@ await buildOverview({ write, page,
   people: PEOPLE.list.filter((p) => hasPage(p) && /\.webp$/.test(PIMG.get(p.id) || '') && (p.prof || p.chapters >= 8)).map((p) => ({ ...p, nm: String(p.prof ? p.prof.n : p.label).trim() })).filter((p) => p.nm.length > 2 && !/\s|عالي/.test(p.nm)).map((p) => ({ n: p.nm, href: `people/${p.id}.html`, img: `assets/${PIMG.get(p.id)}` })),
   mapPlate: (id, j) => { const m = MAPS.find((x) => x.id === id); if (!m || !m.journeys[j]) return ''; return `<a class="ep-mapa" href="${mapHref(m, 1)}">${thumb({ m, j, idx: [] })}<span>${esc(m.journeys[j].t || m.t || '')} · افتح الخريطة</span></a>`; } });
 // ---------- sign in (works once site.config.json auth keys are set; see docs/login-setup.md) ----------
-write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'login', cls: 'v3 loginpage', body: `<section class="lg" data-login>
+write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'login', cls: 'v3 loginpage', body: loginBody(`<section class="lg" data-login>
 <div class="lgart" aria-hidden="true"><img src="assets/person-p129y7pi.webp" alt=""><div><p>«${esc(quoteText('Ps.119.105'))}»</p><small>${refLabel('Ps.119.105')}</small></div></div>
 <div class="lgbox">
 <div class="lgout">
@@ -981,7 +946,10 @@ write('login.html', page({ title: 'تسجيل الدخول', depth: 0, nav: 'log
 <p class="lgsoon">تسجيل الدخول غير مفعّل بعد في هذه النسخة من الموقع. يمكنك استخدام كل شيء بدون حساب، ويُحفظ تقدّمك على هذا الجهاز.</p>
 </div>
 <div class="lgin"><span class="lgk">${BRAND}</span><h1>أنت مسجّل الدخول</h1><p class="lgs" data-who></p><p class="lgs">تقدّمك في خطط القراءة محفوظ ومتزامن على أجهزتك.</p><a class="lgbtn" href="plans.html">خطط القراءة ${IC.chev}</a><button type="button" class="lgsignout" data-signout>تسجيل الخروج</button></div>
-</div></section>` }));
+</div></section>`) }));
+write('vision.html', page({ title: 'رؤيتنا ورسالتنا', depth: 0, nav: 'vision', cls: 'v3 b13p', body: visionBody() }));
+write('who.html', page({ title: 'من وراء الموقع', depth: 0, nav: 'who', cls: 'v3 b13p', body: whoBody() }));
+write('404.html', page({ title: 'الصفحة غير موجودة', depth: 0, nav: 'home', cls: 'v3 b13p', body: notFoundBody() }).replace(/(href|src)="(assets\/|manifest)/g, '$1="/$2'));
 testament('ot');
 testament('nt');
 for (const b of books) {
@@ -1001,7 +969,7 @@ searchIndex();
 // sitemap, robots, icon
 fs.writeFileSync(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGES.filter((r) => !r.startsWith('maps/')).map((r) => `<url><loc>${config.domain}/${r === 'index.html' ? '' : r}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${config.domain}/sitemap.xml\n`);
-fs.writeFileSync(path.join(DIST, 'assets/icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#17191E"/><g fill="none" stroke="#D7C49A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 19c-6-4-13-5-20-4v30c7-1 14 0 20 4 6-4 13-5 20-4V15c-7-1-14 0-20 4z"/><path d="M32 19v30"/></g></svg>');
+fs.writeFileSync(path.join(DIST, 'assets/icon.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#15171F"/><g fill="none" stroke="#D9B66A" stroke-width="1.8" stroke-linecap="round"><path d="M20 8v5M14 10l2 4M26 10l-2 4"/><path d="M20 31c-3.5-2-7.5-2.5-11-1.6V19c3.5-.9 7.5-.4 11 1.6"/><path d="M20 31c3.5-2 7.5-2.5 11-1.6V19c-3.5-.9-7.5-.4-11 1.6"/><path d="M20 20.6V31"/></g></svg>');
 // ---------- social image sources (only with OG=1; scripts/make-og.py turns them into PNGs) ----------
 if (process.env.OG) {
   const card = (k, ey, title, sub, mo) => fs.writeFileSync(path.join(DIST, `og-src-${k}.html`), `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="og-fonts.css"><style>html{overflow:hidden;width:1200px;height:630px}body{margin:0;width:1200px;height:630px;background:#17191E;color:#FAF8F4;font-family:'IBM Plex Sans Arabic',sans-serif;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;overflow:hidden;position:relative}.t{flex:1;min-width:0}small{color:#D7C49A;font-size:26px;font-weight:600}h1{font-family:'Readex Pro',sans-serif;font-size:${title.length > 14 ? 72 : 96}px;line-height:1.1;margin:12px 0 0}p{font-size:28px;color:#C9C3B8;margin:18px 0 0;line-height:1.6}.b{position:absolute;bottom:40px;right:72px;font-family:'Readex Pro';font-size:24px;color:#A8A296}.m{display:grid;grid-template-columns:repeat(${mo.length > 8 ? 4 : mo.length > 4 ? 3 : 2},96px)}.sp{display:flex;align-items:flex-end;gap:3px;height:300px;border-bottom:4px solid #B39459;width:420px}.sp i{flex:1;border-radius:2px 2px 0 0;opacity:.6}.sp i.on{opacity:1;box-shadow:0 0 0 2px #FAF8F4}.em{width:260px;height:260px;border-radius:56px;display:grid;place-items:center}.em svg{width:62%;height:62%}.x{display:none;gap:12px}.m i{width:96px;height:96px;border-radius:20px;display:grid;place-items:center}.m svg{width:60%;height:60%}circle.r{fill:none;stroke:#B39459;opacity:.18}</style></head><body><svg style="position:absolute;left:0;top:0" width="1200" height="630"><circle class="r" cx="180" cy="120" r="370"/></svg><div class="t"><small>${ey}</small><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${typeof mo === 'string' ? mo : mo.length ? `<div class="m">${mo.slice(0, 12).map((c) => `<i style="background:${c.color};color:${c.ink}">${glyph(c.icon, 40)}</i>`).join('')}</div>` : ''}<span class="b">لمجد الله · ${esc(config.domain.replace(/^https?:\/\//, ''))}</span></body></html>`);

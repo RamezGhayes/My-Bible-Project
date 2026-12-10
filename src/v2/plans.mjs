@@ -2,7 +2,7 @@
 // Every day page is assembled from the chapter's reviewed study and application only (see content/plans.mjs).
 import fs from 'fs';
 import path from 'path';
-import { ROOT, ar, esc, md, bookById, verseText, refLabel, refHref, bible, up } from '../lib.mjs';
+import { ROOT, ar, esc, md, bookById, verseText, refLabel, refHref, bible, up, config } from '../lib.mjs';
 import { IC, firstSentences } from './ui.mjs';
 import { applyBrief } from './apply.mjs';
 
@@ -49,7 +49,7 @@ export function buildPlans({ content, write, page, people, personHref, pimg, top
     const A = applyBrief(B.id, n);
     const ppl = (S.people || []).map((p) => people.byChapterName(B, p.n)).filter(Boolean).filter((p, k, a) => a.indexOf(p) === k).slice(0, 6);
     const chip = (p) => { const im = pimg(p.id, depth); return `<a class="pmp" href="${personHref(p, depth)}">${im ? `<img src="${im}" alt="" loading="lazy">` : `<i>${esc(p.mono)}</i>`}<span>${esc(p.prof ? p.prof.n : p.label)}</span></a>`; };
-    const topics = (TL[`${B.id}:${n}`] || []).slice(0, 3);
+    const topics = (TL[`${B.id}:${n}`] || []).filter((x, k, a) => a.findIndex((y) => y.t.id === x.t.id) === k).slice(0, 3);
     const XS = explainersFor(B, n);
     const mp = B.id === 'Acts' ? (paulStops[n] || []).slice(0, 8) : [];
     const om = B.id !== 'Acts' ? mapForChapter(B, n) : null;
@@ -106,7 +106,7 @@ ${nav}
   const card = (P, depth) => `<a class="plcard" href="${up(depth)}plans/${P.id}.html" data-plan="${P.id}" data-total="${P.days.length}"><span class="pk">${esc(P.level)}، ${ar(P.days.length)} ${P.days.length <= 10 ? 'أيام' : 'يوماً'}</span><b>${esc(P.t)}</b><span class="d">${esc(P.sub)}</span><span class="pbar"><i data-bar style="width:0%"></i></span></a>`;
   const indexBody = `<article class="pindex"><header class="rph"><span class="pk">خطط القراءة</span><h1>اقرأ كل يوم، وابنِ عادة</h1><p>اختر خطة واحدة وابدأ. كل يوم أصحاح واحد في نحو ٢٠ دقيقة: تقرأ النص، وتفهم فكرته، وترى المسيح فيه، وتتأمل، وتخرج بخطوة عملية. وإن فاتك يوم، تكمل من حيث توقفت.</p></header>
 <div class="rpgrid">${PLANS.map((P) => card(P, 0)).join('')}</div>
-<p class="pfine">تقدّمك يُحفظ على هذا الجهاز. <a href="login.html">سجّل الدخول</a> ليُحفظ على كل أجهزتك.</p></article>`;
+<p class="pfine">تقدّمك يُحفظ على هذا الجهاز.${config.auth && config.auth.url && config.auth.anonKey ? ' <a href="login.html">سجّل الدخول</a> ليُحفظ على كل أجهزتك.' : ''}</p></article>`;
   write('plans.html', page({ title: 'خطط القراءة', depth: 0, nav: 'plans', body: indexBody, cls: 'v3 plan', after: '<script src="assets/plans.js" defer></script>' }));
   write('today.html', page({ title: 'خلوة اليوم', depth: 0, nav: 'plans', body: `<article class="pindex"><header class="rph"><span class="pk">خلوة اليوم</span><h1 data-today-title>جارٍ فتح قراءة اليوم…</h1><p data-today-text>إن لم تبدأ خطة بعد، اختر واحدة من خطط القراءة.</p><a class="pgo" href="plans.html">خطط القراءة ${IC.chev}</a></header></article>`, cls: 'v3 plan', after: '<script src="assets/plans.js" defer></script>' }));
   for (const P of PLANS) { planPage(P); P.days.forEach((_, i) => dayPage(P, i)); }

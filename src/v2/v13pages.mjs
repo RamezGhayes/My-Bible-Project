@@ -1,0 +1,139 @@
+// v13 (Dec 2026): the redesigned landing sections, and the vision, who-we-are, sign-in and not-found pages.
+// Design source: the «لمجد الله — website revamp» canvas. Scripture is always read from the repo (verseText), never typed.
+import { config, esc, ar, verseText, refLabel } from '../lib.mjs';
+import { IC, BRAND } from './ui.mjs';
+
+const q = (ref) => esc(verseText(ref).replace(/[.،:؛,]\s*$/, ''));
+const auth = () => !!(config.auth && config.auth.url && config.auth.anonKey);
+const ARROW = IC.chev;
+
+// gold drawing of the mark, used large in the hero card (draws itself, see brand.css .b13-art)
+const ART = `<svg class="b13-art" viewBox="0 0 380 150" aria-hidden="true" fill="none" stroke="#D9B66A" stroke-width="1.4" stroke-linecap="round"><path d="M190 20v32M150 30l14 26M230 30l-14 26M115 52l26 18M265 52l-26 18M95 82l30 6M285 82l-30 6"/><path d="M190 138c-30-18-70-22-110-14V82c40-8 80-4 110 14M190 138c30-18 70-22 110-14V82c-40-8-80-4-110 14M190 96v42"/></svg>`;
+
+export function homeHero() {
+  const words = verseText('2Cor.3.18').replace(/[.،]\s*$/, '').split(/\s+/);
+  return `<section class="b13-hero" aria-labelledby="hpT"><div class="b13-w b13-hrow">
+<div class="b13-htx">
+<p class="b13-ey"><i aria-hidden="true"></i>دراسة الكتاب المقدس · سفراً سفراً، وأصحاحاً أصحاحاً</p>
+<h1 id="hpT">الكلمة أولاً،<br>والمسيح في قلبها</h1>
+<p class="b13-lead">اقرأ الكتاب المقدس كله بعربية واضحة: النص، والفكرة، والمسيح في كل أصحاح. خطوة صغيرة كل يوم، بلا تعقيد.</p>
+<div class="b13-go"><a class="b13-btn pri" href="plans/start.html">ابدأ رحلتك ${ARROW}</a><a class="b13-btn" href="bible.html">افتح الكتاب المقدس</a></div>
+<button type="button" class="b13-q" data-search>${IC.search}<span>اكتب شاهداً مثل يو 3: 16، أو اسم سفر أو شخصية</span><b>ابحث</b></button>
+</div>
+<figure class="b13-card"><div class="b13-glow" aria-hidden="true"></div>${ART}
+<blockquote class="s">«${words.map((w, i) => `<span style="animation-delay:${(1.3 + i * 0.1).toFixed(2)}s">${esc(w)}${i < words.length - 1 ? ' ' : ''}</span>`).join('')}»</blockquote>
+<figcaption>${refLabel('2Cor.3.18')}</figcaption></figure>
+</div></section>`;
+}
+
+export function homeSections({ books, EPT, people }) {
+  const chapters = books.reduce((n, b) => n + b.chapters, 0);
+  const paths = [
+    ['plans/start.html', '1', 'جديد على الكتاب المقدس؟', 'ابدأ من هنا', 'سبعة أيام تمشي معك في القصة الكبيرة: الخلق، والسقوط، والوعد، والصليب، والقيامة.', 'ابدأ اليوم الأول'],
+    ['plans.html', '2', 'تريد عادة يومية؟', 'خطة قراءة', 'أصحاح كل يوم في نحو 20 دقيقة: تقرأ، وتفهم، وتتأمل، وتصلي. وإن فاتك يوم تكمل من حيث توقفت.', 'اختر خطة'],
+    ['bible.html', '3', 'تدرس سفراً معيناً؟', 'افتح الكتاب المقدس', 'لكل سفر مقدمة، ولكل أصحاح خلوة يومية ودراسة معمّقة آية بآية.', 'تصفّح الأسفار']
+  ];
+  const groups = [
+    ['القصة', 'الكتاب كله في خط واحد، من الخلق إلى المسيح.', [['overview.html', 'النظرة العامة على الكتاب'], ['journey.html', 'القصة في مراحل'], ['tree.html', 'شجرة العائلة']]],
+    ['الأماكن', 'خرائط تفاعلية تضع كل حدث في مكانه.', [['maps.html', 'الخرائط والشروح'], ['maps/paul.html', 'رحلات بولس'], ['harmony.html', 'الأناجيل جنباً إلى جنب']]],
+    ['المراجع', 'أشخاص، وكلمات، وعقائد، ومكتبة مُصلَحة.', [['people.html', 'الشخصيات'], ['glossary.html', 'القاموس'], ['topics.html', 'الموضوعات'], ['library.html', 'المكتبة']]]
+  ];
+  const facts = [[books.length, 'سفراً'], [chapters, 'أصحاحاً'], [people, 'شخصية'], [EPT, 'درساً في النظرة العامة']];
+  return {
+    paths: `<section class="b13-sec" id="start" aria-labelledby="b13P"><div class="b13-w">
+<header class="b13-hd"><p class="b13-k">من أين تبدأ؟</p><h2 id="b13P">ثلاثة طرق، والوجهة واحدة</h2><p>اختر ما يناسبك الآن، وتقدّمك يُحفظ تلقائياً.</p></header>
+<div class="b13-g3">${paths.map(([h, n, who, t, d, cta]) => `<a class="b13-path" href="${h}"><span class="n">${ar(n)}</span><small>${who}</small><b>${t}</b><span class="d">${d}</span><span class="c">${cta} ${ARROW}</span></a>`).join('')}</div>
+</div></section>`,
+    band: `<section class="b13-band" aria-labelledby="b13V"><div class="b13-w">
+<p class="b13-k" id="b13V">آية للتأمل</p>
+<p class="s">«${q('John.3.16')}»</p>
+<p class="r">${refLabel('John.3.16')} · ترجمة فاندايك</p>
+<a class="b13-btn ghost" href="book/john/3.html">ادرس الأصحاح كاملاً</a>
+</div></section>`,
+    explore: `<section class="b13-sec" aria-labelledby="b13E"><div class="b13-w">
+<header class="b13-hd row"><div><p class="b13-k">استكشف</p><h2 id="b13E">الكتاب كله في نظرة واحدة</h2></div><a class="b13-more" href="explore.html">كل الأدوات ${ARROW}</a></header>
+<div class="b13-g3">${groups.map(([t, d, ls]) => `<div class="b13-grp"><h3>${t}</h3><p>${d}</p>${ls.map(([h, l]) => `<a href="${h}">${l}${ARROW}</a>`).join('')}</div>`).join('')}</div>
+</div></section>`,
+    facts: `<section class="b13-facts" aria-label="الموقع بالأرقام"><div class="b13-w b13-g4">${facts.map(([n, l]) => `<div><span class="b13-count" style="--to:${n}" role="img" aria-label="${ar(n)} ${l}"></span><span>${l}</span></div>`).join('')}</div></section>`,
+    why: `<section class="b13-sec" aria-label="عن الموقع"><div class="b13-w b13-g2">
+<a class="b13-why" href="vision.html"><small>رؤيتنا ورسالتنا</small><b>لماذا «لمجد الله»؟</b><span>لأن الكلمة أولاً، والمسيح في قلب القصة كلها. نكتب بعربية واضحة، ونعرض كل رأي بأمانة مع مصدره، بلا إعلانات.</span><em>اقرأ رؤيتنا ${ARROW}</em></a>
+<a class="b13-who" href="who.html">${founderPic(140)}<span><small>من وراء الموقع</small><b>${esc(F().name)}</b><span>${esc(F().line)}</span><em>تعرّف عليّ ${ARROW}</em></span></a>
+</div></section>`
+  };
+}
+
+// founder details come from site.config.json "founder" (fill them there; brackets mark what is still missing)
+const F = () => Object.assign({ name: '[اسمك]', line: '[جملة واحدة عنك ولماذا بدأت هذا العمل.]', role: '[دورك: مؤسس ومحرر]', city: '[مدينتك]', church: '[كنيستك أو خلفيتك]', photo: '', story: ['[الفقرة الأولى: اللحظة أو الحاجة التي جعلتك تبدأ.]', '[الفقرة الثانية: ما الذي ينقص المحتوى العربي، وكيف يحاول الموقع أن يسدّه.]', '[الفقرة الثالثة: ما الذي تتمنى أن يحدث في حياة من يقرأ هنا.]'], motive: '[جملة واحدة تلخّص دافعك]', verseRef: '', contact: '', social: '' }, config.founder || {});
+const founderPic = (s) => { const f = F(); return f.photo ? `<img class="b13-pic" src="assets/${esc(f.photo)}" alt="${esc(f.name)}" width="${s}" height="${s}">` : `<span class="b13-pic" aria-hidden="true">${BRAND}</span>`; };
+
+export function visionBody() {
+  const values = [
+    ['الكلمة أولاً', 'نبدأ دائماً بالنص كما هو، ونربطه بشواهده. المنهج: اقرأ، لاحظ، افهم، طبّق.'],
+    ['المسيح في المركز', 'نقرأ كل أصحاح في ضوء القصة كلها، ونسأل: كيف يشير هذا النص إلى المسيح؟'],
+    ['الوضوح قبل كل شيء', 'عربية بسيطة، وكلمات صعبة مشروحة، وخطوة صغيرة كل يوم. لا تحتاج أن تعرف كل شيء لتبدأ.'],
+    ['الأمانة للمصادر', 'نعرض أقوال المفسرين عبر العصور بأمانة، مع اسم صاحب كل رأي ومصدره، ونميّز بين الثابت والمختلف فيه.'],
+    ['مجاناً للجميع', 'لا إعلانات، ولا محتوى مدفوع، ولا بيع لبياناتك. الكلمة عطية، ونقدّمها كذلك.']
+  ];
+  const promises = [['بلا إعلانات', 'لن ترى إعلاناً واحداً، الآن أو لاحقاً.'], ['كل رأي بمصدره', 'تعرف دائماً من قال ماذا، وأين.'], ['خصوصيتك محفوظة', 'ملاحظاتك لك وحدك، والحساب اختياري.'], ['نص عام ومفتوح', `${esc(config.bibleVersion)}.`]];
+  return `<section class="b13-sec b13-c"><div class="b13-w">
+<p class="b13-lat" dir="ltr">Soli Deo Gloria</p>
+<h1>كل شيء لمجد الله وحده</h1>
+<p class="b13-lead">من هذه العبارة جاء اسمنا، وبها نقيس كل صفحة نكتبها: هل تقود القارئ إلى الكلمة، وإلى المسيح فيها؟</p>
+</div></section>
+<section class="b13-sec"><div class="b13-w b13-g2">
+<article class="b13-vm dk"><small>الرؤية</small><h2>أن يقرأ كل ناطق بالعربية الكتاب المقدس كله، ويفهمه، ويرى المسيح في كل صفحة منه.</h2></article>
+<article class="b13-vm"><small>الرسالة</small><h2>نقدّم دراسة أمينة وواضحة لكل سفر وكل أصحاح، مجاناً وبلا إعلانات، بعربية بسيطة ومن منظور مُصلَح، مع ذكر مصدر كل رأي.</h2></article>
+</div></section>
+<section class="b13-sec b13-alt"><div class="b13-w">
+<header class="b13-hd"><p class="b13-k">ما نلتزم به</p><h2>خمسة مبادئ</h2></header>
+<ol class="b13-vals">${values.map(([t, d], i) => `<li><span class="n">${ar(i + 1)}</span><b>${t}</b><span>${d}</span></li>`).join('')}</ol>
+</div></section>
+<section class="b13-sec"><div class="b13-w">
+<header class="b13-hd"><p class="b13-k">وعدنا لك</p><h2>ما تستطيع أن تتوقعه منا</h2></header>
+<div class="b13-g4 b13-prom">${promises.map(([t, d]) => `<div>${IC.check}<b>${t}</b><span>${d}</span></div>`).join('')}</div>
+<div class="b13-cta"><div><b>تريد أن تعرف كيف نكتب؟</b><span>مصادرنا، وطريقة عرض الآراء، وما نلتزم به في كل صفحة.</span></div><div class="b13-go"><a class="b13-btn pri" href="about.html">اقرأ منهجنا</a><a class="b13-btn" href="who.html">من وراء الموقع</a></div></div>
+</div></section>`;
+}
+
+export function whoBody() {
+  const f = F();
+  const vr = f.verseRef ? `<figure class="b13-fv"><blockquote class="s">«${q(f.verseRef)}»</blockquote><figcaption>${refLabel(f.verseRef)}</figcaption></figure>` : '';
+  return `<section class="b13-sec"><div class="b13-w b13-whoh">
+<div class="b13-htx"><p class="b13-k">من وراء «لمجد الله»</p><h1>أهلاً، أنا ${esc(f.name)}</h1><p class="b13-lead">${esc(f.line)}</p>
+<p class="b13-tags"><span>${esc(f.city)}</span><span>${esc(f.role)}</span><span>${esc(f.church)}</span></p></div>
+<div class="b13-whop">${f.photo ? `<img src="assets/${esc(f.photo)}" alt="${esc(f.name)}" width="440" height="550">` : `<span class="b13-ph" aria-hidden="true">${BRAND}</span>`}${vr}</div>
+</div></section>
+<section class="b13-sec b13-alt"><div class="b13-w b13-story"><div><p class="b13-k">القصة</p><h2>لماذا بدأتُ هذا العمل</h2></div>
+<div>${f.story.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="b13-mot">"${esc(f.motive)}"</p></div></div></section>
+<section class="b13-sec"><div class="b13-w"><header class="b13-hd"><p class="b13-k">بشفافية</p><h2>ما تحتاج أن تعرفه</h2></header>
+<div class="b13-g3">
+<a class="b13-path" href="about.html"><b>ما نؤمن به وكيف نكتب</b><span class="d">منظور مُصلَح، والكلمة أولاً، وكل رأي بمصدره.</span><span class="c">منهجنا ${ARROW}</span></a>
+<a class="b13-path" href="vision.html"><b>رؤيتنا ورسالتنا</b><span class="d">لماذا يوجد الموقع، وما الذي نلتزم به.</span><span class="c">رؤيتنا ${ARROW}</span></a>
+<a class="b13-path" href="about.html#privacy"><b>خصوصيتك</b><span class="d">بلا إعلانات، وملاحظاتك على جهازك.</span><span class="c">الخصوصية ${ARROW}</span></a>
+</div>
+${f.contact ? `<div class="b13-cta dk"><div><b>لنتواصل</b><span>سؤال عن نص، أو تصحيح، أو رغبة في المساعدة؟</span></div><div class="b13-go"><a class="b13-btn gold" href="${esc(f.contact)}">راسلني</a>${f.social ? `<a class="b13-btn ghost" href="${esc(f.social)}">تابعني</a>` : ''}</div></div>` : ''}
+</div></section>`;
+}
+
+export function notFoundBody() {
+  return `<section class="b13-sec b13-c b13-404"><div class="b13-w">
+<span class="b13-pic" aria-hidden="true">${BRAND}</span>
+<p class="b13-k">الصفحة غير موجودة</p>
+<h1>لم نجد هذه الصفحة</h1>
+<p class="b13-lead">ربما تغيّر الرابط، أو كُتب بشكل مختلف. ابحث عن السفر أو الأصحاح، أو ابدأ من أحد الأقسام.</p>
+<div class="b13-go"><button type="button" class="b13-btn pri" data-search>${IC.search} ابحث في الموقع</button><a class="b13-btn" href="/index.html">الرئيسية</a></div>
+<p class="b13-links"><a href="/bible.html">الكتاب المقدس</a><a href="/plans.html">خطط القراءة</a><a href="/explore.html">استكشف</a><a href="/overview.html">النظرة العامة</a></p>
+</div></section>
+<script>(function(){var m=location.pathname.match(/book\\/([a-z0-9-]+)\\/(\\d+)/),p=document.querySelector('.b13-lead');if(m&&p){var a=document.createElement('a');a.setAttribute('hr'+'ef','/book/'+m[1]+'.html');a.textContent='افتح صفحة هذا السفر';p.append(' ',a,'.')}})()</script>`;
+}
+
+// Sign in: the full form only when sign-in is turned on (site.config.json auth); otherwise an honest "optional, coming" page.
+export function loginBody(original) {
+  if (auth()) return original;
+  return `<section class="lg" data-login><div class="lgart b13-lgart" aria-hidden="true"><div><p>«${q('2Cor.3.17')} ${q('2Cor.3.18')}»</p><small>${refLabel('2Cor.3.17-18')}</small></div></div>
+<div class="lgbox"><div class="lgout"><span class="lgk">${BRAND}</span><h1>الحساب اختياري</h1>
+<p class="lgs">كل شيء في الموقع متاح بدون حساب، ويُحفظ تقدّمك وملاحظاتك على هذا الجهاز.</p>
+<ul class="b13-perks"><li>${IC.check}تقدّمك في خطط القراءة على كل أجهزتك</li><li>${IC.check}ملاحظاتك وتأملاتك في مكان واحد</li><li>${IC.check}تذكير لطيف بخلوتك اليومية، إن أردت</li></ul>
+<p class="lgs">هذه المزايا تأتي مع الحساب حين يُفعَّل قريباً.</p>
+<a class="b13-btn pri" href="index.html">المتابعة بدون حساب ${ARROW}</a></div></div></section>`;
+}

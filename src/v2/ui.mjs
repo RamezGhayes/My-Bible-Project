@@ -1,7 +1,7 @@
 // Shared page shell and small view helpers for the v2 design.
-import { config, esc, up, ar } from '../lib.mjs';
+import { config, esc, up, ar, verseText, refLabel } from '../lib.mjs';
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Readex+Pro:wght@300;400;500;600&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
 
 export const IC = {
   back: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
@@ -31,10 +31,21 @@ export const IC = {
 };
 
 // Four main sections (redesign, Nov 2026). Older section keys fold into them for the "current page" mark.
-export const NAVKEY = { ot: 'bible', nt: 'bible', bible: 'bible', overview: 'bible', people: 'explore', maps: 'explore', topics: 'explore', library: 'explore', explore: 'explore', plans: 'plans', home: 'home' };
-const NAV = [['index.html', 'home', 'الرئيسية', IC.home], ['plans.html', 'plans', 'خلوة اليوم', IC.check], ['bible.html', 'bible', 'الكتاب المقدس', IC.read], ['explore.html', 'explore', 'استكشف', IC.web]];
-export const TOPNAV = NAV.map(([h, k, l]) => [h, k, l]);
-export const BRAND = '<svg class="bm" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 7c-4-3-10-4-16-3v22c6-1 12 0 16 3 4-3 10-4 16-3V4c-6-1-12 0-16 3z"/><path d="M20 7v22"/><path d="M8 10c3 0 6 .5 8 1.6M8 15c3 0 6 .5 8 1.6M24 11.6c2-1.1 5-1.6 8-1.6M24 16.6c2-1.1 5-1.6 8-1.6" opacity=".55"/></svg>';
+export const NAVKEY = { ot: 'bible', nt: 'bible', bible: 'bible', overview: 'explore', people: 'explore', maps: 'explore', topics: 'explore', library: 'explore', explore: 'explore', plans: 'plans', home: 'home', vision: 'vision', who: 'who', about: 'who' };
+// v13: the phone tab bar keeps four sections; the top bar adds the vision and who-we-are pages (the logo is the way home).
+const NAV = [['index.html', 'home', 'الرئيسية', IC.home], ['plans.html', 'plans', 'خطط القراءة', IC.check], ['bible.html', 'bible', 'الكتاب', IC.read], ['explore.html', 'explore', 'استكشف', IC.web]];
+export const TOPNAV = [['bible.html', 'bible', 'الكتاب المقدس'], ['plans.html', 'plans', 'خطط القراءة'], ['explore.html', 'explore', 'استكشف'], ['vision.html', 'vision', 'رؤيتنا'], ['who.html', 'who', 'من نحن']];
+// v13 mark: an open book with light rising from it (the Word is the source of the light; the glory is God's alone).
+export const BRAND = '<svg class="bm" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 8v5M14 10l2 4M26 10l-2 4"/><path d="M20 31c-3.5-2-7.5-2.5-11-1.6V19c3.5-.9 7.5-.4 11 1.6"/><path d="M20 31c3.5-2 7.5-2.5 11-1.6V19c-3.5-.9-7.5-.4-11 1.6"/><path d="M20 20.6V31"/></svg>';
+
+// v13 footer on every page: the sections, the pages about the site, and the text credit.
+const FOOTER = (u) => `<footer class="sf"><div class="sf-in">
+<div class="sf-b"><a class="nm" href="${u}index.html">${BRAND}${esc(config.nameAr)}</a><p>${esc(config.description)} مجاناً، وبلا إعلانات.</p></div>
+<nav class="sf-c" aria-label="اقرأ"><h2>اقرأ</h2><a href="${u}bible.html">الكتاب المقدس</a><a href="${u}plans.html">خطط القراءة</a><a href="${u}overview.html">النظرة العامة</a><a href="${u}glossary.html">القاموس</a></nav>
+<nav class="sf-c" aria-label="استكشف"><h2>استكشف</h2><a href="${u}people.html">الشخصيات</a><a href="${u}maps.html">الخرائط والشروح</a><a href="${u}topics.html">الموضوعات</a><a href="${u}library.html">المكتبة</a></nav>
+<nav class="sf-c" aria-label="عن الموقع"><h2>عن الموقع</h2><a href="${u}vision.html">رؤيتنا ورسالتنا</a><a href="${u}who.html">من وراء الموقع</a><a href="${u}about.html">منهجنا</a><a href="${u}about.html#privacy">الخصوصية</a></nav>
+<div class="sf-bt"><span class="v">«${esc(verseText('2Cor.3.18').replace(/[.،]\s*$/, ''))}» · ${refLabel('2Cor.3.18')}</span><span>النص الكتابي: ${esc(config.bibleVersion)} · © ${new Date().getFullYear()} ${esc(config.nameAr)}</span></div>
+</div></footer>`;
 
 export function page({ title, depth = 0, nav = null, body, cls = '', after = '', head = '' }) {
   const u = up(depth);
@@ -49,7 +60,7 @@ export function page({ title, depth = 0, nav = null, body, cls = '', after = '',
 <meta charset="utf-8">
 <script>(function(d){try{var s=localStorage,m=s.getItem('sola.mode');d.setAttribute('data-mode',m==='ds'?'ds':'qt');if(d.hasAttribute('data-themable')){var t=s.getItem('sola:v1:theme'),k=s.getItem('sola:v1:scale');if(t)d.setAttribute('data-theme',t);if(k)d.style.setProperty('--scale',k)}}catch(e){}})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#F7F3EA">
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(config.description)}">
 <meta name="application-name" content="${esc(config.nameEn)}">
@@ -70,14 +81,16 @@ export function page({ title, depth = 0, nav = null, body, cls = '', after = '',
 <link rel="stylesheet" href="${u}assets/v5.css">
 <link rel="stylesheet" href="${u}assets/sola.css">
 ${head}
+<link rel="stylesheet" href="${u}assets/brand.css">
 </head>
 <body class="${cls}" data-root="${u}" data-auth="${esc(JSON.stringify(config.auth || {}))}">
-<header id="top"><div class="in"><a class="brand" href="${u}index.html">${BRAND}<span><b>${esc(config.nameAr)}</b></span></a><nav aria-label="الأقسام">${TOPNAV.map(([h, k, l]) => `<a href="${u}${h}"${k === NAVKEY[nav] ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><button type="button" class="sbtn" data-search aria-label="بحث">${IC.search}<span>ابحث</span></button>${authOn ? `<a class="acct" href="${u}login.html" data-acct aria-label="حسابي"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-acct-label>حسابي</span></a>` : `<button type="button" class="acct s-notes-btn" data-notes-open aria-haspopup="dialog" aria-controls="notesDrawer" aria-label="ملاحظاتي">${IC.notebook}<span>ملاحظاتي</span><i class="s-dot" data-has-notes hidden></i></button>`}</div></header>
-<div id="app"><main class="main">
+<header id="top"><div class="in"><a class="brand" href="${u}index.html" aria-label="${esc(config.nameAr)}، الرئيسية">${BRAND}<span><b>${esc(config.nameAr)}</b><small dir="ltr">SOLI DEO GLORIA</small></span></a><nav aria-label="الأقسام">${TOPNAV.map(([h, k, l]) => `<a href="${u}${h}"${k === NAVKEY[nav] ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav><button type="button" class="sbtn" data-search aria-label="بحث">${IC.search}<span>ابحث</span></button>${authOn ? `<a class="acct" href="${u}login.html" data-acct aria-label="حسابي"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-acct-label>حسابي</span></a>` : `<button type="button" class="acct s-notes-btn" data-notes-open aria-haspopup="dialog" aria-controls="notesDrawer" aria-label="ملاحظاتي">${IC.notebook}<span>ملاحظاتي</span><i class="s-dot" data-has-notes hidden></i></button>`}</div></header>
+${themable ? '<div class="b13-prog" aria-hidden="true"></div>' : ''}<div id="app"><main class="main">
 ${body}
 </main>
 ${nav ? `<nav id="nav" aria-label="التنقل الرئيسي">${NAV.map(([h, k, l, i]) => `<a href="${u}${h}"${k === NAVKEY[nav] ? ' aria-current="page"' : ''}>${i}${l}</a>`).join('')}<button type="button" data-search>${IC.search}بحث</button></nav>` : ''}
 </div>
+${FOOTER(u)}
 ${after}
 <div class="srch" id="srch" hidden role="dialog" aria-label="بحث"><div class="sbox"><div class="sin">${IC.search}<input type="search" id="sq" placeholder="ابحث عن سفر، أو أصحاح، أو شخصية، أو اكتب شاهداً مثل يو ٣: ١٦" autocomplete="off" enterkeyhint="search"><button type="button" data-sclose aria-label="إغلاق">${IC.close}</button></div><div class="sres" id="sres"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
