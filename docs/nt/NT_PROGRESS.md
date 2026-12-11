@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 26 |  |  |  |  |  |  | 2 |  |
+| matthew | 28 | 25 |  |  |  |  |  |  | 3 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -47,7 +47,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Introduction | Not audited |  |
 | 1 | Technical validation completed | Deep study and chapter page revised: OT text forms (MT, Rahlfs LXX, Matthew) for Isa 7:14, Isa 8:8, Ps 130:8, 1 Chr 3:19; textual notes tied to editions via SBLGNT apparatus (1:6, 7-8, 10, 18, 19, 25); aspect wording corrected (1:25); Reformed refs added (WCF 5.4, 7.5-6, 8.5; WLC 37; WSC 22; HC 35); Calvin, Chrysostom, Jerome read; Carson and France marked not consulted. Arabic reviewed by the reviser only. |
 | 2 | Technical validation completed | OT text forms compared (MT, Rahlfs LXX, Matthew) for Mic 5:1-2 + 2 Sam 5:2, Hos 11:1, Jer 31:15 (LXX 38:15), Exod 4:19, Num 24:17, Isa 60:6, Isa 11:1, Judg 13:5; Calvin read on 2:1-2, 6, 15, 17-18, 23 and his Nazirite view (after Bucer) added; Irenaeus AH 3.9.2 and Josephus Ant. 17 (6.5, 8.1, 13.2) checked; aspect wording corrected (2:4); 2:17 theology tied to WCF 3.1 and 5.4; modern entries marked not consulted. Arabic reviewed by the reviser only. |
-| 3 | Not audited |  |
+| 3 | Technical validation completed | Isa 40:3 compared in MT, LXX and Matthew (sole change: his paths for our God's paths); Isa 42:1 via Matthew's own rendering in 12:18 and MT; Gen 22:2 LXX; textual notes (3:11 and fire absent in RP; 3:16); aspect and etymology claims corrected (3:2, 3:5-6, 3:14); Calvin on 3:11, 3:13-17 and Institutes 4.15.6-8, 18 checked; Ignatius Smyrn. 1, Augustine Serm. 52, Josephus Ant. 18.116-119 checked; WCF 2.3, 11.1, 15.1-3, 28.1 added. Arabic reviewed by the reviser only. |
 | 4 | Not audited |  |
 | 5 | Not audited |  |
 | 6 | Not audited |  |
