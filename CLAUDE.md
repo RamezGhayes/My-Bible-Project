@@ -109,7 +109,6 @@ node scripts/check-links.mjs
 ## ٩. شغال دلوقتي
 | السفر | الجلسة/الجهاز | بدأ |
 |---|---|---|
-| اللاويين (deep + voices، 1 – 27) | Claude (claude.ai) | 11 ديسمبر |
 | العهد الجديد: مراجعة تفسيرية (متى أولاً)، `docs/nt/` | Claude (claude.ai)، فرع `nt-revision` | 11 ديسمبر |
 | صموئيل الأول (deep + voices، 11 – 31؛ 1 – 10 خلصوا) | Claude (claude.ai)، على `v14` | 12 ديسمبر |
 
