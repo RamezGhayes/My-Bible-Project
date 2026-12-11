@@ -1,0 +1,179 @@
+# NT Progress
+
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-11.
+
+Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
+
+A chapter reaches a status only when the work it names was actually done; "Approved" is the user's decision, not the reviser's. "Screened" means the automated audit (`tools/nt/audit.mjs` and the check scripts) has measured the chapter; it is not a reading audit.
+
+No overall percentage is given: the counts below are counts of chapters at each status, nothing more.
+
+## Summary
+
+| Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| matthew | 28 | 18 |  |  |  |  |  |  | 10 |  |
+| mark | 16 | 16 |  |  |  |  |  |  |  |  |
+| luke | 24 | 24 |  |  |  |  |  |  |  |  |
+| john | 21 | 21 |  |  |  |  |  |  |  |  |
+| acts | 28 | 28 |  |  |  |  |  |  |  |  |
+| romans | 16 | 16 |  |  |  |  |  |  |  |  |
+| 1-corinthians | 16 | 16 |  |  |  |  |  |  |  |  |
+| 2-corinthians | 13 | 13 |  |  |  |  |  |  |  |  |
+| galatians | 6 | 6 |  |  |  |  |  |  |  |  |
+| ephesians | 6 | 6 |  |  |  |  |  |  |  |  |
+| philippians | 4 | 4 |  |  |  |  |  |  |  |  |
+| colossians | 4 | 4 |  |  |  |  |  |  |  |  |
+| 1-thessalonians | 5 | 5 |  |  |  |  |  |  |  |  |
+| 2-thessalonians | 3 | 3 |  |  |  |  |  |  |  |  |
+| 1-timothy | 6 | 6 |  |  |  |  |  |  |  |  |
+| 2-timothy | 4 | 4 |  |  |  |  |  |  |  |  |
+| titus | 3 | 3 |  |  |  |  |  |  |  |  |
+| philemon | 1 | 1 |  |  |  |  |  |  |  |  |
+| hebrews | 13 | 13 |  |  |  |  |  |  |  |  |
+| james | 5 | 5 |  |  |  |  |  |  |  |  |
+| 1-peter | 5 | 5 |  |  |  |  |  |  |  |  |
+| 2-peter | 3 | 3 |  |  |  |  |  |  |  |  |
+| 1-john | 5 | 5 |  |  |  |  |  |  |  |  |
+| 2-john | 1 | 1 |  |  |  |  |  |  |  |  |
+| 3-john | 1 | 1 |  |  |  |  |  |  |  |  |
+| jude | 1 | 1 |  |  |  |  |  |  |  |  |
+| revelation | 22 | 22 |  |  |  |  |  |  |  |  |
+
+## matthew
+
+| Unit | Status | Notes |
+|---|---|---|
+| Introduction | Not audited |  |
+| 1 | Technical validation completed | Deep study and chapter page revised: OT text forms (MT, Rahlfs LXX, Matthew) for Isa 7:14, Isa 8:8, Ps 130:8, 1 Chr 3:19; textual notes tied to editions via SBLGNT apparatus (1:6, 7-8, 10, 18, 19, 25); aspect wording corrected (1:25); Reformed refs added (WCF 5.4, 7.5-6, 8.5; WLC 37; WSC 22; HC 35); Calvin, Chrysostom, Jerome read; Carson and France marked not consulted. Arabic reviewed by the reviser only. |
+| 2 | Technical validation completed | OT text forms compared (MT, Rahlfs LXX, Matthew) for Mic 5:1-2 + 2 Sam 5:2, Hos 11:1, Jer 31:15 (LXX 38:15), Exod 4:19, Num 24:17, Isa 60:6, Isa 11:1, Judg 13:5; Calvin read on 2:1-2, 6, 15, 17-18, 23 and his Nazirite view (after Bucer) added; Irenaeus AH 3.9.2 and Josephus Ant. 17 (6.5, 8.1, 13.2) checked; aspect wording corrected (2:4); 2:17 theology tied to WCF 3.1 and 5.4; modern entries marked not consulted. Arabic reviewed by the reviser only. |
+| 3 | Technical validation completed | Isa 40:3 compared in MT, LXX and Matthew (sole change: his paths for our God's paths); Isa 42:1 via Matthew's own rendering in 12:18 and MT; Gen 22:2 LXX; textual notes (3:11 and fire absent in RP; 3:16); aspect and etymology claims corrected (3:2, 3:5-6, 3:14); Calvin on 3:11, 3:13-17 and Institutes 4.15.6-8, 18 checked; Ignatius Smyrn. 1, Augustine Serm. 52, Josephus Ant. 18.116-119 checked; WCF 2.3, 11.1, 15.1-3, 28.1 added. Arabic reviewed by the reviser only. |
+| 4 | Technical validation completed | LXX/MT/Matthew forms for Deut 8:3, 6:16, 6:13, Ps 91:11-12 and Isa 8:23-9:1 added; conditional, perfect and participle overreadings fixed; Calvin, Irenaeus, Gregory, Aquinas, Josephus, Avot 1:6 checked; WCF/WLC/WSC/HC references added; preferred views given. Arabic reviewed by the reviser only. |
+| 5 | Technical validation completed | Deep and chapter pages revised: LXX links (Exod 19:3, Isa 61:1-2, Ps 36:11, Ps 23:4, Exod 20:17, Deut 18:13, Lev 19:2) checked in Rahlfs; textual notes tied to WH/Treg/NA28/RP; overread tense and etymology claims softened; Calvin, Chrysostom Hom. 15, Augustine De serm. Dom. 1.3-4, Schleitheim 6-7, m. Gittin 9:10, m. Bava Kamma 8:6 read; WCF 11.1, 13.1, 19.3-5, 22.2-3, 23.2, 24.5-6, WLC 99, HC 101, 105 checked; unread works marked. Arabic reviewed by the reviser only. |
+| 6 | Technical validation completed | Deep and chapter pages revised and deepened: textual notes tied to WH/Treg/NA28/RP (6:1, 4, 6, 12, 13, 15, 18, 25, 33); LXX links checked (Isa 26:20, 2 Kgdms 4:33, Exod 16:4, Prov 30:8, Deut 6:25, 15:9, 1 Chr 29:11, Sir 23:1, 4, Tob 12:8); Calvin on 6:1-34, Didache 8, Tertullian De oratione 1, 6, Origen On Prayer (fourth petition), Cyprian De dom. orat. 8, Augustine Ep. 130.12.22, m. Shekalim 6 read; Jerome on mohar via the Catena Aurea; WCF 5.1, 16.5-6, 21.3, WLC 194, WSC 99-100, HC 27-28, 119-128 checked; added biblical-theological lines (Eccl 5:2, Dan 2:44, 7:14, Matt 26:26-28, Isa 51:8, Ps 147:9, Lam 3:22-23). Arabic reviewed by the reviser only. |
+| 7 | Technical validation completed | Deep and chapter pages revised and deepened: textual notes tied to WH/Treg/NA28/RP (7:13, 14, 24, 28, 29); LXX checked (Ps 1:6, Ps 6:9, Ezek 22:27, Tob 4:15); counts of καρπός, ποιέω, first 'my Father' at 7:21; Calvin on 7:1-29, Chrysostom Hom. 23, Didache 1:1 and 9:5, m. Sotah 1:7, b. Shabbat 31a read; WCF 6.4, 11.2, 16.2, 16.7, 18.1, 18.3, 30.3, HC 86, 120 checked; Augustine, Edwards, Lloyd-Jones, Ferguson, Stott marked not consulted. Arabic reviewed by the reviser only. |
+| 8 | Technical validation completed | Deep and chapter pages revised: apparatus notes (8:1, 10, 15, 18, 25, 28, 29, 31, 34), MT/LXX on Isa 53:4, LXX echoes (Exod 34:29, Ps 106:9, 106:20), counts checked (διδάσκαλε, σεισμός, ὀλιγόπιστος, βρυγμός), Calvin, Augustine Serm. 62, Leo Ep. 28, Josephus Ant. 8.46-48, Ryle notes, WCF 8.2, 14.3, 32.3, WSC 26, HC 1; unconsulted works marked. Arabic reviewed by the reviser only. |
+| 9 | Technical validation completed | Deep and chapter pages revised: apparatus notes (9:2, 4, 6, 8, 13, 19, 35), Hos 6:6 MT/LXX, Num 15:38 LXX, Jer 31:31 LXX; counts checked (υἱὸς Δαυίδ, σπλαγχνίζομαι, κράσπεδον, ἐμβριμάομαι, ἀπαίρω, σῴζω in 9:21-22); Calvin on 9:2-38, m. Ketubot 4:4, Didache 8:1; WCF 10.1, 21.5; WSC 33; HC 56; overreadings softened (ἀναστάς, ἀπαρθῇ, σέσωκεν, ἐκβάλῃ, σκύλλω); unconsulted works marked. Arabic reviewed by the reviser only. |
+| 10 | Technical validation completed | Deep and chapter page revised: apparatus notes (10:3, 4, 8, 10, 14, 23, 25, 28), MT/LXX/Matthew for Mic 7:6 and Jer 50:6 (LXX 27:6), Dan 7:14 OG link to 28:18-19 for 10:23 with preferred view, Calvin on 10:1, 2, 5, 8, 9, 16, 23, 28, 29, 32, 37, 39, 41, Ryle notes, m. Berakhot 5:5, Makkot 3:10, Sotah 9:15, Oholot 2:3, Didache 11, Josephus Ant. 13.254-256 and 17.295, Plutarch Delays 9, Chrysostom Hom. 33, Tertullian Scorpiace 9-11, Augustine Ep. 228 verified; WCF 5.1, 5.7, 17.1, 17.3, 32.1, 33.2, HC 1, 27, 32. Arabic reviewed by the reviser only. |
+| 11 | Not audited |  |
+| 12 | Not audited |  |
+| 13 | Not audited |  |
+| 14 | Not audited |  |
+| 15 | Not audited |  |
+| 16 | Not audited |  |
+| 17 | Not audited |  |
+| 18 | Not audited |  |
+| 19 | Not audited |  |
+| 20 | Not audited |  |
+| 21 | Not audited |  |
+| 22 | Not audited |  |
+| 23 | Not audited |  |
+| 24 | Not audited |  |
+| 25 | Not audited |  |
+| 26 | Not audited |  |
+| 27 | Not audited |  |
+| 28 | Not audited |  |
+
+## mark
+
+Introduction and all 16 chapters: Not audited (screened).
+
+## luke
+
+Introduction and all 24 chapters: Not audited (screened).
+
+## john
+
+Introduction and all 21 chapters: Not audited (screened).
+
+## acts
+
+Introduction and all 28 chapters: Not audited (screened).
+
+## romans
+
+Introduction and all 16 chapters: Not audited (screened).
+
+## 1-corinthians
+
+Introduction and all 16 chapters: Not audited (screened).
+
+## 2-corinthians
+
+Introduction and all 13 chapters: Not audited (screened).
+
+## galatians
+
+Introduction and all 6 chapters: Not audited (screened).
+
+## ephesians
+
+Introduction and all 6 chapters: Not audited (screened).
+
+## philippians
+
+Introduction and all 4 chapters: Not audited (screened).
+
+## colossians
+
+Introduction and all 4 chapters: Not audited (screened).
+
+## 1-thessalonians
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 2-thessalonians
+
+Introduction and all 3 chapters: Not audited (screened).
+
+## 1-timothy
+
+Introduction and all 6 chapters: Not audited (screened).
+
+## 2-timothy
+
+Introduction and all 4 chapters: Not audited (screened).
+
+## titus
+
+Introduction and all 3 chapters: Not audited (screened).
+
+## philemon
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## hebrews
+
+Introduction and all 13 chapters: Not audited (screened).
+
+## james
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 1-peter
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 2-peter
+
+Introduction and all 3 chapters: Not audited (screened).
+
+## 1-john
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 2-john
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## 3-john
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## jude
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## revelation
+
+Introduction and all 22 chapters: Not audited (screened).
