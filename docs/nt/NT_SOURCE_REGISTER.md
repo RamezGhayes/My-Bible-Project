@@ -87,13 +87,13 @@ Bibliographic details for C-sources were written from standard knowledge of thes
 
 | Source | Edition | Status |
 |---|---|---|
-| John Chrysostom, *Homilies on Matthew* | NPNF series 1, vol. 10, ed. P. Schaff (1888) | D until read |
+| John Chrysostom, *Homilies on Matthew* | NPNF series 1, vol. 10, ed. P. Schaff (1888) | B for Homily 3 (see §5); D for the rest |
 | Augustine, *The Harmony of the Gospels* | NPNF series 1, vol. 6 (1888) | D until read |
-| Jerome, *Against Helvidius* | NPNF series 2, vol. 6 (1893) | D until read |
+| Jerome, *Against Helvidius* | NPNF series 2, vol. 6 (1893) | B (see §5, Matthew 1) |
 | J. C. Ryle, *Expository Thoughts on the Gospels: Matthew* | 1856 | D until read |
 
 ## 5. Passage log (what was read for which chapter)
 
 | Chapter | Sources read for the revision | Notes |
 |---|---|---|
-| (filled in as each chapter is revised) | | |
+| Matthew 1 | SBLGNT/MorphGNT 1:1-25; SBLGNT apparatus 1:5-25; WLC/OSHB Isa 7:14, Ps 130:8, Ps 68:25 and every occurrence of עַלְמָה, 1 Chr 3:17-19; Rahlfs LXX Gen 2:4, 5:1, 24:43, Exod 2:8, Isa 7:14, 8:8, 8:10, Ps 129:8, 1 Chr 3:17-19; Calvin, Harmony, on 1:1, 1:22-23, 1:25 (repo text); Chrysostom, Homily 3 on Matthew (NPNF translation, newadvent.org, read through a fetch tool that returns excerpts); Jerome, Against Helvidius, §§5-8, 12, 13-17, 21 (same route); WCF 5.4, 7.5, 7.6, 8.2, 8.5; WLC 37; WSC 22; HC 35 | Carson (1984) and France (2007) entries kept and marked not consulted. The Jerome and Chrysostom pages were read through a summarising fetch tool, which quoted the sentences used; the section numbers come from that tool. |

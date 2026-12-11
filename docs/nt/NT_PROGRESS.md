@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 28 |  |  |  |  |  |  |  |  |
+| matthew | 28 | 27 |  |  |  |  |  |  | 1 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -42,7 +42,37 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 ## matthew
 
-Introduction and all 28 chapters: Not audited (screened).
+| Unit | Status | Notes |
+|---|---|---|
+| Introduction | Not audited |  |
+| 1 | Technical validation completed | Deep study and chapter page revised: OT text forms (MT, Rahlfs LXX, Matthew) for Isa 7:14, Isa 8:8, Ps 130:8, 1 Chr 3:19; textual notes tied to editions via SBLGNT apparatus (1:6, 7-8, 10, 18, 19, 25); aspect wording corrected (1:25); Reformed refs added (WCF 5.4, 7.5-6, 8.5; WLC 37; WSC 22; HC 35); Calvin, Chrysostom, Jerome read; Carson and France marked not consulted. Arabic reviewed by the reviser only. |
+| 2 | Not audited |  |
+| 3 | Not audited |  |
+| 4 | Not audited |  |
+| 5 | Not audited |  |
+| 6 | Not audited |  |
+| 7 | Not audited |  |
+| 8 | Not audited |  |
+| 9 | Not audited |  |
+| 10 | Not audited |  |
+| 11 | Not audited |  |
+| 12 | Not audited |  |
+| 13 | Not audited |  |
+| 14 | Not audited |  |
+| 15 | Not audited |  |
+| 16 | Not audited |  |
+| 17 | Not audited |  |
+| 18 | Not audited |  |
+| 19 | Not audited |  |
+| 20 | Not audited |  |
+| 21 | Not audited |  |
+| 22 | Not audited |  |
+| 23 | Not audited |  |
+| 24 | Not audited |  |
+| 25 | Not audited |  |
+| 26 | Not audited |  |
+| 27 | Not audited |  |
+| 28 | Not audited |  |
 
 ## mark
 
