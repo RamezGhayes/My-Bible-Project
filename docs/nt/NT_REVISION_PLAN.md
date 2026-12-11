@@ -35,6 +35,8 @@ A book is finished before the next begins.
 - History entries: verified, or marked «لم يُراجَع مباشرة», or removed if wrong.
 - Further reading: accurate bibliography.
 
+- Depth (added on the owner's direction, 11 Dec 2026: "much more deeper and much more informative and much more biblical and much more explanatory"): every unit explains what the text says, why it says it that way, how it connects to the rest of Scripture, and what it means for the reader. Gaps are filled with new explanation, cross-references and biblical-theological lines, always within the accuracy rules above: nothing speculative is stated as fact, and depth never means padding.
+
 "References verified" means every confession reference, Scripture reference, word count and named source in the chapter was checked. "Arabic editorial review completed" means the Arabic was re-read for accuracy and style. "Technical validation completed" means all checks and the build passed on the final text. "Approved" is for the site owner.
 
 ## 5. Matthew specifics

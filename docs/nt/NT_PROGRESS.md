@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 23 |  |  |  |  |  |  | 5 |  |
+| matthew | 28 | 22 |  |  |  |  |  |  | 6 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -50,7 +50,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 3 | Technical validation completed | Isa 40:3 compared in MT, LXX and Matthew (sole change: his paths for our God's paths); Isa 42:1 via Matthew's own rendering in 12:18 and MT; Gen 22:2 LXX; textual notes (3:11 and fire absent in RP; 3:16); aspect and etymology claims corrected (3:2, 3:5-6, 3:14); Calvin on 3:11, 3:13-17 and Institutes 4.15.6-8, 18 checked; Ignatius Smyrn. 1, Augustine Serm. 52, Josephus Ant. 18.116-119 checked; WCF 2.3, 11.1, 15.1-3, 28.1 added. Arabic reviewed by the reviser only. |
 | 4 | Technical validation completed | LXX/MT/Matthew forms for Deut 8:3, 6:16, 6:13, Ps 91:11-12 and Isa 8:23-9:1 added; conditional, perfect and participle overreadings fixed; Calvin, Irenaeus, Gregory, Aquinas, Josephus, Avot 1:6 checked; WCF/WLC/WSC/HC references added; preferred views given. Arabic reviewed by the reviser only. |
 | 5 | Technical validation completed | Deep and chapter pages revised: LXX links (Exod 19:3, Isa 61:1-2, Ps 36:11, Ps 23:4, Exod 20:17, Deut 18:13, Lev 19:2) checked in Rahlfs; textual notes tied to WH/Treg/NA28/RP; overread tense and etymology claims softened; Calvin, Chrysostom Hom. 15, Augustine De serm. Dom. 1.3-4, Schleitheim 6-7, m. Gittin 9:10, m. Bava Kamma 8:6 read; WCF 11.1, 13.1, 19.3-5, 22.2-3, 23.2, 24.5-6, WLC 99, HC 101, 105 checked; unread works marked. Arabic reviewed by the reviser only. |
-| 6 | Not audited |  |
+| 6 | Technical validation completed | Deep and chapter pages revised and deepened: textual notes tied to WH/Treg/NA28/RP (6:1, 4, 6, 12, 13, 15, 18, 25, 33); LXX links checked (Isa 26:20, 2 Kgdms 4:33, Exod 16:4, Prov 30:8, Deut 6:25, 15:9, 1 Chr 29:11, Sir 23:1, 4, Tob 12:8); Calvin on 6:1-34, Didache 8, Tertullian De oratione 1, 6, Origen On Prayer (fourth petition), Cyprian De dom. orat. 8, Augustine Ep. 130.12.22, m. Shekalim 6 read; Jerome on mohar via the Catena Aurea; WCF 5.1, 16.5-6, 21.3, WLC 194, WSC 99-100, HC 27-28, 119-128 checked; added biblical-theological lines (Eccl 5:2, Dan 2:44, 7:14, Matt 26:26-28, Isa 51:8, Ps 147:9, Lam 3:22-23). Arabic reviewed by the reviser only. |
 | 7 | Not audited |  |
 | 8 | Not audited |  |
 | 9 | Not audited |  |
