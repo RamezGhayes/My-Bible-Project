@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 19 |  |  |  |  |  |  | 9 |  |
+| matthew | 28 | 18 |  |  |  |  |  |  | 10 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -54,7 +54,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 7 | Technical validation completed | Deep and chapter pages revised and deepened: textual notes tied to WH/Treg/NA28/RP (7:13, 14, 24, 28, 29); LXX checked (Ps 1:6, Ps 6:9, Ezek 22:27, Tob 4:15); counts of καρπός, ποιέω, first 'my Father' at 7:21; Calvin on 7:1-29, Chrysostom Hom. 23, Didache 1:1 and 9:5, m. Sotah 1:7, b. Shabbat 31a read; WCF 6.4, 11.2, 16.2, 16.7, 18.1, 18.3, 30.3, HC 86, 120 checked; Augustine, Edwards, Lloyd-Jones, Ferguson, Stott marked not consulted. Arabic reviewed by the reviser only. |
 | 8 | Technical validation completed | Deep and chapter pages revised: apparatus notes (8:1, 10, 15, 18, 25, 28, 29, 31, 34), MT/LXX on Isa 53:4, LXX echoes (Exod 34:29, Ps 106:9, 106:20), counts checked (διδάσκαλε, σεισμός, ὀλιγόπιστος, βρυγμός), Calvin, Augustine Serm. 62, Leo Ep. 28, Josephus Ant. 8.46-48, Ryle notes, WCF 8.2, 14.3, 32.3, WSC 26, HC 1; unconsulted works marked. Arabic reviewed by the reviser only. |
 | 9 | Technical validation completed | Deep and chapter pages revised: apparatus notes (9:2, 4, 6, 8, 13, 19, 35), Hos 6:6 MT/LXX, Num 15:38 LXX, Jer 31:31 LXX; counts checked (υἱὸς Δαυίδ, σπλαγχνίζομαι, κράσπεδον, ἐμβριμάομαι, ἀπαίρω, σῴζω in 9:21-22); Calvin on 9:2-38, m. Ketubot 4:4, Didache 8:1; WCF 10.1, 21.5; WSC 33; HC 56; overreadings softened (ἀναστάς, ἀπαρθῇ, σέσωκεν, ἐκβάλῃ, σκύλλω); unconsulted works marked. Arabic reviewed by the reviser only. |
-| 10 | Not audited |  |
+| 10 | Technical validation completed | Deep and chapter page revised: apparatus notes (10:3, 4, 8, 10, 14, 23, 25, 28), MT/LXX/Matthew for Mic 7:6 and Jer 50:6 (LXX 27:6), Dan 7:14 OG link to 28:18-19 for 10:23 with preferred view, Calvin on 10:1, 2, 5, 8, 9, 16, 23, 28, 29, 32, 37, 39, 41, Ryle notes, m. Berakhot 5:5, Makkot 3:10, Sotah 9:15, Oholot 2:3, Didache 11, Josephus Ant. 13.254-256 and 17.295, Plutarch Delays 9, Chrysostom Hom. 33, Tertullian Scorpiace 9-11, Augustine Ep. 228 verified; WCF 5.1, 5.7, 17.1, 17.3, 32.1, 33.2, HC 1, 27, 32. Arabic reviewed by the reviser only. |
 | 11 | Not audited |  |
 | 12 | Not audited |  |
 | 13 | Not audited |  |
