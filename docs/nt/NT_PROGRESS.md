@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 21 |  |  |  |  |  |  | 7 |  |
+| matthew | 28 | 20 |  |  |  |  |  |  | 8 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -52,7 +52,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 5 | Technical validation completed | Deep and chapter pages revised: LXX links (Exod 19:3, Isa 61:1-2, Ps 36:11, Ps 23:4, Exod 20:17, Deut 18:13, Lev 19:2) checked in Rahlfs; textual notes tied to WH/Treg/NA28/RP; overread tense and etymology claims softened; Calvin, Chrysostom Hom. 15, Augustine De serm. Dom. 1.3-4, Schleitheim 6-7, m. Gittin 9:10, m. Bava Kamma 8:6 read; WCF 11.1, 13.1, 19.3-5, 22.2-3, 23.2, 24.5-6, WLC 99, HC 101, 105 checked; unread works marked. Arabic reviewed by the reviser only. |
 | 6 | Technical validation completed | Deep and chapter pages revised and deepened: textual notes tied to WH/Treg/NA28/RP (6:1, 4, 6, 12, 13, 15, 18, 25, 33); LXX links checked (Isa 26:20, 2 Kgdms 4:33, Exod 16:4, Prov 30:8, Deut 6:25, 15:9, 1 Chr 29:11, Sir 23:1, 4, Tob 12:8); Calvin on 6:1-34, Didache 8, Tertullian De oratione 1, 6, Origen On Prayer (fourth petition), Cyprian De dom. orat. 8, Augustine Ep. 130.12.22, m. Shekalim 6 read; Jerome on mohar via the Catena Aurea; WCF 5.1, 16.5-6, 21.3, WLC 194, WSC 99-100, HC 27-28, 119-128 checked; added biblical-theological lines (Eccl 5:2, Dan 2:44, 7:14, Matt 26:26-28, Isa 51:8, Ps 147:9, Lam 3:22-23). Arabic reviewed by the reviser only. |
 | 7 | Technical validation completed | Deep and chapter pages revised and deepened: textual notes tied to WH/Treg/NA28/RP (7:13, 14, 24, 28, 29); LXX checked (Ps 1:6, Ps 6:9, Ezek 22:27, Tob 4:15); counts of καρπός, ποιέω, first 'my Father' at 7:21; Calvin on 7:1-29, Chrysostom Hom. 23, Didache 1:1 and 9:5, m. Sotah 1:7, b. Shabbat 31a read; WCF 6.4, 11.2, 16.2, 16.7, 18.1, 18.3, 30.3, HC 86, 120 checked; Augustine, Edwards, Lloyd-Jones, Ferguson, Stott marked not consulted. Arabic reviewed by the reviser only. |
-| 8 | Not audited |  |
+| 8 | Technical validation completed | Deep and chapter pages revised: apparatus notes (8:1, 10, 15, 18, 25, 28, 29, 31, 34), MT/LXX on Isa 53:4, LXX echoes (Exod 34:29, Ps 106:9, 106:20), counts checked (διδάσκαλε, σεισμός, ὀλιγόπιστος, βρυγμός), Calvin, Augustine Serm. 62, Leo Ep. 28, Josephus Ant. 8.46-48, Ryle notes, WCF 8.2, 14.3, 32.3, WSC 26, HC 1; unconsulted works marked. Arabic reviewed by the reviser only. |
 | 9 | Not audited |  |
 | 10 | Not audited |  |
 | 11 | Not audited |  |
