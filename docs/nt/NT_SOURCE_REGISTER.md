@@ -1,0 +1,99 @@
+# NT Source Register
+
+Every source used or named in the New Testament revision, with its **real** consultation status. Nothing here may be upgraded without actually reading the source.
+
+## Status codes
+
+| Code | Meaning |
+|---|---|
+| **A** | Primary text read directly in this project, machine-readable and pinned to a fixed version; every use can be re-checked by command. |
+| **B** | Public-domain or freely available text read online for specific passages; each passage read is logged in §5. |
+| **C** | Bibliographic identification only. Not read. Listed for further reading; no claim about its contents is made on the site on its authority. |
+| **D** | Named in the existing studies (before this revision) with a summary of its position, but not consulted in this project. Each such summary is reviewed chapter by chapter (kept and marked «لم يُراجَع مباشرة», corrected, or removed). |
+
+Bibliographic details for C-sources were written from standard knowledge of these works and have not been checked against a library catalogue in this project; page numbers are never given for them.
+
+## 1. Texts, editions and tools (A)
+
+| Source | Details | Version used | Used for |
+|---|---|---|---|
+| Van Dyke Arabic Bible | Smith–Van Dyck translation (1865), public domain | `data/bible/` | All displayed Scripture; «» quotations checked verbatim |
+| SBLGNT | Michael W. Holmes, ed., *The Greek New Testament: SBL Edition* (Society of Biblical Literature / Logos Bible Software, 2010) | MorphGNT `sblgnt` commit aaed91e | Greek text of every NT study |
+| MorphGNT | Parsing and lemmatisation of SBLGNT (morphgnt.org) | same | Parsing in `words[].p`; checked by `check-deep` |
+| SBLGNT apparatus | Differences among WH, Tregelles, NA28, NIV and Robinson-Pierpont | LogosBible/SBLGNT commit 1c804c4 | Textual notes; the only source here for NA28 readings |
+| WLC / OSHB | Westminster Leningrad Codex with Open Scriptures Hebrew Bible morphology | morphhb commit db6c5c9 | Hebrew of OT quotations |
+| Rahlfs LXX | A. Rahlfs, *Septuaginta* (1935), as encoded by eliranwong/LXX-Rahlfs-1935 | commit 21f5a75 | LXX form of OT quotations |
+| Dodson Greek lexicon | John Jeffrey Dodson, short glosses (public domain) | commit 74f7035 | Glosses only; never the basis of a doctrinal claim |
+| Westminster Confession, Larger and Shorter Catechisms | 1647 text (archive.org edition, via Creeds.json) | Creeds.json commit 2ae21a4 | Exact paragraph references |
+| Heidelberg Catechism (1563), Belgic Confession (1561), Canons of Dort (1619), Second Helvetic Confession (1566) | English texts, public domain, via Creeds.json | same | Exact references |
+
+## 2. Commentators in the repository (A)
+
+| Source | Details | Status |
+|---|---|---|
+| John Calvin | *Commentary on a Harmony of the Evangelists, Matthew, Mark, and Luke*, trans. William Pringle (Calvin Translation Society, 1845–1846); other NT commentaries in the same series. Public domain. `data/sources/calvin/` | A |
+| Matthew Henry | *An Exposition of the Old and New Testament* (1708–1710; NT completed by others after 1714). Public domain. `data/sources/mhc/` | A |
+| John Gill | *An Exposition of the New Testament* (1746–1748). Public domain. `data/sources/gill/` (fetched for Matthew in this revision) | A |
+| David Guzik | *Enduring Word Bible Commentary*, Arabic edition, used with the publisher's stated permission (`data/sources/commentary.json`) | A (existing voices) |
+| John MacArthur | Sermons listed in `data/sources/commentary.json` | A (existing voices) |
+
+## 3. Reference works named in the brief (C unless stated)
+
+| Work | Bibliographic details | Status |
+|---|---|---|
+| NA28 | *Novum Testamentum Graece*, 28th rev. ed. (Deutsche Bibelgesellschaft, 2012) | C (readings known only via the SBLGNT apparatus) |
+| UBS5 | *The Greek New Testament*, 5th rev. ed. (Deutsche Bibelgesellschaft / United Bible Societies, 2014) | C |
+| BDAG | W. Bauer, F. W. Danker, W. F. Arndt, F. W. Gingrich, *A Greek-English Lexicon of the New Testament and Other Early Christian Literature*, 3rd ed. (University of Chicago Press, 2000) | C |
+| Louw-Nida | J. P. Louw and E. A. Nida, *Greek-English Lexicon of the New Testament Based on Semantic Domains*, 2nd ed. (United Bible Societies, 1989) | C |
+| LSJ | H. G. Liddell, R. Scott, H. S. Jones, *A Greek-English Lexicon*, 9th ed. (Clarendon Press, 1940) | C (freely online; B when an entry is read and logged) |
+| Wallace | Daniel B. Wallace, *Greek Grammar Beyond the Basics* (Zondervan, 1996) | C |
+| BDF | F. Blass, A. Debrunner, R. W. Funk, *A Greek Grammar of the New Testament and Other Early Christian Literature* (University of Chicago Press, 1961) | C |
+| Metzger | Bruce M. Metzger, *A Textual Commentary on the Greek New Testament*, 2nd ed. (Deutsche Bibelgesellschaft / UBS, 1994) | C (already listed in "further" in Matthew 1) |
+| Beale & Carson | G. K. Beale and D. A. Carson, eds., *Commentary on the New Testament Use of the Old Testament* (Baker Academic, 2007); Matthew by Craig L. Blomberg | C |
+| Beale, *Handbook* | G. K. Beale, *Handbook on the New Testament Use of the Old Testament* (Baker Academic, 2012) | C |
+| Beale, *NT Biblical Theology* | G. K. Beale, *A New Testament Biblical Theology* (Baker Academic, 2011) | C |
+| Hays | Richard B. Hays, *Echoes of Scripture in the Gospels* (Baylor University Press, 2016) | C |
+| Carson, *Exegetical Fallacies* | D. A. Carson, *Exegetical Fallacies*, 2nd ed. (Baker, 1996) | C (principles applied, not quoted) |
+| Schreiner | Thomas R. Schreiner, *New Testament Theology* (Baker Academic, 2008); *The King in His Beauty* (Baker Academic, 2013) | C |
+| Vos | Geerhardus Vos, *Biblical Theology: Old and New Testaments* (Eerdmans, 1948); *The Pauline Eschatology* (Princeton, 1930) | C |
+| Murray | John Murray, *Redemption Accomplished and Applied* (Eerdmans, 1955); *The Epistle to the Romans*, NICNT, 2 vols. (Eerdmans, 1959, 1965) | C |
+| Bavinck | Herman Bavinck, *Reformed Dogmatics*, ed. John Bolt, trans. John Vriend, 4 vols. (Baker Academic, 2003–2008) | C |
+| Turretin | Francis Turretin, *Institutes of Elenctic Theology*, trans. G. M. Giger, ed. J. T. Dennison Jr., 3 vols. (P&R, 1992–1997) | C |
+| Hodge | Charles Hodge, *Systematic Theology*, 3 vols. (1871–1873) | C (public domain; B when read) |
+| Berkhof | Louis Berkhof, *Systematic Theology* (Eerdmans, 1938; rev. 1941) | C |
+| Calvin, *Institutes* | *Institutes of the Christian Religion* (1559), trans. Henry Beveridge (1845) | C (public domain; B when read) |
+| Owen | John Owen, *An Exposition of the Epistle to the Hebrews* (1668–1684) | C (public domain) |
+| Gaffin | Richard B. Gaffin Jr., *Resurrection and Redemption* (P&R, 1987; first published 1978 as *The Centrality of the Resurrection*) | C |
+| Horton | Michael Horton, *The Christian Faith* (Zondervan, 2011) | C |
+| Robertson | O. Palmer Robertson, *The Christ of the Covenants* (P&R, 1980) | C |
+| Goldsworthy | Graeme Goldsworthy, *According to Plan* (1991) | C |
+| Clowney | Edmund P. Clowney, *The Unfolding Mystery* (1988) | C |
+| Packer | J. I. Packer, *Knowing God* (1973) | C |
+
+### Matthew commentaries
+
+| Work | Bibliographic details | Status |
+|---|---|---|
+| France | R. T. France, *The Gospel of Matthew*, NICNT (Eerdmans, 2007) | D (named in existing history entries) |
+| Carson | D. A. Carson, "Matthew", in *The Expositor's Bible Commentary*, vol. 8 (Zondervan, 1984); revised in vol. 9 (2010) | D |
+| Morris | Leon Morris, *The Gospel according to Matthew*, Pillar (Eerdmans, 1992) | C |
+| Turner | David L. Turner, *Matthew*, BECNT (Baker Academic, 2008) | C |
+| Hagner | Donald A. Hagner, *Matthew 1–13* and *Matthew 14–28*, WBC 33A–B (Word, 1993, 1995) | C |
+| Davies & Allison | W. D. Davies and Dale C. Allison Jr., *The Gospel according to Saint Matthew*, ICC, 3 vols. (T&T Clark, 1988–1997) | C |
+| Luz | Ulrich Luz, *Matthew*, Hermeneia, 3 vols. (Fortress, 2001–2007) | C |
+| Blomberg | Craig L. Blomberg, *Matthew*, NAC (Broadman, 1992) | C |
+
+## 4. Public-domain patristic and older sources (B when read; D when only named)
+
+| Source | Edition | Status |
+|---|---|---|
+| John Chrysostom, *Homilies on Matthew* | NPNF series 1, vol. 10, ed. P. Schaff (1888) | D until read |
+| Augustine, *The Harmony of the Gospels* | NPNF series 1, vol. 6 (1888) | D until read |
+| Jerome, *Against Helvidius* | NPNF series 2, vol. 6 (1893) | D until read |
+| J. C. Ryle, *Expository Thoughts on the Gospels: Matthew* | 1856 | D until read |
+
+## 5. Passage log (what was read for which chapter)
+
+| Chapter | Sources read for the revision | Notes |
+|---|---|---|
+| (filled in as each chapter is revised) | | |

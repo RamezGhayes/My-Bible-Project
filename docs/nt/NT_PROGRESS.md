@@ -1,0 +1,149 @@
+# NT Progress
+
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-11.
+
+Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
+
+A chapter reaches a status only when the work it names was actually done; "Approved" is the user's decision, not the reviser's. "Screened" means the automated audit (`tools/nt/audit.mjs` and the check scripts) has measured the chapter; it is not a reading audit.
+
+No overall percentage is given: the counts below are counts of chapters at each status, nothing more.
+
+## Summary
+
+| Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| matthew | 28 | 28 |  |  |  |  |  |  |  |  |
+| mark | 16 | 16 |  |  |  |  |  |  |  |  |
+| luke | 24 | 24 |  |  |  |  |  |  |  |  |
+| john | 21 | 21 |  |  |  |  |  |  |  |  |
+| acts | 28 | 28 |  |  |  |  |  |  |  |  |
+| romans | 16 | 16 |  |  |  |  |  |  |  |  |
+| 1-corinthians | 16 | 16 |  |  |  |  |  |  |  |  |
+| 2-corinthians | 13 | 13 |  |  |  |  |  |  |  |  |
+| galatians | 6 | 6 |  |  |  |  |  |  |  |  |
+| ephesians | 6 | 6 |  |  |  |  |  |  |  |  |
+| philippians | 4 | 4 |  |  |  |  |  |  |  |  |
+| colossians | 4 | 4 |  |  |  |  |  |  |  |  |
+| 1-thessalonians | 5 | 5 |  |  |  |  |  |  |  |  |
+| 2-thessalonians | 3 | 3 |  |  |  |  |  |  |  |  |
+| 1-timothy | 6 | 6 |  |  |  |  |  |  |  |  |
+| 2-timothy | 4 | 4 |  |  |  |  |  |  |  |  |
+| titus | 3 | 3 |  |  |  |  |  |  |  |  |
+| philemon | 1 | 1 |  |  |  |  |  |  |  |  |
+| hebrews | 13 | 13 |  |  |  |  |  |  |  |  |
+| james | 5 | 5 |  |  |  |  |  |  |  |  |
+| 1-peter | 5 | 5 |  |  |  |  |  |  |  |  |
+| 2-peter | 3 | 3 |  |  |  |  |  |  |  |  |
+| 1-john | 5 | 5 |  |  |  |  |  |  |  |  |
+| 2-john | 1 | 1 |  |  |  |  |  |  |  |  |
+| 3-john | 1 | 1 |  |  |  |  |  |  |  |  |
+| jude | 1 | 1 |  |  |  |  |  |  |  |  |
+| revelation | 22 | 22 |  |  |  |  |  |  |  |  |
+
+## matthew
+
+Introduction and all 28 chapters: Not audited (screened).
+
+## mark
+
+Introduction and all 16 chapters: Not audited (screened).
+
+## luke
+
+Introduction and all 24 chapters: Not audited (screened).
+
+## john
+
+Introduction and all 21 chapters: Not audited (screened).
+
+## acts
+
+Introduction and all 28 chapters: Not audited (screened).
+
+## romans
+
+Introduction and all 16 chapters: Not audited (screened).
+
+## 1-corinthians
+
+Introduction and all 16 chapters: Not audited (screened).
+
+## 2-corinthians
+
+Introduction and all 13 chapters: Not audited (screened).
+
+## galatians
+
+Introduction and all 6 chapters: Not audited (screened).
+
+## ephesians
+
+Introduction and all 6 chapters: Not audited (screened).
+
+## philippians
+
+Introduction and all 4 chapters: Not audited (screened).
+
+## colossians
+
+Introduction and all 4 chapters: Not audited (screened).
+
+## 1-thessalonians
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 2-thessalonians
+
+Introduction and all 3 chapters: Not audited (screened).
+
+## 1-timothy
+
+Introduction and all 6 chapters: Not audited (screened).
+
+## 2-timothy
+
+Introduction and all 4 chapters: Not audited (screened).
+
+## titus
+
+Introduction and all 3 chapters: Not audited (screened).
+
+## philemon
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## hebrews
+
+Introduction and all 13 chapters: Not audited (screened).
+
+## james
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 1-peter
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 2-peter
+
+Introduction and all 3 chapters: Not audited (screened).
+
+## 1-john
+
+Introduction and all 5 chapters: Not audited (screened).
+
+## 2-john
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## 3-john
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## jude
+
+Introduction and all 1 chapters: Not audited (screened).
+
+## revelation
+
+Introduction and all 22 chapters: Not audited (screened).
