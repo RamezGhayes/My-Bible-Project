@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 11 |  |  |  |  |  |  | 17 |  |
+| matthew | 28 | 10 |  |  |  |  |  |  | 18 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -62,7 +62,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 15 | Technical validation completed | Deep study and chapter page revised: Josephus and Mishnah on tradition, handwashing and vows; LXX use in 15:4, 8-9; apparatus at 15:1, 4-6, 25, 30-31 and Mark 7:19; Calvin, Ryle, Chrysostom, Luther; preferred views on the Canaanite woman, korban and the uprooted plant. Arabic reviewed by the reviser only. |
 | 16 | Technical validation completed | Rock, keys, binding and loosing revised against Calvin, Ryle, Chrysostom, Augustine and Josephus; preferred views added; Greek overreadings corrected. Arabic reviewed by the reviser only. |
 | 17 | Technical validation completed | Deep study and chapter page revised: Calvin, Chrysostom Hom. 56, Tertullian Marc. 4.22, Cyril Cat. 12.16, Josephus (War 4.54-56, 7.218; Ant 18.312), LXX (Exod 24, 30, 40; Deut 18, 32; Gen 22; Isa 42; DanTh 10), apparatus; temple-tax issue with preferred view. Arabic reviewed by the reviser only. |
-| 18 | Not audited |  |
+| 18 | Technical validation completed | Deep study and chapter page revised: Calvin (Harmony on Matt 18; Inst. 4.12), Chrysostom Hom. 59-61, Jerome via Catena Aurea, Ryle, Josephus Ant 17.318, m. Avot 3:2, b. Yoma 86b, LXX (Gen 4:24, Lev 19:17, Ezek 34:16), confessions (WCF 8.2, 11.1, 15.2, 17.1, 17.3, 30.3; HC 85, 126; BC 29), apparatus; issues on angels, 77/490, forfeiting forgiveness and 'against thee' with preferred views. Arabic reviewed by the reviser only. |
 | 19 | Not audited |  |
 | 20 | Not audited |  |
 | 21 | Not audited |  |
