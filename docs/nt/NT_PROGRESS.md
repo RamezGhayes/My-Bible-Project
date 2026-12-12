@@ -1,6 +1,6 @@
 # NT Progress
 
-Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-11.
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-12.
 
 Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
 
@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 15 |  |  |  |  |  |  | 13 |  |
+| matthew | 28 | 14 |  |  |  |  |  |  | 14 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -58,7 +58,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 11 | Technical validation completed | Deep and chapter study revised: apparatus at 11:2, 15, 19, 23; MT/LXX comparison for Isa 35, 29, 61, Mal 3:1 with Exod 23:20, Isa 14:15, Jer 6:16; Sirach 51 as apocrypha; Calvin and Ryle added; preferred views stated on John's question and 11:12. Arabic reviewed by the reviser only. |
 | 12 | Technical validation completed | Deep and chapter study revised: MT/LXX/Matthew comparison of Isa 42:1-4 (names, Hebrew readings, LXX last line, eis nikos), Hos 6:6, Jonah 2:1 LXX, Isa 34:14 LXX echo; apparatus at 12:4, 18, 22, 32, 47; Calvin on 12:5, 8, 18, 20, 31-32, 37, 39, 43-45, 50; Ryle; Augustine and Calvin on the unpardonable sin with a preferred view; purgatory reading of 12:32 (CCC 1031) answered; preferred views on the Sabbath, the three days and Jesus' brothers. Arabic reviewed by the reviser only. |
 | 13 | Technical validation completed | Deep and chapter page revised: MT/LXX for Isa 6 and Ps 78, Theodotion Dan 4 and 12, apparatus, Calvin and Ryle, preferred views. Arabic reviewed by the reviser only. |
-| 14 | Not audited |  |
+| 14 | Technical validation completed | Deep study and chapter page revised: Josephus on John, Herodias and Gennesaret; apparatus at 14:24, 29, 30; LXX Job 9:8 and Isa 43:10; Calvin and Ryle; preferred views on Peter's request. Arabic reviewed by the reviser only. |
 | 15 | Not audited |  |
 | 16 | Not audited |  |
 | 17 | Not audited |  |

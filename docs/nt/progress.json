@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "books": {
   "matthew": {
    "intro": {
@@ -73,9 +73,9 @@
      "note": "Deep and chapter page revised: MT/LXX for Isa 6 and Ps 78, Theodotion Dan 4 and 12, apparatus, Calvin and Ryle, preferred views. Arabic reviewed by the reviser only."
     },
     "14": {
-     "status": "Not audited",
+     "status": "Technical validation completed",
      "screened": true,
-     "note": ""
+     "note": "Deep study and chapter page revised: Josephus on John, Herodias and Gennesaret; apparatus at 14:24, 29, 30; LXX Job 9:8 and Isa 43:10; Calvin and Ryle; preferred views on Peter's request. Arabic reviewed by the reviser only."
     },
     "15": {
      "status": "Not audited",
