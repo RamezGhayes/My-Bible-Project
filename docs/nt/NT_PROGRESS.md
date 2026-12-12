@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 13 |  |  |  |  |  |  | 15 |  |
+| matthew | 28 | 12 |  |  |  |  |  |  | 16 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -60,7 +60,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 13 | Technical validation completed | Deep and chapter page revised: MT/LXX for Isa 6 and Ps 78, Theodotion Dan 4 and 12, apparatus, Calvin and Ryle, preferred views. Arabic reviewed by the reviser only. |
 | 14 | Technical validation completed | Deep study and chapter page revised: Josephus on John, Herodias and Gennesaret; apparatus at 14:24, 29, 30; LXX Job 9:8 and Isa 43:10; Calvin and Ryle; preferred views on Peter's request. Arabic reviewed by the reviser only. |
 | 15 | Technical validation completed | Deep study and chapter page revised: Josephus and Mishnah on tradition, handwashing and vows; LXX use in 15:4, 8-9; apparatus at 15:1, 4-6, 25, 30-31 and Mark 7:19; Calvin, Ryle, Chrysostom, Luther; preferred views on the Canaanite woman, korban and the uprooted plant. Arabic reviewed by the reviser only. |
-| 16 | Not audited |  |
+| 16 | Technical validation completed | Rock, keys, binding and loosing revised against Calvin, Ryle, Chrysostom, Augustine and Josephus; preferred views added; Greek overreadings corrected. Arabic reviewed by the reviser only. |
 | 17 | Not audited |  |
 | 18 | Not audited |  |
 | 19 | Not audited |  |
