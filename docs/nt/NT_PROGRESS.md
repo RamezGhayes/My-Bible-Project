@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 10 |  |  |  |  |  |  | 18 |  |
+| matthew | 28 | 9 |  |  |  |  |  |  | 19 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -63,7 +63,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 16 | Technical validation completed | Rock, keys, binding and loosing revised against Calvin, Ryle, Chrysostom, Augustine and Josephus; preferred views added; Greek overreadings corrected. Arabic reviewed by the reviser only. |
 | 17 | Technical validation completed | Deep study and chapter page revised: Calvin, Chrysostom Hom. 56, Tertullian Marc. 4.22, Cyril Cat. 12.16, Josephus (War 4.54-56, 7.218; Ant 18.312), LXX (Exod 24, 30, 40; Deut 18, 32; Gen 22; Isa 42; DanTh 10), apparatus; temple-tax issue with preferred view. Arabic reviewed by the reviser only. |
 | 18 | Technical validation completed | Deep study and chapter page revised: Calvin (Harmony on Matt 18; Inst. 4.12), Chrysostom Hom. 59-61, Jerome via Catena Aurea, Ryle, Josephus Ant 17.318, m. Avot 3:2, b. Yoma 86b, LXX (Gen 4:24, Lev 19:17, Ezek 34:16), confessions (WCF 8.2, 11.1, 15.2, 17.1, 17.3, 30.3; HC 85, 126; BC 29), apparatus; issues on angels, 77/490, forfeiting forgiveness and 'against thee' with preferred views. Arabic reviewed by the reviser only. |
-| 19 | Not audited |  |
+| 19 | Technical validation completed | Deep and chapter files revised: Calvin (Harmony) read on vv3-30; Ryle m19 read; Mishnah Gittin 9:10, b. Berakhot 55b, Josephus Ant 20.118, Clement Quis dives 14-15, Eusebius HE 6.8, Life of Antony 2, Nicaea canon 1, Aquinas ST I-II q108 a4 verified; WCF 16.5-6, 19.4, 19.6, 24.1, 24.5-6 checked; MT/LXX/NT compared on Gen 2:24 and Deut 24:1; apparatus notes on vv9,16,17,29. Arabic reviewed by the reviser only. |
 | 20 | Not audited |  |
 | 21 | Not audited |  |
 | 22 | Not audited |  |
