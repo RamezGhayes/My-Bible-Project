@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 14 |  |  |  |  |  |  | 14 |  |
+| matthew | 28 | 13 |  |  |  |  |  |  | 15 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -59,7 +59,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 12 | Technical validation completed | Deep and chapter study revised: MT/LXX/Matthew comparison of Isa 42:1-4 (names, Hebrew readings, LXX last line, eis nikos), Hos 6:6, Jonah 2:1 LXX, Isa 34:14 LXX echo; apparatus at 12:4, 18, 22, 32, 47; Calvin on 12:5, 8, 18, 20, 31-32, 37, 39, 43-45, 50; Ryle; Augustine and Calvin on the unpardonable sin with a preferred view; purgatory reading of 12:32 (CCC 1031) answered; preferred views on the Sabbath, the three days and Jesus' brothers. Arabic reviewed by the reviser only. |
 | 13 | Technical validation completed | Deep and chapter page revised: MT/LXX for Isa 6 and Ps 78, Theodotion Dan 4 and 12, apparatus, Calvin and Ryle, preferred views. Arabic reviewed by the reviser only. |
 | 14 | Technical validation completed | Deep study and chapter page revised: Josephus on John, Herodias and Gennesaret; apparatus at 14:24, 29, 30; LXX Job 9:8 and Isa 43:10; Calvin and Ryle; preferred views on Peter's request. Arabic reviewed by the reviser only. |
-| 15 | Not audited |  |
+| 15 | Technical validation completed | Deep study and chapter page revised: Josephus and Mishnah on tradition, handwashing and vows; LXX use in 15:4, 8-9; apparatus at 15:1, 4-6, 25, 30-31 and Mark 7:19; Calvin, Ryle, Chrysostom, Luther; preferred views on the Canaanite woman, korban and the uprooted plant. Arabic reviewed by the reviser only. |
 | 16 | Not audited |  |
 | 17 | Not audited |  |
 | 18 | Not audited |  |
