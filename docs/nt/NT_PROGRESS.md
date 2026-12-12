@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 7 |  |  |  |  |  |  | 21 |  |
+| matthew | 28 | 6 |  |  |  |  |  |  | 22 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -66,7 +66,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 19 | Technical validation completed | Deep and chapter files revised: Calvin (Harmony) read on vv3-30; Ryle m19 read; Mishnah Gittin 9:10, b. Berakhot 55b, Josephus Ant 20.118, Clement Quis dives 14-15, Eusebius HE 6.8, Life of Antony 2, Nicaea canon 1, Aquinas ST I-II q108 a4 verified; WCF 16.5-6, 19.4, 19.6, 24.1, 24.5-6 checked; MT/LXX/NT compared on Gen 2:24 and Deut 24:1; apparatus notes on vv9,16,17,29. Arabic reviewed by the reviser only. |
 | 20 | Technical validation completed | Deep and chapter files revised: Calvin (Harmony) read on vv1-34; Ryle m20 read; Chrysostom Hom. 64-65 and the Paschal homily text read; Gregory of Nyssa Great Catechism 21-26 checked; Josephus War 4.468-474 verified; LXX checked (Exod 16:7, Num 14:27, Exod 21:30, Num 18:15, 35:31, Lev 25, Deut 15:9, Ps 74(75):9, Isa 53:10-12, Dan 7:14 OG and Theodotion); apparatus notes on vv6-7, 16, 19, 22-23; WCF 8.5, 8.8, 11.1, 16.6, 30.1, HC 37, BC 21, 31, Dort II.3, 5, 8 checked. Arabic reviewed by the reviser only. |
 | 21 | Technical validation completed | Deep and chapter files revised against Calvin, Ryle, Chrysostom Hom 67, Mishnah, LXX/MT and apparatus. Arabic reviewed by the reviser only. |
-| 22 | Not audited |  |
+| 22 | Technical validation completed | Deep and chapter files revised against Calvin (Harmony, incl. CCEL section on Luke 20:37), Ryle, Chrysostom Hom 69-71, Augustine Sermon 90, Josephus, Talmud/Mishnah, LXX/MT and apparatus. Arabic reviewed by the reviser only. |
 | 23 | Not audited |  |
 | 24 | Not audited |  |
 | 25 | Not audited |  |
