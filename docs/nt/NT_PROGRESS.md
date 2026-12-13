@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 16 |  |  |  |  |  |  |  |  |
+| mark | 16 | 15 |  |  |  |  |  |  | 1 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -76,7 +76,25 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 ## mark
 
-Introduction and all 16 chapters: Not audited (screened).
+| Unit | Status | Notes |
+|---|---|---|
+| Introduction | Not audited |  |
+| 1 | Technical validation completed | Calvin (Harmony on Mark 1 and Matt 3, 4, 8) and Ryle (Mark 1) read; Papias (HE 3.39.15), Irenaeus (HE 5.8.3), Augustine (Cons. 1.2.4), Josephus (Ant 18.116-119) and b. Ketubot 96a checked; Greek apparatus (SBLGNT/WH/Treg/NA28/RP), LXX and MT for Exod 23:20, Mal 3:1, Isa 40:3, Isa 63:19, Gen 22:2, Isa 42:1, Ps 2:7 checked; counts verified; WCF 8.3, 15.1, HC 31, WSC 86-87 added. Arabic reviewed by the reviser only. |
+| 2 | Not audited |  |
+| 3 | Not audited |  |
+| 4 | Not audited |  |
+| 5 | Not audited |  |
+| 6 | Not audited |  |
+| 7 | Not audited |  |
+| 8 | Not audited |  |
+| 9 | Not audited |  |
+| 10 | Not audited |  |
+| 11 | Not audited |  |
+| 12 | Not audited |  |
+| 13 | Not audited |  |
+| 14 | Not audited |  |
+| 15 | Not audited |  |
+| 16 | Not audited |  |
 
 ## luke
 
