@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 5 |  |  |  |  |  |  | 23 |  |
+| matthew | 28 | 4 |  |  |  |  |  |  | 24 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -68,7 +68,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 21 | Technical validation completed | Deep and chapter files revised against Calvin, Ryle, Chrysostom Hom 67, Mishnah, LXX/MT and apparatus. Arabic reviewed by the reviser only. |
 | 22 | Technical validation completed | Deep and chapter files revised against Calvin (Harmony, incl. CCEL section on Luke 20:37), Ryle, Chrysostom Hom 69-71, Augustine Sermon 90, Josephus, Talmud/Mishnah, LXX/MT and apparatus. Arabic reviewed by the reviser only. |
 | 23 | Technical validation completed | Deep and chapter revised against Calvin (Harmony, repo text), Ryle, Chrysostom Hom 72-74, Jerome via Catena Aurea, Mishnah, Josephus, SBLGNT and edition apparatus; hypocrites count, Chorazin seat, tomb whitening, textual notes and v39 preferred view fixed. Arabic reviewed by the reviser only. |
-| 24 | Not audited |  |
+| 24 | Technical validation completed | Deep and chapter revised: Josephus, Eusebius, Tacitus, Sukkah 51b, 1-2 Macc and Dan OG/Th checked; Calvin, Chrysostom (Hom 75-77) and Ryle added; preferred views on the structure (split at v29), this generation and v40-41; textual notes for v7, v31, v36, v42, v45; counts fixed. Arabic reviewed by the reviser only. |
 | 25 | Not audited |  |
 | 26 | Not audited |  |
 | 27 | Not audited |  |
