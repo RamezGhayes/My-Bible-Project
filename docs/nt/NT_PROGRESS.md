@@ -1,6 +1,6 @@
 # NT Progress
 
-Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-12.
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-13.
 
 Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
 
@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 6 |  |  |  |  |  |  | 22 |  |
+| matthew | 28 | 5 |  |  |  |  |  |  | 23 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -67,7 +67,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 20 | Technical validation completed | Deep and chapter files revised: Calvin (Harmony) read on vv1-34; Ryle m20 read; Chrysostom Hom. 64-65 and the Paschal homily text read; Gregory of Nyssa Great Catechism 21-26 checked; Josephus War 4.468-474 verified; LXX checked (Exod 16:7, Num 14:27, Exod 21:30, Num 18:15, 35:31, Lev 25, Deut 15:9, Ps 74(75):9, Isa 53:10-12, Dan 7:14 OG and Theodotion); apparatus notes on vv6-7, 16, 19, 22-23; WCF 8.5, 8.8, 11.1, 16.6, 30.1, HC 37, BC 21, 31, Dort II.3, 5, 8 checked. Arabic reviewed by the reviser only. |
 | 21 | Technical validation completed | Deep and chapter files revised against Calvin, Ryle, Chrysostom Hom 67, Mishnah, LXX/MT and apparatus. Arabic reviewed by the reviser only. |
 | 22 | Technical validation completed | Deep and chapter files revised against Calvin (Harmony, incl. CCEL section on Luke 20:37), Ryle, Chrysostom Hom 69-71, Augustine Sermon 90, Josephus, Talmud/Mishnah, LXX/MT and apparatus. Arabic reviewed by the reviser only. |
-| 23 | Not audited |  |
+| 23 | Technical validation completed | Deep and chapter revised against Calvin (Harmony, repo text), Ryle, Chrysostom Hom 72-74, Jerome via Catena Aurea, Mishnah, Josephus, SBLGNT and edition apparatus; hypocrites count, Chorazin seat, tomb whitening, textual notes and v39 preferred view fixed. Arabic reviewed by the reviser only. |
 | 24 | Not audited |  |
 | 25 | Not audited |  |
 | 26 | Not audited |  |

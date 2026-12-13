@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "books": {
   "matthew": {
    "intro": {
@@ -118,9 +118,9 @@
      "note": "Deep and chapter files revised against Calvin (Harmony, incl. CCEL section on Luke 20:37), Ryle, Chrysostom Hom 69-71, Augustine Sermon 90, Josephus, Talmud/Mishnah, LXX/MT and apparatus. Arabic reviewed by the reviser only."
     },
     "23": {
-     "status": "Not audited",
+     "status": "Technical validation completed",
      "screened": true,
-     "note": ""
+     "note": "Deep and chapter revised against Calvin (Harmony, repo text), Ryle, Chrysostom Hom 72-74, Jerome via Catena Aurea, Mishnah, Josephus, SBLGNT and edition apparatus; hypocrites count, Chorazin seat, tomb whitening, textual notes and v39 preferred view fixed. Arabic reviewed by the reviser only."
     },
     "24": {
      "status": "Not audited",
