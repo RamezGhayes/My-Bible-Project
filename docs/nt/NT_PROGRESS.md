@@ -12,7 +12,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| matthew | 28 | 2 |  |  |  |  |  |  | 26 |  |
+| matthew | 28 | 1 |  |  |  |  |  |  | 27 |  |
 | mark | 16 | 16 |  |  |  |  |  |  |  |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
@@ -71,7 +71,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 24 | Technical validation completed | Deep and chapter revised: Josephus, Eusebius, Tacitus, Sukkah 51b, 1-2 Macc and Dan OG/Th checked; Calvin, Chrysostom (Hom 75-77) and Ryle added; preferred views on the structure (split at v29), this generation and v40-41; textual notes for v7, v31, v36, v42, v45; counts fixed. Arabic reviewed by the reviser only. |
 | 25 | Technical validation completed | Deep and chapter revised: Calvin (repo), Chrysostom Hom 78-79, Ryle m25, Augustine CoG 21.23, Sulpicius Vita Martini 3, Mishnah Ketubot 5:2, b. BM 42a checked; speculative claims hedged; Reformed balance on reprobation (WCF 3.7) and reward of grace (HC 63, WCF 16.5-6); textual notes for v6, v31; preferred view on the least of these. Arabic reviewed by the reviser only. |
 | 26 | Technical validation completed | Calvin, Chrysostom 82-83, Ryle, Athanasius C.Ar. III, Irenaeus AH 1.31.1, Mishnah Pesachim 10 and Sanhedrin 1:6, 4:1, 7:5, Horayot 3:5 checked, b. Eruvin 53b, Josephus Ant 18.35/95, War 2.224, 6.5-6, 6.423-425; Lev 21:10 claim corrected; Zech 13:7 MT/LXX compared. Arabic reviewed by the reviser only. |
-| 27 | Not audited |  |
+| 27 | Technical validation completed | Deep and chapter revised against SBLGNT, apparatus (NA28/WH/Treg/RP), LXX and MT, Calvin Harmony, Chrysostom Hom 85-88, Ryle m27, Josephus and b. Sanhedrin 43a; unconsulted works marked. Arabic reviewed by the reviser only. |
 | 28 | Not audited |  |
 
 ## mark
