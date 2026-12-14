@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 11 |  |  |  |  |  |  | 5 |  |
+| mark | 16 | 10 |  |  |  |  |  |  | 6 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -84,7 +84,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 3 | Technical validation completed | Calvin (Mark 3, Matt 12:29-32, 48, Matt 1:25), Ryle, Augustine Sermon 71 sec. 20-21, Josephus Ant 8.46-49, m. Yoma 8:6, b. Sanh 43a checked; apparatus notes for 3:5, 14, 15, 16, 18, 29, 32 made precise; unverified Ryle voice replaced; Calvin on perpetual virginity corrected; preferred views added. Arabic reviewed by the reviser only. |
 | 4 | Technical validation completed | Calvin (Mark 4:12, 26; Matt 8:23-27; Matt 13:10-34), Ryle, Spurgeon Sermon 1603, Targum Jonathan Isa 6:10, LXX echoes (Jonah 1:6, 16; Joel 4:13; Ezek 17:23; Ps 103:12 LXX) checked; apparatus notes for 4:8, 12, 19, 24, 38, 40, 41 made precise; Julicher, Dodd, Jeremias marked unconsulted; preferred views on 4:12 and 4:41. Arabic reviewed by the reviser only. |
 | 5 | Technical validation completed | Calvin (Mark 5, Matt 8:28-31, 9:18-26) and Ryle added; Origen Comm. John 6.24 and Theodotos inscription checked; apparatus editions named; count claims fixed; preferred views on place name and swine. Arabic reviewed by the reviser only. |
-| 6 | Not audited |  |
+| 6 | Technical validation completed | Counts fixed (συμπόσιον, πρασιά, κόφινος); editions named for 6:11, 6:14, 6:20, 6:22, 6:51; Calvin (Harmony on Mark 6 and Matt 10, 13, 14), Ryle, Henry checked; Josephus Ant 18.116-119, 136-137, 240-255 and Origen Contra Celsum 6.36 verified; LXX of Job 9, Num 27:17, Esth 5:3 checked; WCF 17.3, 22.4 added; preferred views stated. Arabic reviewed by the reviser only. |
 | 7 | Not audited |  |
 | 8 | Not audited |  |
 | 9 | Not audited |  |
