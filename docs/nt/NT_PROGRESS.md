@@ -1,6 +1,6 @@
 # NT Progress
 
-Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-13.
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-14.
 
 Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
 
@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 14 |  |  |  |  |  |  | 2 |  |
+| mark | 16 | 13 |  |  |  |  |  |  | 3 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -81,7 +81,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Introduction | Not audited |  |
 | 1 | Technical validation completed | Calvin (Harmony on Mark 1 and Matt 3, 4, 8) and Ryle (Mark 1) read; Papias (HE 3.39.15), Irenaeus (HE 5.8.3), Augustine (Cons. 1.2.4), Josephus (Ant 18.116-119) and b. Ketubot 96a checked; Greek apparatus (SBLGNT/WH/Treg/NA28/RP), LXX and MT for Exod 23:20, Mal 3:1, Isa 40:3, Isa 63:19, Gen 22:2, Isa 42:1, Ps 2:7 checked; counts verified; WCF 8.3, 15.1, HC 31, WSC 86-87 added. Arabic reviewed by the reviser only. |
 | 2 | Technical validation completed | Calvin (Harmony on Mark 2:24, 27 and Matt 9, 12) and Ryle (Mark 2) read; m. Shabbat 7:2, m. Nedarim 3:4, b. Yoma 85b (Sefaria) and Didache 8:1 checked; apparatus, counts (ἀποστεγάζω, ἐξορύσσω, ἀπαίρω), LXX Isa 53:8 and Dan 7:14 checked; Abiathar issue given a preferred view from the temporal use of epi in Luke 3:2, 4:27; HC 56 added. Arabic reviewed by the reviser only. |
-| 3 | Not audited |  |
+| 3 | Technical validation completed | Calvin (Mark 3, Matt 12:29-32, 48, Matt 1:25), Ryle, Augustine Sermon 71 sec. 20-21, Josephus Ant 8.46-49, m. Yoma 8:6, b. Sanh 43a checked; apparatus notes for 3:5, 14, 15, 16, 18, 29, 32 made precise; unverified Ryle voice replaced; Calvin on perpetual virginity corrected; preferred views added. Arabic reviewed by the reviser only. |
 | 4 | Not audited |  |
 | 5 | Not audited |  |
 | 6 | Not audited |  |

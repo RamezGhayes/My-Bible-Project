@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "books": {
   "matthew": {
    "intro": {
@@ -166,9 +166,9 @@
      "note": "Calvin (Harmony on Mark 2:24, 27 and Matt 9, 12) and Ryle (Mark 2) read; m. Shabbat 7:2, m. Nedarim 3:4, b. Yoma 85b (Sefaria) and Didache 8:1 checked; apparatus, counts (ἀποστεγάζω, ἐξορύσσω, ἀπαίρω), LXX Isa 53:8 and Dan 7:14 checked; Abiathar issue given a preferred view from the temporal use of epi in Luke 3:2, 4:27; HC 56 added. Arabic reviewed by the reviser only."
     },
     "3": {
-     "status": "Not audited",
+     "status": "Technical validation completed",
      "screened": true,
-     "note": ""
+     "note": "Calvin (Mark 3, Matt 12:29-32, 48, Matt 1:25), Ryle, Augustine Sermon 71 sec. 20-21, Josephus Ant 8.46-49, m. Yoma 8:6, b. Sanh 43a checked; apparatus notes for 3:5, 14, 15, 16, 18, 29, 32 made precise; unverified Ryle voice replaced; Calvin on perpetual virginity corrected; preferred views added. Arabic reviewed by the reviser only."
     },
     "4": {
      "status": "Not audited",
