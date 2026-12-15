@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 3 |  |  |  |  |  |  | 13 |  |
+| mark | 16 | 2 |  |  |  |  |  |  | 14 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -92,7 +92,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 11 | Technical validation completed | Deep and chapter revised: Calvin, Ryle, Henry checked against their texts; editions named for variants; unverified rabbinic, Josephus and agricultural claims hedged and marked; cleansing day order and mountain given preferred views. Arabic reviewed by the reviser only. |
 | 12 | Technical validation completed | Deep and chapter revised: Calvin (Harmony on Matt 21-22, Mark 12, Luke 20, Matt 23), Ryle and Henry checked against their texts; edition differences named (12:4 RP stoned, 12:17, 23, 27, 29-31, 33, 36, 41); Calvin's own reading of Caesar and God stated, image-of-God reading marked as application; scribe motive and widow issues given preferred views; Josephus, Mishnah and coin claims marked unverified. Arabic reviewed by the reviser only. |
 | 13 | Technical validation completed | Deep and chapter revised: Daniel sources checked in Greek (12:11 closest), editions named for vv. 8, 11, 14, 18, 32, 33, Calvin on the Son's knowledge corrected, Calvin/Henry/Ryle readings added with preferred views; Josephus, Eusebius, France, Lane, Beasley-Murray, Hoekema marked not consulted. Arabic reviewed by the reviser only. |
-| 14 | Not audited |  |
+| 14 | Technical validation completed | Deep and chapter revised: editions named for text-critical points; Calvin, Henry and Ryle read and cited; unconsulted sources marked; OT uses (Exod 24:8, Isa 53:12, Isa 51:17, Isa 50:6, Zech 13:7, Ps 41:9, Ps 42:5, Deut 19:15) checked against MT and LXX; WCF 8.2, 8.4, 12.1, 17.3, 29.1, 29.7 cited exactly. Arabic reviewed by the reviser only. |
 | 15 | Not audited |  |
 | 16 | Not audited |  |
 
