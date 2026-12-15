@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 4 |  |  |  |  |  |  | 12 |  |
+| mark | 16 | 3 |  |  |  |  |  |  | 13 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -91,7 +91,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 10 | Technical validation completed | Deep: 80 edits (editions named for 10:2, 6, 7, 12, 16, 19, 21, 24, 29, 34, 43, 46, 50 and Matt 20:22; counts fixed; Calvin, Ryle and Henry from their texts; Calvin's reading of 'many' and of 'Why callest thou me good' stated honestly; preferred views on divorce, the rich, 'good' and 'many'; Clement, Stott, Hooker, Lane, France marked not reviewed). Chapter: 21 edits, Stott voice marked, Henry voice added. Arabic reviewed by the reviser only. |
 | 11 | Technical validation completed | Deep and chapter revised: Calvin, Ryle, Henry checked against their texts; editions named for variants; unverified rabbinic, Josephus and agricultural claims hedged and marked; cleansing day order and mountain given preferred views. Arabic reviewed by the reviser only. |
 | 12 | Technical validation completed | Deep and chapter revised: Calvin (Harmony on Matt 21-22, Mark 12, Luke 20, Matt 23), Ryle and Henry checked against their texts; edition differences named (12:4 RP stoned, 12:17, 23, 27, 29-31, 33, 36, 41); Calvin's own reading of Caesar and God stated, image-of-God reading marked as application; scribe motive and widow issues given preferred views; Josephus, Mishnah and coin claims marked unverified. Arabic reviewed by the reviser only. |
-| 13 | Not audited |  |
+| 13 | Technical validation completed | Deep and chapter revised: Daniel sources checked in Greek (12:11 closest), editions named for vv. 8, 11, 14, 18, 32, 33, Calvin on the Son's knowledge corrected, Calvin/Henry/Ryle readings added with preferred views; Josephus, Eusebius, France, Lane, Beasley-Murray, Hoekema marked not consulted. Arabic reviewed by the reviser only. |
 | 14 | Not audited |  |
 | 15 | Not audited |  |
 | 16 | Not audited |  |
