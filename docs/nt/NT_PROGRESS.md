@@ -1,6 +1,6 @@
 # NT Progress
 
-Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-14.
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-15.
 
 Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
 
@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 6 |  |  |  |  |  |  | 10 |  |
+| mark | 16 | 5 |  |  |  |  |  |  | 11 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -89,7 +89,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 8 | Technical validation completed | Deep and chapter revised: editions named (8:1, 17, 21, 26, 34), Greek counts checked, Calvin Harmony, Ryle and Henry from their text, preferred views on the two-stage healing and on Get behind me, Josephus and modern works marked not consulted. Arabic reviewed by the reviser only. |
 | 9 | Technical validation completed | Deep and chapter revised: editions named for 9:3, 6, 12, 16, 23, 24, 29, 31, 38, 40-42, 44, 46, 49; counts checked; LXX of Exod 40:35, Deut 18:15, Mal 3:23, Lev 2:13, Isa 66:24 quoted; Calvin (Matt 16:28, 17:1-21; Mark 9:14-50), Ryle and Henry from their text; Calvin voice corrected (he rejects the strengthening reason); preferred views on 9:1, fasting, salted with fire, the mountain; Papias, Bede, Lane, Spurgeon marked not reviewed. Arabic reviewed by the reviser only. |
 | 10 | Technical validation completed | Deep: 80 edits (editions named for 10:2, 6, 7, 12, 16, 19, 21, 24, 29, 34, 43, 46, 50 and Matt 20:22; counts fixed; Calvin, Ryle and Henry from their texts; Calvin's reading of 'many' and of 'Why callest thou me good' stated honestly; preferred views on divorce, the rich, 'good' and 'many'; Clement, Stott, Hooker, Lane, France marked not reviewed). Chapter: 21 edits, Stott voice marked, Henry voice added. Arabic reviewed by the reviser only. |
-| 11 | Not audited |  |
+| 11 | Technical validation completed | Deep and chapter revised: Calvin, Ryle, Henry checked against their texts; editions named for variants; unverified rabbinic, Josephus and agricultural claims hedged and marked; cleansing day order and mountain given preferred views. Arabic reviewed by the reviser only. |
 | 12 | Not audited |  |
 | 13 | Not audited |  |
 | 14 | Not audited |  |

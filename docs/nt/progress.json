@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "books": {
   "matthew": {
    "intro": {
@@ -206,9 +206,9 @@
      "note": "Deep: 80 edits (editions named for 10:2, 6, 7, 12, 16, 19, 21, 24, 29, 34, 43, 46, 50 and Matt 20:22; counts fixed; Calvin, Ryle and Henry from their texts; Calvin's reading of 'many' and of 'Why callest thou me good' stated honestly; preferred views on divorce, the rich, 'good' and 'many'; Clement, Stott, Hooker, Lane, France marked not reviewed). Chapter: 21 edits, Stott voice marked, Henry voice added. Arabic reviewed by the reviser only."
     },
     "11": {
-     "status": "Not audited",
+     "status": "Technical validation completed",
      "screened": true,
-     "note": ""
+     "note": "Deep and chapter revised: Calvin, Ryle, Henry checked against their texts; editions named for variants; unverified rabbinic, Josephus and agricultural claims hedged and marked; cleansing day order and mountain given preferred views. Arabic reviewed by the reviser only."
     },
     "12": {
      "status": "Not audited",
