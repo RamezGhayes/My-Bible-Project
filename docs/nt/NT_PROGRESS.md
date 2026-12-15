@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 5 |  |  |  |  |  |  | 11 |  |
+| mark | 16 | 4 |  |  |  |  |  |  | 12 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -90,7 +90,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 9 | Technical validation completed | Deep and chapter revised: editions named for 9:3, 6, 12, 16, 23, 24, 29, 31, 38, 40-42, 44, 46, 49; counts checked; LXX of Exod 40:35, Deut 18:15, Mal 3:23, Lev 2:13, Isa 66:24 quoted; Calvin (Matt 16:28, 17:1-21; Mark 9:14-50), Ryle and Henry from their text; Calvin voice corrected (he rejects the strengthening reason); preferred views on 9:1, fasting, salted with fire, the mountain; Papias, Bede, Lane, Spurgeon marked not reviewed. Arabic reviewed by the reviser only. |
 | 10 | Technical validation completed | Deep: 80 edits (editions named for 10:2, 6, 7, 12, 16, 19, 21, 24, 29, 34, 43, 46, 50 and Matt 20:22; counts fixed; Calvin, Ryle and Henry from their texts; Calvin's reading of 'many' and of 'Why callest thou me good' stated honestly; preferred views on divorce, the rich, 'good' and 'many'; Clement, Stott, Hooker, Lane, France marked not reviewed). Chapter: 21 edits, Stott voice marked, Henry voice added. Arabic reviewed by the reviser only. |
 | 11 | Technical validation completed | Deep and chapter revised: Calvin, Ryle, Henry checked against their texts; editions named for variants; unverified rabbinic, Josephus and agricultural claims hedged and marked; cleansing day order and mountain given preferred views. Arabic reviewed by the reviser only. |
-| 12 | Not audited |  |
+| 12 | Technical validation completed | Deep and chapter revised: Calvin (Harmony on Matt 21-22, Mark 12, Luke 20, Matt 23), Ryle and Henry checked against their texts; edition differences named (12:4 RP stoned, 12:17, 23, 27, 29-31, 33, 36, 41); Calvin's own reading of Caesar and God stated, image-of-God reading marked as application; scribe motive and widow issues given preferred views; Josephus, Mishnah and coin claims marked unverified. Arabic reviewed by the reviser only. |
 | 13 | Not audited |  |
 | 14 | Not audited |  |
 | 15 | Not audited |  |
