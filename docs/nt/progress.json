@@ -151,8 +151,8 @@
   },
   "mark": {
    "intro": {
-    "status": "Not audited",
-    "note": ""
+    "status": "Technical validation completed",
+    "note": "Authorship and place checked against Papias (Eusebius HE 3.39.15, via bkv.unifr.ch) and Irenaeus AH 3.1.1 and 3.10.5 (newadvent); euthys and Latinisms counted in SBLGNT; verse count from the Van Dyke data; longer ending described by edition with a stated view; Calvin and Henry voices rewritten to what their commentaries say; HC 37 and WSC 27 checked; Clement, Tacitus, Jerome, Eusebius ad Marinum, Tatian and other voice summaries disclosed as not consulted. Arabic reviewed by the reviser only."
    },
    "chapters": {
     "1": {
