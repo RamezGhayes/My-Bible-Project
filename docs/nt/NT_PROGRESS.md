@@ -13,7 +13,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | Book | Chapters | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
-| mark | 16 | 1 |  |  |  |  |  |  | 15 |  |
+| mark | 16 |  |  |  |  |  |  |  | 16 |  |
 | luke | 24 | 24 |  |  |  |  |  |  |  |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
@@ -94,7 +94,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 13 | Technical validation completed | Deep and chapter revised: Daniel sources checked in Greek (12:11 closest), editions named for vv. 8, 11, 14, 18, 32, 33, Calvin on the Son's knowledge corrected, Calvin/Henry/Ryle readings added with preferred views; Josephus, Eusebius, France, Lane, Beasley-Murray, Hoekema marked not consulted. Arabic reviewed by the reviser only. |
 | 14 | Technical validation completed | Deep and chapter revised: editions named for text-critical points; Calvin, Henry and Ryle read and cited; unconsulted sources marked; OT uses (Exod 24:8, Isa 53:12, Isa 51:17, Isa 50:6, Zech 13:7, Ps 41:9, Ps 42:5, Deut 19:15) checked against MT and LXX; WCF 8.2, 8.4, 12.1, 17.3, 29.1, 29.7 cited exactly. Arabic reviewed by the reviser only. |
 | 15 | Technical validation completed | Deep and chapter revised: editions named for vv. 4, 7, 8, 28, 34, 39, 42, 44, 45 and Mark 1:1; Calvin, Henry and Ryle read and cited (hours, dereliction, darkness, veil, centurion, Joseph); LXX checked for Ps 22 (21), Ps 69 (68), Amos 8:9, Isa 53:9, 12, Deut 21:23, Exod 26; HC 44 and WCF 8.5 cited; unconsulted sources marked. Arabic reviewed by the reviser only. |
-| 16 | Not audited |  |
+| 16 | Technical validation completed | Deep and chapter studies revised against Calvin (Mark 16 and Matt 28:1, 7), Henry, Ryle, the SBLGNT apparatus, LXX 2 Kgs 2:11 and Ps 109:1, WCF 1.8 and 28.5. Longer ending described by edition; manuscript and patristic claims marked as not consulted. Arabic reviewed by the reviser only. |
 
 ## luke
 
