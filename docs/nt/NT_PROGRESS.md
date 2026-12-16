@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 18 |  |  |  |  |  |  | 6 |  |
+| luke | 24 | 17 |  |  |  |  |  |  | 7 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -107,7 +107,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 4 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT apparatus, LXX and WCF/WLC; textual notes by edition; καιρός count claim corrected; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 5 | Technical validation completed | Deep and chapter revised: Calvin (Luke 5, Matt 8-9), Henry and Ryle checked; textual notes by edition (5:17, 28, 33, 36, 38, 39); unverified background marked. Arabic reviewed by the reviser only. |
 | 6 | Technical validation completed | Deep and chapter revised: Calvin (Luke 6, Matt 5 and 12), Henry and Ryle checked; textual notes by edition (6:1, 5, 9, 10, 48); unverified background marked; Sabbath note on Calvin vs WCF 21.7-8. Arabic reviewed by the reviser only. |
-| 7 | Not audited |  |
+| 7 | Technical validation completed | Editions named per variant (VD follows RP at 10, 11, 19, 22, 28, 42, 44; 31 in none of the four). LXX 1Kgs 17:23 and Exod 23:20 verified. Calvin (luke-7, matthew-8, matthew-11), Henry, Ryle consulted; WCF 3.1, 8.2, 11.1, 11.2, 15.3 quoted. Unverified items marked. Arabic reviewed by the reviser only. |
 | 8 | Not audited |  |
 | 9 | Not audited |  |
 | 10 | Not audited |  |
