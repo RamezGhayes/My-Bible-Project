@@ -289,9 +289,9 @@
      "note": "Deep study and chapter page revised: textual notes by edition (VD follows RP at 7, 10, 35, 43, 48, 50, 54-57; not at 14, 23), LXX links (Ezek 21:2, 2 Kgs 2:11, Mal 3:1, Isa 42:1, Deut 18:15, 1 Kgs 19:20), Calvin, Henry and Ryle added, Calvin voice corrected, views with our preference, WCF 8.1, 8.4, 13.1, 32.1 and WSC 24. Arabic reviewed by the reviser only."
     },
     "10": {
-     "status": "Not audited",
+     "status": "Technical validation completed",
      "screened": true,
-     "note": ""
+     "note": "Deep study and chapter page revised against SBLGNT, four editions (WH, Treg, RP, NA28), LXX, Calvin, Henry, Ryle and confession texts; all checks pass. Arabic reviewed by the reviser only."
     },
     "11": {
      "status": "Not audited",

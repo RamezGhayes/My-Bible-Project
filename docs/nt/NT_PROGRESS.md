@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 15 |  |  |  |  |  |  | 9 |  |
+| luke | 24 | 14 |  |  |  |  |  |  | 10 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -110,7 +110,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 7 | Technical validation completed | Editions named per variant (VD follows RP at 10, 11, 19, 22, 28, 42, 44; 31 in none of the four). LXX 1Kgs 17:23 and Exod 23:20 verified. Calvin (luke-7, matthew-8, matthew-11), Henry, Ryle consulted; WCF 3.1, 8.2, 11.1, 11.2, 15.3 quoted. Unverified items marked. Arabic reviewed by the reviser only. |
 | 8 | Technical validation completed | Editions named per variant (VD follows RP at 26/37, 31, 38, 48, 49, 51, 54; 3 singular in none of the four; 43 absent only in WH; 45 with Treg/RP). LXX Lev 15:25, Num 15:38, Ps 106:29, Isa 6:9, 1Kgs 17:21 verified. Calvin (luke-8, matthew-1, 8, 9, 12, 13, mark-4, 5), Henry, Ryle consulted; WCF 5.6, 8.2, 10.4, 14.3, 17.1, 32.1 quoted. Unverified items marked. Arabic reviewed by the reviser only. |
 | 9 | Technical validation completed | Deep study and chapter page revised: textual notes by edition (VD follows RP at 7, 10, 35, 43, 48, 50, 54-57; not at 14, 23), LXX links (Ezek 21:2, 2 Kgs 2:11, Mal 3:1, Isa 42:1, Deut 18:15, 1 Kgs 19:20), Calvin, Henry and Ryle added, Calvin voice corrected, views with our preference, WCF 8.1, 8.4, 13.1, 32.1 and WSC 24. Arabic reviewed by the reviser only. |
-| 10 | Not audited |  |
+| 10 | Technical validation completed | Deep study and chapter page revised against SBLGNT, four editions (WH, Treg, RP, NA28), LXX, Calvin, Henry, Ryle and confession texts; all checks pass. Arabic reviewed by the reviser only. |
 | 11 | Not audited |  |
 | 12 | Not audited |  |
 | 13 | Not audited |  |
