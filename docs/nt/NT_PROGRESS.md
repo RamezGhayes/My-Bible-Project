@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 14 |  |  |  |  |  |  | 10 |  |
+| luke | 24 | 13 |  |  |  |  |  |  | 11 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -111,7 +111,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 8 | Technical validation completed | Editions named per variant (VD follows RP at 26/37, 31, 38, 48, 49, 51, 54; 3 singular in none of the four; 43 absent only in WH; 45 with Treg/RP). LXX Lev 15:25, Num 15:38, Ps 106:29, Isa 6:9, 1Kgs 17:21 verified. Calvin (luke-8, matthew-1, 8, 9, 12, 13, mark-4, 5), Henry, Ryle consulted; WCF 5.6, 8.2, 10.4, 14.3, 17.1, 32.1 quoted. Unverified items marked. Arabic reviewed by the reviser only. |
 | 9 | Technical validation completed | Deep study and chapter page revised: textual notes by edition (VD follows RP at 7, 10, 35, 43, 48, 50, 54-57; not at 14, 23), LXX links (Ezek 21:2, 2 Kgs 2:11, Mal 3:1, Isa 42:1, Deut 18:15, 1 Kgs 19:20), Calvin, Henry and Ryle added, Calvin voice corrected, views with our preference, WCF 8.1, 8.4, 13.1, 32.1 and WSC 24. Arabic reviewed by the reviser only. |
 | 10 | Technical validation completed | Deep study and chapter page revised against SBLGNT, four editions (WH, Treg, RP, NA28), LXX, Calvin, Henry, Ryle and confession texts; all checks pass. Arabic reviewed by the reviser only. |
-| 11 | Not audited |  |
+| 11 | Technical validation completed | Textual notes rewritten by edition (WH, Treg, RP, NA28); VD follows RP in vv. 2, 4, 29, 44, 48, 53 and Treg/RP in 11, 54. Calvin (Harmony on Luke 11 with Matt 6, 7, 12, 23), Henry and Ryle added; WSC 99-100, 105, HC 116, 120, WCF 11.5, 16.7, 21.3 checked. Arabic reviewed by the reviser only. |
 | 12 | Not audited |  |
 | 13 | Not audited |  |
 | 14 | Not audited |  |
