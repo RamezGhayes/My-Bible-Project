@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 12 |  |  |  |  |  |  | 12 |  |
+| luke | 24 | 11 |  |  |  |  |  |  | 13 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -113,7 +113,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 10 | Technical validation completed | Deep study and chapter page revised against SBLGNT, four editions (WH, Treg, RP, NA28), LXX, Calvin, Henry, Ryle and confession texts; all checks pass. Arabic reviewed by the reviser only. |
 | 11 | Technical validation completed | Textual notes rewritten by edition (WH, Treg, RP, NA28); VD follows RP in vv. 2, 4, 29, 44, 48, 53 and Treg/RP in 11, 54. Calvin (Harmony on Luke 11 with Matt 6, 7, 12, 23), Henry and Ryle added; WSC 99-100, 105, HC 116, 120, WCF 11.5, 16.7, 21.3 checked. Arabic reviewed by the reviser only. |
 | 12 | Technical validation completed | Deep study and chapter page revised: Calvin (Harmony on Luke 12, Matt 6, 10, 12:31-32, 24), Henry and Ryle checked; edition notes for v14, 18, 20, 25, 31, 38, 39, 47, 56; LXX checked; Augustine and Basil marked unverified. Arabic reviewed by the reviser only. |
-| 13 | Not audited |  |
+| 13 | Technical validation completed | Deep study and chapter page revised: Calvin (Harmony on Luke 13, Matt 7:13-14, 8:11-12, 13:31-33, 23:37-39), Henry and Ryle checked; edition notes for v5, 9, 15, 19, 24, 25, 32, 35; LXX Ps 6:9 and Deut 32:11 checked; new issues on Ps 118:26 and God's will; Josephus, Philo, Augustine, Green marked unverified. Arabic reviewed by the reviser only. |
 | 14 | Not audited |  |
 | 15 | Not audited |  |
 | 16 | Not audited |  |
