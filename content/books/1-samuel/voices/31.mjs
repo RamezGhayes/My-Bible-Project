@@ -1,45 +1,12 @@
+// Commentator voices for 1 Samuel 31. Basis phrases quoted verbatim from tools/sources/show.mjs output.
 export default [
-  {
-    r: '1-7', k: 'mhc',
-    p: 'يرى ماثيو هنري أن العناية جعلت انتصار داود على العمالقة وهزيمة شاول أمام الفلسطينيين في الوقت نفسه، ووضعت الواحد مقابل الآخر ليرى الناس ماذا يأتي من الاتكال على الله وماذا يأتي من تركه. ويقول إن يوم الجزاء جاء، يحاسب فيه شاول على دم العمالقة الذي أبقاه ودم الكهنة الذي سفكه. ويحزن لموت يوناثان، الذي سقط في مصير بيته دون أن يشارك في ذنبه، ويستنتج أن الفرق بين الصالح والطالح يُصنع في العالم الآخر. ويصف شاول في آخر لحظاته مهتماً بأن يبعد جسده عن أيدي الفلسطينيين بدل أن يسلم نفسه لله، فمن يفهمون الأمر حقاً لا يبالون كثيراً كيف يموتون ما دام حالهم حسناً بعد الموت. ويحكم على انتحاره بأنه خطية شنيعة، فقد مات كما يموت الأحمق والجبان. ويمدح رفض حامل السلاح، فلا ينبغي لخادم أن يكون عبداً لأهواء سيده، لكنه يأسف أنه تبع سيده في قتل نفسه.',
-    basis: [
-      'One is set over against the other, that men may see what comes of trusting in God and what comes of forsaking him.',
-      'Those who rightly understand the matter think it of small account, in comparison, how it is with them in death, so it may but be well with them after death.',
-      "for no man's servant ought to be a slave to his master's lusts or passions of any kind"
-    ]
-  },
-  {
-    r: '8-13', k: 'mhc',
-    p: 'يلاحظ ماثيو هنري أن الكتاب لا يذكر شيئاً عن نفوس شاول وبنيه بعد الموت، فالسرائر لا تخصنا، بل يذكر أجسادهم فقط. ويرى أن حامل السلاح لو استشار عقله أكثر من أهوائه لنجا بحياته، ولقدر أن يأخذ جسد سيده ويدفنه في الليل. ويصف شجاعة أهل يابيش الذين عبروا الأردن ليلاً وأخذوا الأجساد. ويشرح أنهم فعلوا ذلك اهتماماً بكرامة إسرائيل، فالأرض لا يجب أن تتنجس بتعريض الجثث، وخصوصاً تاج إسرائيل الذي دنسه الغلف. ويضيف أنهم فعلوه امتناناً لشاول على غيرته في إنقاذهم من العمونيين حين جلس على العرش. ويرى أن حفظ ذكرى الإحسان علامة روح كريمة وتشجيع على الإحسان. ويختم السفر بملاحظة: بدأ بميلاد صموئيل وانتهى بدفن شاول، والمقارنة بينهما تعلّمنا أن نفضل الكرامة التي من الله على كل كرامات العالم.',
-    basis: [
-      'The scripture makes no mention of the souls of Saul and his sons, what became of them after they were dead (secret things belong not to us), but of their bodies only.',
-      'This book began with the birth of Samuel, but now it ends with the burial of Saul'
-    ]
-  },
-  {
-    r: '1-10', k: 'kd',
-    p: 'يرى كايل وديليتش أن نهاية الملك التعس طابقت حياته منذ يوم رفضه، فحين خسر المعركة ورأى بنيه ساقطين، أنهى حياته بالانتحار بلا توبة ولا ندم ليهرب من العار. ويلاحظ أنه لم يبلغ غرضه، فالعدو وجد جثته في الغد ونهبها وشوهها. ويذكر أن للأصحاح نظيراً في أخبار الأيام يتفق معه تماماً تقريباً، ويضيف خاتمة وعظية. ويشرح أن "جميع رجاله" هم بيته وخدامه لا كل الجيش، فأبنير وإيشبوشث لم يموتا. ويحدد المناطق التي تركها الإسرائيليون، فيقول إن كل الشمال وقع في يد الفلسطينيين ما عدا بيرية ويهوذا. ويشرح أن الرؤوس والأسلحة أُرسلت غنائم إلى هياكل الأوثان، وأن أجساد البنين عوملت كجسد أبيهم. ويرى أن الاختلاف مع أخبار الأيام في ذكر بيت داجون وسور بيت شان يرجع إلى أن كل كاتب اقتصر على ما بدا له أهم.',
-    basis: [
-      'The end of the unhappy king corresponded to his life ever since the day of his rejection as king.',
-      'without either repentance or remorse he put an end to his life by suicide'
-    ]
-  },
-  {
-    r: '11-13', k: 'kd',
-    p: 'يرى كايل وديليتش أن أهل يابيش تذكروا الخلاص الذي صنعه شاول لمدينتهم بعد اختياره ملكاً، فأظهروا امتنانهم بدفن مشرف. ويقرر أنه لم يكن من عادة إسرائيل حرق الجثث بل دفنها، وأن الحرق كان مقصوراً على أسوأ المجرمين. ويرفض تفسير الترجوم بأنه حرق أطياب، لأن تعبير ذلك مختلف. ويشرح سبب الحرق بظروفهم: الأجساد بلا رؤوس فاستحال الدفن المعتاد، والخوف من أن يأتي الفلسطينيون فيدنسوها أكثر. ويرى أنه لم يكن حرقاً إلى رماد بل حرقاً للجلد واللحم، فبقيت العظام ودُفنت تحت الأثلة، ثم نقلها داود إلى قبر العائلة في صيلع. ويفسر الصوم سبعة أيام بأنه حداد عام على الملك الذي أنقذهم. ويختم بأن مصير شاول المخزي أظهر قضاء الله العادل، لكن محبة أهل يابيش كانت إدانة لقسوة أعداء إسرائيل ومسيحه لا لقضاء الله.',
-    basis: [
-      'It was not the custom in Israel to burn the corpse, but to bury it in the ground.',
-      'In this ignominious fate of Saul there was manifested the righteous judgment of God in consequence of the hardening of his heart.',
-      'a practical condemnation, not of the divine judgment which had fallen upon Saul, but of the cruelty of the enemies of Israel and its anointed'
-    ]
-  },
-  {
-    r: '3-13', k: 'gill',
-    p: 'يرى جل أن عبارة "فانجرح جدا" تُفهم أفضل "فخاف"، كما في الترجوم وعند قمحي، لأن شاول لم يكن قد جُرح بعد، وينقل عن أبربانيل أنه لم يخف من الموت بل من أن يُؤخذ حياً ويُهان. ويذكر قول اليهود إن حامل سلاحه كان دواغ، فصار أشد تحرجاً من قتل مسيح الرب منه من قتل الكهنة. ويقرر أن شاول سقط على سيف حامل سلاحه فكان منتحراً، ويرفض أعذار اليهود له، ويرى رواية يوسيفوس أن العماليقي قتله كذبة من العماليقي ليتقرب من داود. ويفرق بين بنيه الذين ماتوا بكرامة وبينه هو وحامل سلاحه اللذين أهلكا نفسيهما. ويرى أن أهل يابيش حرقوا اللحم لئلا يستردها الفلسطينيون، ولعلها تعفنت. وينقل عن قمحي أن الصوم سبعة أيام تذكار للأيام السبعة التي أعطاها ناحاش لهم.',
-    basis: [
-      'for as yet he was not wounded',
-      'but these excuses will not do',
-      'his three sons died honourably in the field of battle, but he and his armourbearer destroyed themselves'
-    ]
-  }
+  { r: '1-6', k: 'mhc', p: 'يرى ماثيو هنري أن العناية رتبت أن يحدث الأمران في الوقت نفسه تقريباً: داود ينتصر على العمالقة، وشاول يسقط أمام الفلسطينيين، ليرى الناس الفرق بين الاتكال على الله وتركه. ويحزن أن يجد يوناثان بين القتلى، ويقول إن الفرق بين الصالح والشرير يُصنع في العالم الآخر لا في هذا. ويقارن الموتين: يوناثان مات على فراش الكرامة، أما شاول فمات كما يموت الأحمق. ويحذّر من حال الذين ييأسون من رحمة الله مثل يهوذا فيقفزون إلى جحيم أمامهم ليهربوا من جحيم في داخلهم.', basis: ['Providence ordered it that both these things should be doing just at the same time', 'the difference between good and bad is to be made in the other world, not in this', 'died on the bed of honour', 'despairing of the mercy of God, like Judas, leap into a hell before them, to escape a hell within them'] },
+  { r: '1-6', k: 'gill', p: 'يرى جل أن موت يوناثان رتبته العناية ليصير طريق داود إلى العرش أوضح، لأنه وإن كان يوناثان نفسه لن يقاوم داود، فالشعب المحب له كان سيسعى، أو كثيرون منه، إلى إجلاسه على العرش. ويقرأ عدد 3 "خاف" لا "انجرح"، لأنه لم يكن قد جُرح بعد. ويقول إن شاول، وقد ضغطه الرماة، رأى الهرب مستحيلاً فرأى أن يقتل نفسه أفضل من أن يسقط بيد الغلف. ويرفض أعذار اليهود لهذا الانتحار رفضاً صريحاً: هذه الأعذار لا تنفع.', basis: ['yet the people, fond of him, would, at least many of them, been for setting him on the throne', 'for as yet he was not wounded', 'therefore judged it better to kill himself than to fall by the hands of the uncircumcised', 'but these excuses will not do'] },
+  { r: '1-6', k: 'kd', p: 'يقول كايل وديليتش إن نهاية شاول طابقت حياته منذ رفضه: لما خسر المعركة ورأى أبناءه الثلاثة ساقطين بجانبه والرماة يضغطون عليه، أنهى حياته بالانتحار بلا توبة ولا ندم. ويريان في هذا المصير المهين ظهور قضاء الله العادل نتيجة لتقسية قلبه. ويفهمان الفعل في عدد 3 بمعنى الارتياع لا الجرح، ويقولان إن حامل السلاح أبى لأنه كان يُعتبر مسؤولاً عن حياة الملك.', basis: ['without either repentance or remorse', 'he put an end to his life by suicide', 'In this ignominious fate of Saul there was manifested the righteous judgment of God in consequence of the hardening of his heart'] },
+  { r: '7-10', k: 'mhc', p: 'يرى ماثيو هنري أن شاول ظن أن الانتحار يحفظه من إهانة الفلسطينيين، فلم تُهن جثة ملك كما أُهينت جثته، ومن يظن أنه يحفظ كرامته بالخطية يخسرها حتماً. ويلاحظ أن الفلسطينيين نسبوا النصر إلى القوة الوهمية لآلهتهم الكاذبة، وبذلك يخجلون الذين لا يحمدون الله الحي. ويقول إن عشتاروث، الصنم الذي زنى إسرائيل وراءه مرات كثيرة، تنتصر الآن عليهم.', basis: ['He that thinks to save his honour by sin will certainly lose it', 'to the imaginary power of their false gods', 'Ashtaroth, the idol that Israel had many a time gone a whoring after, now triumphs over them'] },
+  { r: '7-10', k: 'gill', p: 'يقول جل إن بيت شان أُعطيت لسبط منسى، لكنهم لم يقدروا أن يطردوا سكانها، ولهذا كانت بيد الفلسطينيين. ويرى أن الأرجح أنهم علقوا الجسد على خشبة خارج السور وقربه، وينقل عن يوسيفوس أنهم صلبوه. ويذكر أن التاج والسوار أخذهما العماليقي، ويرى أن روايته عن قتل شاول تبدو بالأحرى كذباً ليكسب رضا داود.', basis: ['it was given to the tribe of Manasseh, but they could not drive out the inhabitants of it', 'but it is more likely they hung it on a gibbet without, and near the walls of the city', 'seems rather to be a lie'] },
+  { r: '7-10', k: 'kd', p: 'يقول كايل وديليتش إن شمال أرض إسرائيل كله، أي كل الأرض ما عدا عبر الأردن وأرض سبط يهوذا، صار بيد الفلسطينيين بموت شاول. ويريان أن الفلسطينيين قطعوا الرؤوس ونهبوا الأسلحة وأرسلوها غنائم إلى أرضهم، ليعلنوا الخبر المفرح في هياكل أوثانهم. ويقارنان بأخبار الأيام الذي يذكر الجمجمة في بيت داجون.', basis: ['the whole land with the exception of Peraea and the tribe-land of Judah', 'they went them (the heads and weapons) as trophies into the land of the Philistines'] },
+  { r: '11-13', k: 'mhc', p: 'يرى ماثيو هنري أن أهل يابيش تحركوا شكراً لشاول على غيرته في إنقاذهم من العمونيين في أول ملكه، ويقول إن هذا دليل روح كريمة وتشجيع على الإحسان. لكنه يضيف أنهم كانوا سيخدمون شاول خدمة أفضل لو أرسلوا رجالهم الأشداء إليه قبل ذلك. ودفنوا العظام تحت شجرة كانت لهم شاهد قبر ونصباً. ويختم السفر: بدأ بولادة صموئيل وانتهى بدفن شاول، فلنفضّل الكرامة التي من الله.', basis: ['It is an evidence of a generous spirit and an encouragement to beneficence', 'would have done Saul better service if they had sent their valiant men to him sooner', 'under a tree, which served for a grave-stone and monument', 'This book began with the birth of Samuel, but now it ends with the burial of Saul'] },
+  { r: '11-13', k: 'gill', p: 'يقول جل إن أهل يابيش لم يحتملوا أن يسمعوا بإهانة الجسد، ذاكرين بالشكر إحسان شاول إليهم. وساروا الليل كله لا للسرية فقط بل للسرعة. ويرى أن الحرق كان مخالفاً للعادة الجارية في البلاد، وأنهم أحرقوا اللحم بطريقة تحفظ العظام، ثم دفنوا العظام تحت الشجرة.', basis: ['remembering with gratitude the kindness he had shown to them', 'not only for secrecy, but for haste', 'contrary to the common usage of the country', 'For though they burned the bodies, yet so as to preserve the bones'] },
+  { r: '11-13', k: 'kd', p: 'يقول كايل وديليتش إن العادة في إسرائيل لم تكن حرق الجثة بل دفنها في الأرض، وإن العظام بقيت فدُفنت تحت شجرة ظليلة. والصوم سبعة أيام علامة نوح عام من أهل المدينة على الملك. ويريان أن محبتهم كانت للملك الممسوح بروح الرب لا للملك المرفوض، وأنها إدانة عملية لقسوة أعداء إسرائيل ومسيحه. (والقراءة المُصلَحة تتفق هنا: إكرام الوظيفة لا يبرر الخطية، ولا يعترض على قضاء الله.)', basis: ['It was not the custom in Israel to burn the corpse, but to bury it in the ground', 'so that the bones still remained, and they were buried in the ground under a shady tree', 'was a sign of public and general mourning on the part of the inhabitants of that town at the death of the king', 'had reference not to the king as rejected by God, but to the king as anointed with the Spirit of Jehovah'] }
 ];
