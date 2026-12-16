@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 9 |  |  |  |  |  |  | 15 |  |
+| luke | 24 | 8 |  |  |  |  |  |  | 16 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -116,7 +116,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 13 | Technical validation completed | Deep study and chapter page revised: Calvin (Harmony on Luke 13, Matt 7:13-14, 8:11-12, 13:31-33, 23:37-39), Henry and Ryle checked; edition notes for v5, 9, 15, 19, 24, 25, 32, 35; LXX Ps 6:9 and Deut 32:11 checked; new issues on Ps 118:26 and God's will; Josephus, Philo, Augustine, Green marked unverified. Arabic reviewed by the reviser only. |
 | 14 | Technical validation completed | Calvin (Luke 14; Matt 5:13, 10:37-38, 22:1-14), Henry and Ryle consulted; edition notes for vv. 3, 5, 10, 15, 17, 21, 24, 31, 34; compel and king issues rewritten with views and a stated preference. Arabic reviewed by the reviser only. |
 | 15 | Technical validation completed | Calvin (Harmony on Luke 15:10-32, Matt 18:12-14), Henry and Ryle checked; edition notes per variant; LXX murmuring/Ezek 34:16/Gen 33:4/Exod 10:16 verified; new issue on repentance and grace. Arabic reviewed by the reviser only. |
-| 16 | Not audited |  |
+| 16 | Technical validation completed | Calvin (Harmony on Luke 16:1-15, 19-31, Matt 11:12), Henry and Ryle checked; edition notes per variant (vv 6-7, 9, 12, 18, 21); new issue on who 'the lord' in v8 is; 4 Macc 13:17 and Deut 7:25 LXX verified. Arabic reviewed by the reviser only. |
 | 17 | Not audited |  |
 | 18 | Not audited |  |
 | 19 | Not audited |  |
