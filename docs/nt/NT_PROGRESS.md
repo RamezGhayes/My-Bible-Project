@@ -1,6 +1,6 @@
 # NT Progress
 
-Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-15.
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-16.
 
 Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
 
@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 19 |  |  |  |  |  |  | 5 |  |
+| luke | 24 | 18 |  |  |  |  |  |  | 6 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -106,7 +106,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 3 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT apparatus, LXX and WCF; dates and genealogy hedged; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 4 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT apparatus, LXX and WCF/WLC; textual notes by edition; καιρός count claim corrected; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 5 | Technical validation completed | Deep and chapter revised: Calvin (Luke 5, Matt 8-9), Henry and Ryle checked; textual notes by edition (5:17, 28, 33, 36, 38, 39); unverified background marked. Arabic reviewed by the reviser only. |
-| 6 | Not audited |  |
+| 6 | Technical validation completed | Deep and chapter revised: Calvin (Luke 6, Matt 5 and 12), Henry and Ryle checked; textual notes by edition (6:1, 5, 9, 10, 48); unverified background marked; Sabbath note on Calvin vs WCF 21.7-8. Arabic reviewed by the reviser only. |
 | 7 | Not audited |  |
 | 8 | Not audited |  |
 | 9 | Not audited |  |

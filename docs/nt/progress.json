@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "books": {
   "matthew": {
    "intro": {
@@ -269,9 +269,9 @@
      "note": "Deep and chapter revised: Calvin (Luke 5, Matt 8-9), Henry and Ryle checked; textual notes by edition (5:17, 28, 33, 36, 38, 39); unverified background marked. Arabic reviewed by the reviser only."
     },
     "6": {
-     "status": "Not audited",
+     "status": "Technical validation completed",
      "screened": true,
-     "note": ""
+     "note": "Deep and chapter revised: Calvin (Luke 6, Matt 5 and 12), Henry and Ryle checked; textual notes by edition (6:1, 5, 9, 10, 48); unverified background marked; Sabbath note on Calvin vs WCF 21.7-8. Arabic reviewed by the reviser only."
     },
     "7": {
      "status": "Not audited",
