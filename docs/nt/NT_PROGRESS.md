@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 4 |  |  |  |  |  |  | 20 |  |
+| luke | 24 | 3 |  |  |  |  |  |  | 21 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -121,7 +121,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 18 | Technical validation completed | Calvin (Luke 18:1-14, 34; Matt 19:13-30; 20:17-34), Henry and Ryle read; editions compared for vv 7, 11, 12, 13, 14, 15, 22, 24, 25, 28, 29, 35, 39, 41; LXX checked for hilaskomai (Ps 78:9) and Isa 50:6; new issues on 'why call me good', the camel, and Jericho. Arabic reviewed by the reviser only. |
 | 19 | Technical validation completed | Calvin (Luke 19; Matt 21:1-17; 25:14-30), Henry and Ryle consulted; editions named for vv 5, 8, 13, 15, 17, 26, 38, 40, 42, 43, 45-46; LXX checked; new issues on Christ's tears and the two cleansings. Arabic reviewed by the reviser only. |
 | 20 | Technical validation completed | Calvin (Matt 21:23-23:14 and Luke 20:37-39), Henry and Ryle added; SBLGNT counts and hapaxes qualified; editions named for vv 1, 3, 9-10, 13-14, 23-25, 27, 30, 34, 42; LXX checked; Exod 3:6 argument and Caesar issues added with preferred views; unconsulted voices marked. Arabic reviewed by the reviser only. |
-| 21 | Not audited |  |
+| 21 | Technical validation completed | Calvin (Mark 12, Matt 24, Luke 21:19, 28), Henry, Ryle checked; LXX Hos 9:7, Zech 12:3, Deut 28:64, Ps 64:8, Isa 24:17; edition notes v4, v6, v11, v15, v19, v24, v25, v36; new issues on armies vs abomination and this generation. Arabic reviewed by the reviser only. |
 | 22 | Not audited |  |
 | 23 | Not audited |  |
 | 24 | Not audited |  |
