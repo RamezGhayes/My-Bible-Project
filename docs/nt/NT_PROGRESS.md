@@ -15,7 +15,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
 | luke | 24 |  |  |  |  |  |  |  | 24 |  |
-| john | 21 | 21 |  |  |  |  |  |  |  |  |
+| john | 21 | 20 |  |  |  |  |  |  | 1 |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
 | 1-corinthians | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -128,7 +128,30 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 ## john
 
-Introduction and all 21 chapters: Not audited (screened).
+| Unit | Status | Notes |
+|---|---|---|
+| Introduction | Not audited |  |
+| 1 | Technical validation completed | Calvin, Henry and Ryle added and checked; edition notes for 1:18, 28, 34, 42, 51; counts tagged; Exod 34:6 LXX claim corrected; preferred views stated. Arabic reviewed by the reviser only. |
+| 2 | Not audited |  |
+| 3 | Not audited |  |
+| 4 | Not audited |  |
+| 5 | Not audited |  |
+| 6 | Not audited |  |
+| 7 | Not audited |  |
+| 8 | Not audited |  |
+| 9 | Not audited |  |
+| 10 | Not audited |  |
+| 11 | Not audited |  |
+| 12 | Not audited |  |
+| 13 | Not audited |  |
+| 14 | Not audited |  |
+| 15 | Not audited |  |
+| 16 | Not audited |  |
+| 17 | Not audited |  |
+| 18 | Not audited |  |
+| 19 | Not audited |  |
+| 20 | Not audited |  |
+| 21 | Not audited |  |
 
 ## acts
 
