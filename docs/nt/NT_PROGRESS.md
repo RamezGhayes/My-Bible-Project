@@ -100,7 +100,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Unit | Status | Notes |
 |---|---|---|
-| Introduction | Not audited |  |
+| Introduction | Technical validation completed | Authorship checked against Irenaeus AH 3.1.1 (newadvent); Calvin and Henry on Luke 1:1-4 and Theophilus (repo text); word counts for Luke, Acts and Paul, and counts of soter, semeron and Holy Spirit, from SBLGNT; Van Dyke verse count; 1 Tim 5:18 compared with Luke 10:7 in SBLGNT; date given with a stated view; kingdom callout given a stated view; Calvin, Henry and Ryle voices rewritten to what their commentaries say; Muratorian canon, prologues and Vos, Bock, Keller summaries disclosed as not consulted. Arabic reviewed by the reviser only. |
 | 1 | Technical validation completed | Deep and chapter studies revised: Calvin (keys 6-78), Henry, Ryle checked; LXX and editions compared; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 2 | Technical validation completed | Deep and chapter studies revised: Calvin Luke 2 (keys 1-51), Henry, Ryle checked; editions compared at 2:14, 22, 33, 40, 43; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 3 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT apparatus, LXX and WCF; dates and genealogy hedged; unconsulted sources marked. Arabic reviewed by the reviser only. |
