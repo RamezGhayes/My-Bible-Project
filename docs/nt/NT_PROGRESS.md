@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 1 |  |  |  |  |  |  | 23 |  |
+| luke | 24 |  |  |  |  |  |  |  | 24 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -124,7 +124,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 21 | Technical validation completed | Calvin (Mark 12, Matt 24, Luke 21:19, 28), Henry, Ryle checked; LXX Hos 9:7, Zech 12:3, Deut 28:64, Ps 64:8, Isa 24:17; edition notes v4, v6, v11, v15, v19, v24, v25, v36; new issues on armies vs abomination and this generation. Arabic reviewed by the reviser only. |
 | 22 | Technical validation completed | Calvin (Matt 20:25-28, Matt 26, Luke 22:17-38, 51), Henry, Ryle checked; LXX Isa 53:12, Exod 12:14, Jer 38:31, Amos 9:9, Ps 115:4; edition notes on 19b-20, 43-44 (WH brackets), v14, 16, 31, 61, 64, 68; manuscript claims marked unchecked; new issue on Judas at the Supper. Arabic reviewed by the reviser only. |
 | 23 | Technical validation completed | Deep and chapter study revised against Calvin, Henry, Ryle, SBLGNT, four editions, LXX, Hebrew, WCF/WSC/HC. Arabic reviewed by the reviser only. |
-| 24 | Not audited |  |
+| 24 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT, the four editions, LXX and confessions; Emmaus bread and wound-marks added as debated issues; textual notes rewritten by edition. Arabic reviewed by the reviser only. |
 
 ## john
 
