@@ -14,7 +14,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 3 |  |  |  |  |  |  | 21 |  |
+| luke | 24 | 2 |  |  |  |  |  |  | 22 |  |
 | john | 21 | 21 |  |  |  |  |  |  |  |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -122,7 +122,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 19 | Technical validation completed | Calvin (Luke 19; Matt 21:1-17; 25:14-30), Henry and Ryle consulted; editions named for vv 5, 8, 13, 15, 17, 26, 38, 40, 42, 43, 45-46; LXX checked; new issues on Christ's tears and the two cleansings. Arabic reviewed by the reviser only. |
 | 20 | Technical validation completed | Calvin (Matt 21:23-23:14 and Luke 20:37-39), Henry and Ryle added; SBLGNT counts and hapaxes qualified; editions named for vv 1, 3, 9-10, 13-14, 23-25, 27, 30, 34, 42; LXX checked; Exod 3:6 argument and Caesar issues added with preferred views; unconsulted voices marked. Arabic reviewed by the reviser only. |
 | 21 | Technical validation completed | Calvin (Mark 12, Matt 24, Luke 21:19, 28), Henry, Ryle checked; LXX Hos 9:7, Zech 12:3, Deut 28:64, Ps 64:8, Isa 24:17; edition notes v4, v6, v11, v15, v19, v24, v25, v36; new issues on armies vs abomination and this generation. Arabic reviewed by the reviser only. |
-| 22 | Not audited |  |
+| 22 | Technical validation completed | Calvin (Matt 20:25-28, Matt 26, Luke 22:17-38, 51), Henry, Ryle checked; LXX Isa 53:12, Exod 12:14, Jer 38:31, Amos 9:9, Ps 115:4; edition notes on 19b-20, 43-44 (WH brackets), v14, 16, 31, 61, 64, 68; manuscript claims marked unchecked; new issue on Judas at the Supper. Arabic reviewed by the reviser only. |
 | 23 | Not audited |  |
 | 24 | Not audited |  |
 
