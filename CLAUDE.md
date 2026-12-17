@@ -7,6 +7,7 @@
 - الريبو: `RamezGhayes/My-Bible-Project`. اشتغل على الفرع `v14` بس (قرار المستخدم، 11 ديسمبر: v14 فيه كل حاجة).
 - **v13 (قرار المستخدم، 10 ديسمبر):** فرع جديد = `v12` + `v12-ezek` + التصميم الجديد (الهوية، والصفحات الجديدة، وإصلاحات المراجعة). لما يتعمل push جديد على `v12-ezek`، يتعمل له merge في `v13` (`git merge origin/v12-ezek`). التصميم الجديد كله في `src/v2/v13pages.mjs` و`src/v2/assets/brand.css`.
 - **v14 (قرار المستخدم، 11 ديسمبر):** الفرع الأساسي دلوقتي = `v13` + `v12` + الخروج كامل. كل فروع المحتوى (`v12`، `v13`، `v12-ezek`، `v12-jer`، `v12-deut-lam`، `v12-dan-*`، `v12-psalms`، `v12-lam`) جواه بالكامل. أي شغل جديد عليه: `git pull --rebase origin v14` و`git push origin v14`.
+- **v15-isaiah (قرار المستخدم، 17 ديسمبر):** فرع واحد مستقر فيه كل الفروع الشغالة: `nt-revision` (وجواه `v14` و`v14-1-samuel` و`v14-1-chronicles` و`claude/baseline-audit-nq050x`) + `claude/genesis-deep-studies-wlx3v2` (صموئيل الثاني 21 – 24 والملوك الأول 1 – 15). شغل إشعياء عليه. لما يتعمل push جديد على أي فرع منهم، يتعمل له merge هنا.
 - `v12` و`v13` بقوا قدام: متشتغلش عليهم.
 - ممنوع تلمس `main` أو أي فرع تاني (`v5` … `v11` قديمة، كل محتواها جوه `v14`).
 - قبل كل commit: `git pull --rebase origin v14`.
@@ -111,6 +112,7 @@ node scripts/check-links.mjs
 |---|---|---|
 | العهد الجديد: مراجعة تفسيرية (متى أولاً)، `docs/nt/` | Claude (claude.ai)، فرع `nt-revision` | 11 ديسمبر |
 | عزرا (1 – 10) ثم نحميا (1 – 13): deep + voices | Claude (claude.ai)، على `v14` | 16 ديسمبر |
+| إشعياء (1 – 66): deep + voices | Claude (claude.ai)، فرع `v15-isaiah` (= `nt-revision` + `v14` + `claude/genesis-deep-studies-wlx3v2`) | 17 ديسمبر |
 
 امسح السطر بتاعك لما السفر كله يخلص.
 
