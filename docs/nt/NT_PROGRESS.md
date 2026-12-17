@@ -1,6 +1,6 @@
 # NT Progress
 
-Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-15.
+Generated from `docs/nt/progress.json` by `node tools/nt/progress.mjs`. Last update: 2026-12-17.
 
 Statuses, in order: 0. Not audited · 1. Audit completed · 2. Research in progress · 3. Revision in progress · 4. Exegesis verified · 5. References verified · 6. Arabic editorial review completed · 7. Technical validation completed · 8. Approved.
 
@@ -14,8 +14,8 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|---|---|---|---|---|---|---|---|
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
-| luke | 24 | 19 |  |  |  |  |  |  | 5 |  |
-| john | 21 | 21 |  |  |  |  |  |  |  |  |
+| luke | 24 |  |  |  |  |  |  |  | 24 |  |
+| john | 21 | 17 |  |  |  |  |  |  | 4 |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
 | 1-corinthians | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -100,12 +100,42 @@ No overall percentage is given: the counts below are counts of chapters at each 
 
 | Unit | Status | Notes |
 |---|---|---|
-| Introduction | Not audited |  |
+| Introduction | Technical validation completed | Authorship checked against Irenaeus AH 3.1.1 (newadvent); Calvin and Henry on Luke 1:1-4 and Theophilus (repo text); word counts for Luke, Acts and Paul, and counts of soter, semeron and Holy Spirit, from SBLGNT; Van Dyke verse count; 1 Tim 5:18 compared with Luke 10:7 in SBLGNT; date given with a stated view; kingdom callout given a stated view; Calvin, Henry and Ryle voices rewritten to what their commentaries say; Muratorian canon, prologues and Vos, Bock, Keller summaries disclosed as not consulted. Arabic reviewed by the reviser only. |
 | 1 | Technical validation completed | Deep and chapter studies revised: Calvin (keys 6-78), Henry, Ryle checked; LXX and editions compared; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 2 | Technical validation completed | Deep and chapter studies revised: Calvin Luke 2 (keys 1-51), Henry, Ryle checked; editions compared at 2:14, 22, 33, 40, 43; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 3 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT apparatus, LXX and WCF; dates and genealogy hedged; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 4 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT apparatus, LXX and WCF/WLC; textual notes by edition; καιρός count claim corrected; unconsulted sources marked. Arabic reviewed by the reviser only. |
 | 5 | Technical validation completed | Deep and chapter revised: Calvin (Luke 5, Matt 8-9), Henry and Ryle checked; textual notes by edition (5:17, 28, 33, 36, 38, 39); unverified background marked. Arabic reviewed by the reviser only. |
+| 6 | Technical validation completed | Deep and chapter revised: Calvin (Luke 6, Matt 5 and 12), Henry and Ryle checked; textual notes by edition (6:1, 5, 9, 10, 48); unverified background marked; Sabbath note on Calvin vs WCF 21.7-8. Arabic reviewed by the reviser only. |
+| 7 | Technical validation completed | Editions named per variant (VD follows RP at 10, 11, 19, 22, 28, 42, 44; 31 in none of the four). LXX 1Kgs 17:23 and Exod 23:20 verified. Calvin (luke-7, matthew-8, matthew-11), Henry, Ryle consulted; WCF 3.1, 8.2, 11.1, 11.2, 15.3 quoted. Unverified items marked. Arabic reviewed by the reviser only. |
+| 8 | Technical validation completed | Editions named per variant (VD follows RP at 26/37, 31, 38, 48, 49, 51, 54; 3 singular in none of the four; 43 absent only in WH; 45 with Treg/RP). LXX Lev 15:25, Num 15:38, Ps 106:29, Isa 6:9, 1Kgs 17:21 verified. Calvin (luke-8, matthew-1, 8, 9, 12, 13, mark-4, 5), Henry, Ryle consulted; WCF 5.6, 8.2, 10.4, 14.3, 17.1, 32.1 quoted. Unverified items marked. Arabic reviewed by the reviser only. |
+| 9 | Technical validation completed | Deep study and chapter page revised: textual notes by edition (VD follows RP at 7, 10, 35, 43, 48, 50, 54-57; not at 14, 23), LXX links (Ezek 21:2, 2 Kgs 2:11, Mal 3:1, Isa 42:1, Deut 18:15, 1 Kgs 19:20), Calvin, Henry and Ryle added, Calvin voice corrected, views with our preference, WCF 8.1, 8.4, 13.1, 32.1 and WSC 24. Arabic reviewed by the reviser only. |
+| 10 | Technical validation completed | Deep study and chapter page revised against SBLGNT, four editions (WH, Treg, RP, NA28), LXX, Calvin, Henry, Ryle and confession texts; all checks pass. Arabic reviewed by the reviser only. |
+| 11 | Technical validation completed | Textual notes rewritten by edition (WH, Treg, RP, NA28); VD follows RP in vv. 2, 4, 29, 44, 48, 53 and Treg/RP in 11, 54. Calvin (Harmony on Luke 11 with Matt 6, 7, 12, 23), Henry and Ryle added; WSC 99-100, 105, HC 116, 120, WCF 11.5, 16.7, 21.3 checked. Arabic reviewed by the reviser only. |
+| 12 | Technical validation completed | Deep study and chapter page revised: Calvin (Harmony on Luke 12, Matt 6, 10, 12:31-32, 24), Henry and Ryle checked; edition notes for v14, 18, 20, 25, 31, 38, 39, 47, 56; LXX checked; Augustine and Basil marked unverified. Arabic reviewed by the reviser only. |
+| 13 | Technical validation completed | Deep study and chapter page revised: Calvin (Harmony on Luke 13, Matt 7:13-14, 8:11-12, 13:31-33, 23:37-39), Henry and Ryle checked; edition notes for v5, 9, 15, 19, 24, 25, 32, 35; LXX Ps 6:9 and Deut 32:11 checked; new issues on Ps 118:26 and God's will; Josephus, Philo, Augustine, Green marked unverified. Arabic reviewed by the reviser only. |
+| 14 | Technical validation completed | Calvin (Luke 14; Matt 5:13, 10:37-38, 22:1-14), Henry and Ryle consulted; edition notes for vv. 3, 5, 10, 15, 17, 21, 24, 31, 34; compel and king issues rewritten with views and a stated preference. Arabic reviewed by the reviser only. |
+| 15 | Technical validation completed | Calvin (Harmony on Luke 15:10-32, Matt 18:12-14), Henry and Ryle checked; edition notes per variant; LXX murmuring/Ezek 34:16/Gen 33:4/Exod 10:16 verified; new issue on repentance and grace. Arabic reviewed by the reviser only. |
+| 16 | Technical validation completed | Calvin (Harmony on Luke 16:1-15, 19-31, Matt 11:12), Henry and Ryle checked; edition notes per variant (vv 6-7, 9, 12, 18, 21); new issue on who 'the lord' in v8 is; 4 Macc 13:17 and Deut 7:25 LXX verified. Arabic reviewed by the reviser only. |
+| 17 | Technical validation completed | Calvin (Luke 17:7-21 and Matthew parallels 18:6-7,15,21-22; 24:23-28,37-41), Henry and Ryle read; editions compared for vv 2,3,4,9,11,21,24,33,36 (v36 only in TR, which VD follows); SBLGNT counts checked; new issue on the carcass and the eagles. Arabic reviewed by the reviser only. |
+| 18 | Technical validation completed | Calvin (Luke 18:1-14, 34; Matt 19:13-30; 20:17-34), Henry and Ryle read; editions compared for vv 7, 11, 12, 13, 14, 15, 22, 24, 25, 28, 29, 35, 39, 41; LXX checked for hilaskomai (Ps 78:9) and Isa 50:6; new issues on 'why call me good', the camel, and Jericho. Arabic reviewed by the reviser only. |
+| 19 | Technical validation completed | Calvin (Luke 19; Matt 21:1-17; 25:14-30), Henry and Ryle consulted; editions named for vv 5, 8, 13, 15, 17, 26, 38, 40, 42, 43, 45-46; LXX checked; new issues on Christ's tears and the two cleansings. Arabic reviewed by the reviser only. |
+| 20 | Technical validation completed | Calvin (Matt 21:23-23:14 and Luke 20:37-39), Henry and Ryle added; SBLGNT counts and hapaxes qualified; editions named for vv 1, 3, 9-10, 13-14, 23-25, 27, 30, 34, 42; LXX checked; Exod 3:6 argument and Caesar issues added with preferred views; unconsulted voices marked. Arabic reviewed by the reviser only. |
+| 21 | Technical validation completed | Calvin (Mark 12, Matt 24, Luke 21:19, 28), Henry, Ryle checked; LXX Hos 9:7, Zech 12:3, Deut 28:64, Ps 64:8, Isa 24:17; edition notes v4, v6, v11, v15, v19, v24, v25, v36; new issues on armies vs abomination and this generation. Arabic reviewed by the reviser only. |
+| 22 | Technical validation completed | Calvin (Matt 20:25-28, Matt 26, Luke 22:17-38, 51), Henry, Ryle checked; LXX Isa 53:12, Exod 12:14, Jer 38:31, Amos 9:9, Ps 115:4; edition notes on 19b-20, 43-44 (WH brackets), v14, 16, 31, 61, 64, 68; manuscript claims marked unchecked; new issue on Judas at the Supper. Arabic reviewed by the reviser only. |
+| 23 | Technical validation completed | Deep and chapter study revised against Calvin, Henry, Ryle, SBLGNT, four editions, LXX, Hebrew, WCF/WSC/HC. Arabic reviewed by the reviser only. |
+| 24 | Technical validation completed | Deep and chapter revised against Calvin, Henry, Ryle, SBLGNT, the four editions, LXX and confessions; Emmaus bread and wound-marks added as debated issues; textual notes rewritten by edition. Arabic reviewed by the reviser only. |
+
+## john
+
+| Unit | Status | Notes |
+|---|---|---|
+| Introduction | Not audited |  |
+| 1 | Technical validation completed | Calvin, Henry and Ryle added and checked; edition notes for 1:18, 28, 34, 42, 51; counts tagged; Exod 34:6 LXX claim corrected; preferred views stated. Arabic reviewed by the reviser only. |
+| 2 | Technical validation completed | Deep and chapter revised: Calvin, Henry, Ryle checked; LXX echoes (Gen 41:55, 1 Kgs 17:18, Ps 68:10) verified; edition notes 2:10, 2:12, 2:15, 2:24; counts tagged SBLGNT; preferred views marked. Arabic reviewed by the reviser only. |
+| 3 | Technical validation completed | Deep and chapter revised: Calvin, Henry, Ryle checked; LXX (Ezek 36:25-26, Num 21:8-9, Gen 22:2, Prov 30:4, Ps 2:12) verified; edition notes 3:13, 3:15, 3:16-17, 3:25, 3:34; counts tagged SBLGNT; WCF 2.3, 8.5, 8.7, 10.2, 28.5, WSC 31, HC 8, Dort 2.5 verified; preferred views marked. Arabic reviewed by the reviser only. |
+| 4 | Technical validation completed | Calvin, Henry and Ryle checked and quoted; LXX/Hebrew of Jer 2:13, Isa 12:3, Amos 9:13, 3 Kgdms 17:23 added; 4:1, 4:21, 4:35-36, 4:42 edition notes; 4:44 Nazareth view of Calvin and Henry added; counts suffixed; WCF 1.6, 2.1, 10.1, 21.1, 21.6, HC 96 quoted. Arabic reviewed by the reviser only. |
+| 5 | Not audited |  |
 | 6 | Not audited |  |
 | 7 | Not audited |  |
 | 8 | Not audited |  |
@@ -122,13 +152,6 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | 19 | Not audited |  |
 | 20 | Not audited |  |
 | 21 | Not audited |  |
-| 22 | Not audited |  |
-| 23 | Not audited |  |
-| 24 | Not audited |  |
-
-## john
-
-Introduction and all 21 chapters: Not audited (screened).
 
 ## acts
 

@@ -107,6 +107,8 @@ for (const f of files) {
   // ot[].src must be a single machine reference like Exod.8.19 or Isa.49.24-25 (the build links it)
   for (const o of D.ot || []) { try { parseRef(o.src); } catch (e) { say(f, `ot src: ${e.message}`); } }
   for (const v of D.verses || []) if (v.viewsTag && !TAGS.has(v.viewsTag)) say(f, `bad viewsTag ${v.viewsTag}`);
+  // the build renders each view as { t: title, d: text }; other keys show up blank on the page
+  for (const x of [...(D.verses || []), ...(D.issues || [])]) for (const y of x.views || []) if (!y.t || !y.d) say(f, `view without t/d (${Object.keys(y).join(',')}) in ${x.r || x.q}`);
   const G = greek(b.id);
   if (G) for (const v of D.verses || []) for (const w of v.words || []) {
     words++;
