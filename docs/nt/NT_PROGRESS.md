@@ -15,7 +15,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 | matthew | 28 |  |  |  |  |  |  |  | 28 |  |
 | mark | 16 |  |  |  |  |  |  |  | 16 |  |
 | luke | 24 |  |  |  |  |  |  |  | 24 |  |
-| john | 21 | 20 |  |  |  |  |  |  | 1 |  |
+| john | 21 | 19 |  |  |  |  |  |  | 2 |  |
 | acts | 28 | 28 |  |  |  |  |  |  |  |  |
 | romans | 16 | 16 |  |  |  |  |  |  |  |  |
 | 1-corinthians | 16 | 16 |  |  |  |  |  |  |  |  |
@@ -132,7 +132,7 @@ No overall percentage is given: the counts below are counts of chapters at each 
 |---|---|---|
 | Introduction | Not audited |  |
 | 1 | Technical validation completed | Calvin, Henry and Ryle added and checked; edition notes for 1:18, 28, 34, 42, 51; counts tagged; Exod 34:6 LXX claim corrected; preferred views stated. Arabic reviewed by the reviser only. |
-| 2 | Not audited |  |
+| 2 | Technical validation completed | Deep and chapter revised: Calvin, Henry, Ryle checked; LXX echoes (Gen 41:55, 1 Kgs 17:18, Ps 68:10) verified; edition notes 2:10, 2:12, 2:15, 2:24; counts tagged SBLGNT; preferred views marked. Arabic reviewed by the reviser only. |
 | 3 | Not audited |  |
 | 4 | Not audited |  |
 | 5 | Not audited |  |
