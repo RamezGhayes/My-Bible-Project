@@ -1,0 +1,15 @@
+// Commentator voices for Isaiah 18. Basis phrases quoted verbatim from tools/sources/show.mjs output.
+export default [
+  { r: '1-7', k: 'calvin',
+    p: 'كالفن يعترف أنه لا يقدر أن يحدد بيقين الأمة المقصودة، لكنها مجاورة للحبشة وليست مصر، ويقول إنه حيث يغيب الدليل التاريخي نلجأ إلى التخمينات المحتملة. وفي العدد 4 يقول إن الرب يعلن «أهدأ» ليقول إنه مع أن كل شيء مقلوب حتى يُظن أنه لم يعد يهتم بالعالم، فهو يستريح لقصد محدد. وفي الأعداد 5 – 6 يقول إن الأشرار لا يُقطعون فوراً بل يزدهرون وقتاً، ثم يُستأصلون حين يقتربون من النضج. وفي العدد 7 يرى بقية الشعب اليهودي تُقدم هدية، ويقول إن الله بروحه يوحد أعضاء الكنيسة الممزقة بسهولة.',
+    basis: ['I cannot determine with certainty what is the nation of which Isaiah speaks', 'where historical evidence is wanting, we must resort to probable conjectures', 'yet he rests for an express purpose, as if he shut himself up unemployed in a chamber', 'the wicked are not immediately cut off, but flourish for a time, and the Lord spares them', 'still by his Spirit he will easily unite the members'] },
+  { r: '1-7', k: 'mhc',
+    p: 'ماثيو هنري يقول إن المفسرين محتارون جداً في تحديد الأرض التي وراء أنهار كوش، ويرفض أن تكون مصر لأن الأصحاح التالي وحي مصر. ويذكر رأياً محتملاً أنها مملكة ترهاقة، الذي ظن أنه يحمي اليهود تحت ظل جناحيه، لكن الله حمى أورشليم بيد ملاك لا بيد ترهاقة. ويقول إن الله وإن بدا غير مكترث بضيق شعبه وقتاً، سيظهر في النهاية ضد أعدائهم.',
+    basis: ['Interpreters are very much at a loss where to find this land that lies beyond the rivers of Cush.', 'by the hand of an angel, not by the hand of Tirhakah king of Ethiopia', 'Though God seem unconcerned in the distress of his people for a time, he will at length appear against their enemies'] },
+  { r: '1-7', k: 'gill',
+    p: 'جل يقول إن «اذهبوا أيها الرسل السريعون» ليست كلام الأمة بل كلام الله لرسله، ملائكة أو بشر، يرسلهم بالدينونة. ويقول إن قوارب البردي كانت خفيفة سريعة لا تتحطم عند الشلالات. وفي العدد 7 يقول إن الهدية شعب، لا غنائم جيش سنحاريب، بل الحبشيون أو المصريون المتجددون الذين يقدمون أنفسهم ذبيحة مقبولة، وإن هذا بدأ يتم في إيمان الخصي الحبشي، وإن تجديدهم من نعمة الله المجانية لا من استحقاقهم.',
+    basis: ['but they are the words of God to his messengers, angels or men, who were swift to do his will', 'and which began to be in the conversion of the Ethiopian eunuch', 'which show that it was not owing to themselves, or any deserts of theirs, but to the free favour and good will of God'] },
+  { r: '1-7', k: 'kd',
+    p: 'كايل وديليتش يقولان إن "هوي" هنا تعبير عطف لا غضب، لأن إذلال كوش أمام أشور أعده الرب. ويقرآن «حفيف الأجنحة» طنين أجنحة الحشرات. وفي العدد 4 يقولان إن سكون الرب ليس إهمالاً بل قراراً مدروساً. وفي الأعداد 5 – 6 يقولان إن الحصرم الناضج هم الأشوريون القريبون من قمة قوتهم. وفي العدد 7 يقولان إن كوش تقدم نفسها تقدمة طوعية للرب، ويقارنان بمزمور 68.',
+    basis: ['is an expression of compassion (cf., Isa 55:1; Zec 2:10) rather than of anger', 'Tziltzal cenâphaim is the buzzing of the wings of insects', 'This quietness, however, is not negligence, but, as the hortative expressions show, a well-considered resolution.', 'Ethiopia is offered, i.e., offers itself, as a free-will offering to Jehovah'] }
+];
