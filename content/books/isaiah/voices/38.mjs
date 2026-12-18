@@ -1,0 +1,15 @@
+// Commentator voices for Isaiah 38. Basis phrases quoted verbatim from tools/sources/show.mjs output.
+export default [
+  { r: '1-22', k: 'calvin',
+    p: 'كالفن يقول في العدد 1 إن المؤمنين يجب أن يحتملوا تجارب متنوعة، فيُهاجمون أحياناً بالحروب، وأحياناً بالأمراض، وأحياناً بمصائب أخرى. وفي العدد 3 يقول إن حزقيا لا يحتج باستحقاقاته على الله، بل يحصن نفسه ضد تجربة أن الله رفضه. وفي العدد 17 يقول إنه يحسب المصالحة مع الله أثمن من مئة حياة أو ألف. وفي العدد 18 يقول إن حزقيا يبدو أنه يستعمل لغة مطلقة أكثر من اللازم، لأن موت المؤمنين يعلن مجد الله كحياتهم.',
+    basis: ['believers must endure various temptations, so that they are assailed sometimes by wars, sometimes by diseases, sometimes by other calamities', 'He does not plead his merits against God', 'but reckons it of higher value that he has been reconciled to God than a hundred or a thousand lives', 'for the death of believers declares the glory of God not less than their life'] },
+  { r: '1-22', k: 'mhc',
+    p: 'ماثيو هنري يقول إن استعدادنا للموت لن يجعله يأتي أسرع بل أسهل، وإن الذين يصلحون للموت هم الأصلح للحياة. ويقول إن الضيقات تُرسل لتأتي بنا إلى كتبنا المقدسة وإلى ركبنا. وفي العدد 3 يقول إن شهادة الضمير لا نعتمد عليها براً نتبرر به أمام الله، لكن يمكن أن نتوسل بها بتواضع دليلاً على نصيبنا في بر الوسيط.',
+    basis: ['Our being ready for death will make it come never the sooner, but much the easier: and those that are fit to die are most fit to live.', 'Afflictions are sent to bring us to our Bibles and to our knees.', 'And though we may not depend upon it as our righteousness, by which to be justified before God, yet we may humbly plead it as an evidence of our interest in the righteousness of the Mediator.'] },
+  { r: '1-22', k: 'gill',
+    p: 'جل يقول في العدد 5 إن صلاة حزقيا لم تكن حمقاء كما سماها لوثر في موضع ما، لأنها سُمعت واستُجيبت بسرعة. وفي العدد 8 يقول إن النص يقول صراحة إن الشمس رجعت عشر درجات، لا الظل وحده. وفي العدد 17 يقول إن الله لا يرى خطايا شعبه بعين عدله المنتقم، لأن المسيح أخذها على نفسه ووفى عنها.',
+    basis: ['and therefore was not surely a foolish one, as Luther somewhere calls it', 'in the next clause the sun is expressly said to return ten degrees', 'because Christ has took them on himself, and made satisfaction for them'] },
+  { r: '1-22', k: 'kd',
+    p: 'كايل وديليتش يقولان في العدد 9 إن كاتب سفر الملوك حذف مزمور حزقيا، لكن أصالته لا شك فيها. وفي العدد 15 يقولان إن السؤال يعني: ماذا أقول لأشكره على أنه وعدني وتمم وعده؟ وفي العدد 18 يقولان إن الفكرة غير المعزية عن الهاوية أساسها حقيقة، لكن إزالتها النهائية لم تتم إلا بتقدم تاريخ الخلاص. (القراءة المُصلَحة ترى الإعلان عن الحياة بعد الموت تدريجياً، لكنها ترى رجاء القيامة حاضراً عند المؤمنين في العهد القديم أيضاً، كما يقول كالفن في العدد 10.)',
+    basis: ['The author of the book of Kings has omitted it; but the genuineness is undoubted.', 'What shall I say, to thank Him for having promised me, and carried out His promise?', 'the decisive removal of which was only to be effected by the progressive history of salvation'] }
+];
