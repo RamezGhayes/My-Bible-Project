@@ -1,0 +1,15 @@
+// Commentator voices for Isaiah 15. Basis phrases quoted verbatim from tools/sources/show.mjs output.
+export default [
+  { r: '1-9', k: 'calvin',
+    p: 'كالفن يقول إن الموآبيين أقرباء اليهود بالدم من نسل لوط، ولا قرابة منعتهم من العداوة، وهذا دليل على طبع وحشي. ويقول إن النبوات على الأمم لم تنفعهم ولم تصلهم، بل نظر النبي إلى المؤمنين ليروا دينونات الله كمن ينظر من برج مراقبة عالٍ. وفي العدد 1 يقول إن الليل يعني حادثاً مفاجئاً، ويوبخ أمان موآب الكاذب. وفي العدد 5 يقول إن الأنبياء اعتادوا أن يلبسوا شخصية من يتنبأون عليهم، لكنهم ارتعدوا حقاً من دينونات الله حتى على الأشرار. وفي العدد 9 يقول إن الأشوريين كانوا قساة لكن الرب لم يكن قاسياً، بل عاقب همجية موآب بعدل.',
+    basis: ['But no relationship prevented the Moabites from cherishing hostility towards the Jews', 'they beheld the judgments of God as from a lofty watch-tower', 'By the night he means a sudden and unexpected occurrence, which the Moabites did not dread.', 'Yet there can be no doubt that the prophets shuddered at the judgments of God, even against the wicked', 'though the Assyrians were cruel in this slaughter, yet the Lord was not cruel'] },
+  { r: '1-9', k: 'mhc',
+    p: 'ماثيو هنري يقول إن الموآبيين من نسل لوط، وإن إسرائيل بأمر الله أبقى عليهم وكان يقدر أن يقطعهم. ويقول إن البلد صغير لكنه خصب جداً. ويرى أن النبوة تمت في ثلاث سنين بيد الأشوريين، وأن خراب موآب الكامل في إرميا 48 كان بنبوخذنصر. ويقول إن النبي لم يذهب إلى الموآبيين ليعظهم، بل سلم الرسالة لشعبه ليعرفوا أن الدينونة تبدأ ببيت الله لكنها لا تنتهي هناك.',
+    basis: ['though the Israelites, by the appointment of God, had spared them when they might both easily and justly have cut them off', 'The country of Moab was of small extent, but very fruitful.', 'that, though judgment begins at the house of God, it shall not end there'] },
+  { r: '1-9', k: 'gill',
+    p: 'جل يقول إن الأصحاح يخص خراب موآب بنبوخذنصر كما في إرميا 48، وإن "ثلاث سنين" نبوة أخرى. وفي العدد 5 يقول إن الكلمات كلمات النبي يشفق على الموآبيين كخلائق مثله وإن كانوا أعداء، ويذكر أن راشي يرى في ذلك الفرق بين النبي الصادق والكاذب، بين إشعياء وبلعام. ويقول إن صوغر هي المدينة التي هرب إليها لوط من سدوم.',
+    basis: ['This seems to respect the destruction of it by Nebuchadnezzar', 'pitying them as they were fellow creatures, though enemies', 'who observes the difference between the true and false prophet, particularly between Isaiah and Balaam', 'a city where Lot fled to, when he came out of Sodom'] },
+  { r: '1-9', k: 'kd',
+    p: 'كايل وديليتش يقولان إنه لا نبوة أخرى في إشعياء يتأثر فيها قلب النبي بهذا الألم، كأنه هو نفسه من موآب. ويحددون قير موآب بالكرك، الحصن الذي اضطر إبراهيم باشا أن يتراجع عن هدمه. ويقولان إن الرعب حين يتأمل يذوب في الدموع. وفي العدد 9 يقولان إن «ديمون» تُكتب هكذا لتشبه كلمة الدم، وإن الأسد هو الأفعوان في نبوة فلسطين.',
+    basis: ['There is no other prophecy in the book of Isaiah in which the heart of the prophet is so painfully affected by what his mind sees', 'he was obliged to relinquish the project', 'But just as horror, when once it begins to reflect, is dissolved in tears', 'This lion is no other than the basilisk of the prophecy against Philistia'] }
+];
