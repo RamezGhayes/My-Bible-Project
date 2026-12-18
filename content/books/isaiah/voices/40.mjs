@@ -1,0 +1,15 @@
+// Commentator voices for Isaiah 40. Basis phrases quoted verbatim from tools/sources/show.mjs output.
+export default [
+  { r: '1-31', k: 'calvin',
+    p: 'كالفن يقول في العدد 1 إن النبي يلتفت إلى الأجيال الآتية، ليعلن أن الشعب الذي يتضع تحت الصليب لن يعدم التعزية في أشد الضيقات. وفي العدد 2 يرى أن "الضعفين" تعني أن الله اكتفى تماماً بالمصائب التي أصابت كنيسته. وفي العدد 8 يقول إن هذا المقطع يجمع الإنجيل كله في كلمات قليلة. وفي العدد 31 يقول إن الانتظار هنا لا يعني إلا الصبر.',
+    basis: ['he turns to posterity, in order to declare that the people who shall be humbled under the cross will experience no want of consolation even amidst the severest distresses', 'and it is evident that the Prophet means nothing else than that God is abundantly satisfied with the miseries which have befallen his Church', 'This passage comprehends the whole Gospel in few words', 'In this passage, therefore, waiting means nothing else than patience.'] },
+  { r: '1-31', k: 'mhc',
+    p: 'ماثيو هنري يقول إن القسم الثاني من إشعياء يبدأ كأنه وُضع ليكون خلاصة نبوية للعهد الجديد. وفي العدد 2 يقول إن الإيفاء الذي قدمه المسيح بموته كان بقيمة غير محدودة، حتى إنه أكثر من ضعفين عن استحقاق الخطية. وفي العدد 31 يقول إن المشاعر التقية الورعة هي أجنحة النسور التي تصعد عليها النفوس المنعم عليها.',
+    basis: ['as if it were designed for a prophetic summary of the New Testament', 'for the satisfaction Christ made by his death was of such an infinite value that it was more than double to the demerits of sin', "Pious and devout affections are the eagles' wings on which gracious souls mount up"] },
+  { r: '1-31', k: 'gill',
+    p: 'جل يقول في العدد 1 إن هنا يبدأ الجزء الأكثر إنجيلية وروحية من النبوة، الذي يشمل تدبير الإنجيل كله من مجيء يوحنا المعمدان إلى مجيء المسيح الثاني. وفي العدد 2 يرجح أن "الضعفين" هي الإيفاء الكامل الذي قدمه المسيح عن خطاياها. وفي العدد 3 يقول إن الصوت ليس صوت الروح القدس كما يقول راشي، بل صوت يوحنا المعمدان كما يشهد الإنجيليون كلهم.',
+    basis: ['Here begins the more evangelical and spiritual part of this prophecy, which reaches to and includes the whole Gospel dispensation, from the coming of John the Baptist to the second coming of Christ.', 'or rather at the complete satisfaction made by Christ for her sins', 'Not the voice of the Holy Ghost, as Jarchi; but of John the Baptist, as is attested by all the evangelists'] },
+  { r: '1-31', k: 'kd',
+    p: 'كايل وديليتش يقولان إن النصف الأول من مجموعة إشعياء سبعة أجزاء، والثاني ثلاثة. ويدافعان عن أن إشعياء كاتبه، ويقولان إنهما يؤمنان بالحقيقة الفائقة للطبيعة للنبوة لأن التاريخ يقدم براهين لا تُنقض عليها. وفي العدد 2 يقولان إن أورشليم لم تتألم أكثر مما استحقت خطاياها، لكن رحمة الله رأت ما اضطر عدله أن يوقعه زائداً.',
+    basis: ['The first half consisted of seven parts; the second consists of three.', 'We believe in the supernatural reality of prophecy, simply because history furnishes indisputable proofs of it', 'Jerusalem had not suffered more than its sins had deserved; but the compassion of God regarded what His justice had been obliged to inflict upon Jerusalem as superabundant.'] }
+];
